@@ -14,6 +14,7 @@ const sections = ["home", "about", "service", "contactus"];
 
 export default function TopMenu() {
   const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,14 +26,22 @@ export default function TopMenu() {
         }
       }
       setActiveSection(current);
+      setScrolled(window.scrollY > 40);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className="bg-white w-full fixed z-[9999]">
+    <div
+      className={`w-full fixed z-[9999] transition-all duration-500 ${
+        scrolled
+          ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+          : "bg-white"
+      }`}
+    >
       <header className="px-10 py-2">
         <Navbar fluid={true} rounded={false} className="h-auto">
           {/* Brand Logo */}
