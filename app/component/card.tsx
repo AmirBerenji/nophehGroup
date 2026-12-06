@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "./motion/Reveal";
+import Tilt from "./motion/Tilt";
 import { Camera, Code2, Megaphone, ArrowRight } from "lucide-react";
 
 export default function Card() {
@@ -58,18 +60,20 @@ export default function Card() {
 
       <div className="relative max-w-7xl mx-auto px-6 xl:px-20 md:px-20 py-20">
         {/* Section Header */}
-        <div className="text-center mb-8">
+        <Reveal className="text-center mb-8">
           <h2 className="text-2xl md:text-4xl font-bold text-[#209EBB] mb-3">
             Our Services
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#209EBB] via-green-400 to-[#fc8500] mx-auto rounded-full"></div>
-        </div>
+          <div className="w-24 h-1 bg-gradient-to-r from-[#209EBB] via-green-400 to-[#fc8500] mx-auto rounded-full fx-rule"></div>
+        </Reveal>
 
         {/* Cards Grid */}
         <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
           {data.map((item, index) => (
-            <Link href={item.linke} key={index} className="group">
-              <div className="relative h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <Reveal key={index} variant="up" delay={index * 150}>
+            <Tilt className="h-full">
+            <Link href={item.linke} className="group block h-full">
+              <div className="fx-glow-card fx-sheen relative h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
                 {/* Image Container with Overlay */}
                 <div className="relative w-full h-64 overflow-hidden">
                   <Image
@@ -122,6 +126,8 @@ export default function Card() {
                 </div>
               </div>
             </Link>
+            </Tilt>
+            </Reveal>
           ))}
         </div>
       </div>
