@@ -64,7 +64,7 @@ export default function BannerMainPage() {
             href="#service"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-all duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            View our work
+            View our service
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link

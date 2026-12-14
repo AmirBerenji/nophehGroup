@@ -47,7 +47,7 @@ function Tile({ image, index, onOpen }: { image: GalleryImage; index: number; on
         src={image.src}
         alt={image.alt || ""}
         loading="lazy"
-        className="h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+        className="fx-settle h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       <span className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">

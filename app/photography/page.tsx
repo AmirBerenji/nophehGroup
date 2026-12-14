@@ -79,14 +79,14 @@ export default function PhotographyPage() {
                 <Link
                   href={c.href}
                   key={c.title}
-                  className="group relative block h-80 overflow-hidden rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
+                  className="fx-tap group relative block h-80 overflow-hidden rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
                 >
                   <Image
                     src={c.img}
                     alt={c.title}
                     fill
                     sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                    className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#04141c] via-[#04141c]/30 to-transparent" />
                   <div className="absolute inset-0 bg-[#209EBB]/0 transition-colors duration-500 group-hover:bg-[#209EBB]/10" />

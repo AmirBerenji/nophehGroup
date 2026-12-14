@@ -250,3 +250,17 @@ html {
   .fx-lightbox, .fx-lightbox-img { animation: none !important; }
   .fx-vline { transform: none; animation: none !important; }
 }
+
+/* ---------- Mobile / touch: play the "hover" moments when scrolled into view ---------- */
+@media (max-width: 767px), (hover: none) {
+  .fx-settle { transform: scale(1.2); transition: transform 2.8s var(--ease-cine); }
+  .is-visible .fx-settle, .fx-settle.is-visible { transform: scale(1); }
+  .fx-touch-line { width: 0; transition: width 1.4s 0.5s var(--ease-cine); }
+  .is-visible .fx-touch-line { width: 100%; }
+  .fx-tap { transition: transform 0.2s ease-out; }
+  .fx-tap:active { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-settle { transform: none !important; transition: none !important; }
+  .fx-touch-line { width: 100% !important; transition: none !important; }
+}

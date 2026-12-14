@@ -53,7 +53,7 @@ export default function Card() {
               <Reveal variant="up">
                 <Link
                   href={item.href}
-                  className="group relative grid overflow-hidden rounded-3xl border border-white/10 bg-[#0a1f2b] shadow-[0_30px_80px_rgba(0,0,0,0.5)] md:h-[420px] md:grid-cols-2"
+                  className="fx-tap group relative grid overflow-hidden rounded-3xl border border-white/10 bg-[#0a1f2b] shadow-[0_30px_80px_rgba(0,0,0,0.5)] md:h-[420px] md:grid-cols-2"
                 >
                   <div
                     className={`relative h-64 overflow-hidden md:h-full ${i % 2 === 1 ? "md:order-2" : ""}`}
@@ -63,7 +63,7 @@ export default function Card() {
                       alt={item.title}
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                      className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a1f2b] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#0a1f2b]/50" />
                   </div>
@@ -95,7 +95,7 @@ export default function Card() {
                       <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </span>
                     <div
-                      className="mt-5 h-0.5 w-0 transition-all duration-700 group-hover:w-full"
+                      className="fx-touch-line mt-5 h-0.5 w-0 transition-all duration-700 group-hover:w-full"
                       style={{ background: item.accent }}
                     />
                   </div>
