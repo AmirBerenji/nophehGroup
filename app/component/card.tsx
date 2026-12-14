@@ -1,133 +1,107 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Camera, Code2, Megaphone, ArrowUpRight } from "lucide-react";
 import Reveal from "./motion/Reveal";
-import Tilt from "./motion/Tilt";
-import { Camera, Code2, Megaphone, ArrowRight } from "lucide-react";
+
+const data = [
+  {
+    img: "/assets/brandphotography.jpg",
+    title: "Brand photography",
+    description: "Transform your brand with stunning visuals that tell your story.",
+    href: "/photography",
+    icon: Camera,
+    accent: "#209EBB",
+  },
+  {
+    img: "/assets/websitedesign.jpg",
+    title: "Website and app design",
+    description: "Turning your vision into a website that’s as powerful as it is beautiful.",
+    href: "/webdesign",
+    icon: Code2,
+    accent: "#4ade80",
+  },
+  {
+    img: "/assets/marketing.jpg",
+    title: "Marketing strategy",
+    description: "Unlock your brand's potential with tailored marketing strategies.",
+    href: "/marketing",
+    icon: Megaphone,
+    accent: "#fc8500",
+  },
+];
 
 export default function Card() {
-  const data = [
-    {
-      img: "/assets/brandphotography.jpg?w=800&h=600&fit=crop",
-      title: "Brand photography",
-      description:
-        "Transform your brand with stunning visuals that tell your story.",
-      linke: "/photography",
-      icon: Camera,
-      gradient: "from-[#209EBB]/20 to-[#209EBB]/20",
-      accent: "bg-[#209EBB]",
-      accentText: "text-[#209EBB]",
-      titleHoverClass: "group-hover:text-[#209EBB]",
-    },
-    {
-      img: "/assets/websitedesign.jpg?w=800&h=600&fit=crop",
-      title: "Website and app design",
-      description:
-        "Turning your vision into a website that’s as powerful as it is beautiful.",
-      linke: "/webdesign",
-      icon: Code2,
-      gradient: "from-green-400/20 to-green-400/20",
-      accent: "bg-green-400",
-      accentText: "text-green-500",
-      titleHoverClass: "group-hover:text-green-500",
-    },
-    {
-      img: "/assets/marketing.jpg?w=800&h=600&fit=crop",
-      title: "Marketing strategy",
-      description:
-        "Unlock your brand's potential with tailored marketing strategies.",
-      linke: "/marketing",
-      icon: Megaphone,
-      gradient: "from-[#fc8500]/20 to-[#fc8500]/20",
-      accent: "bg-[#fc8500]",
-      accentText: "text-[#fc8500]",
-      titleHoverClass: "group-hover:text-[#fc8500]",
-    },
-  ];
-
   return (
-    <section
-      className="relative bg-gradient-to-br from-slate-50 via-white to-slate-100 w-full overflow-hidden"
-      id="service"
-    >
-      {/* Subtle background pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgb(0 0 0) 1px, transparent 0)`,
-          backgroundSize: "40px 40px",
-        }}
-      ></div>
-
-      <div className="relative max-w-7xl mx-auto px-6 xl:px-20 md:px-20 py-20">
-        {/* Section Header */}
-        <Reveal className="text-center mb-8">
-          <h2 className="text-2xl md:text-4xl font-bold text-[#209EBB] mb-3">
-            Our Services
+    <section className="relative w-full bg-[#04141c]/95 backdrop-blur-sm" id="service">
+      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-20 sm:pt-28 lg:px-10">
+        <Reveal className="mb-14 text-center">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#209EBB] sm:text-sm">
+            What we do
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#209EBB] via-green-400 to-[#fc8500] mx-auto rounded-full fx-rule"></div>
+          <p className="mt-3 text-3xl font-bold text-white md:text-5xl">Our Services</p>
+          <div className="fx-rule mx-auto mt-5 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] via-green-400 to-[#fc8500]" />
         </Reveal>
 
-        {/* Cards Grid */}
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
-          {data.map((item, index) => (
-            <Reveal key={index} variant="up" delay={index * 150}>
-            <Tilt className="h-full">
-            <Link href={item.linke} className="group block h-full">
-              <div className="fx-glow-card fx-sheen relative h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                {/* Image Container with Overlay */}
-                <div className="relative w-full h-64 overflow-hidden">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  {/* Gradient Overlay */}
+        {/* Stacked panels: each one sticks, the next slides over it (desktop). */}
+        <div className="flex flex-col gap-8">
+          {data.map((item, i) => (
+            <div
+              key={item.title}
+              className="md:sticky"
+              style={{ top: `${96 + i * 24}px` }}
+            >
+              <Reveal variant="up">
+                <Link
+                  href={item.href}
+                  className="group relative grid overflow-hidden rounded-3xl border border-white/10 bg-[#0a1f2b] shadow-[0_30px_80px_rgba(0,0,0,0.5)] md:h-[420px] md:grid-cols-2"
+                >
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                  ></div>
-
-                  {/* Accent Bar */}
-                  <div
-                    className={`absolute top-0 left-0 w-1 h-0 ${item.accent} group-hover:h-full transition-all duration-500`}
-                  ></div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  {/* Icon */}
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-lg bg-slate-50 mb-3 ${item.accentText}`}
+                    className={`relative h-64 overflow-hidden md:h-full ${i % 2 === 1 ? "md:order-2" : ""}`}
                   >
-                    <item.icon className="w-5 h-5" />
-                  </span>
-
-                  <div className="flex items-start justify-between mb-3">
-                    <h3
-                      className={`text-2xl font-bold text-[#023047] transition-colors duration-300 ${item.titleHoverClass}`}
-                    >
-                      {item.title}
-                    </h3>
-                    {/* Arrow Icon */}
-                    <div className="mt-1 opacity-0 group-hover:opacity-100 transform translate-x-0 group-hover:translate-x-1 transition-all duration-300">
-                      <ArrowRight className="w-6 h-6 text-[#023047]" />
-                    </div>
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a1f2b] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#0a1f2b]/50" />
                   </div>
 
-                  <p className="text-gray-600 leading-relaxed">
-                    {item.description}
-                  </p>
-
-                  {/* Bottom Accent Line */}
-                  <div
-                    className={`mt-6 w-0 h-0.5 ${item.accent} group-hover:w-full transition-all duration-500`}
-                  ></div>
-                </div>
-              </div>
-            </Link>
-            </Tilt>
-            </Reveal>
+                  <div className="relative flex flex-col justify-center p-8 md:p-12">
+                    <div
+                      className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-25 blur-[80px] transition-opacity duration-700 group-hover:opacity-50"
+                      style={{ background: item.accent }}
+                    />
+                    <span
+                      className="text-6xl font-black leading-none opacity-20 md:text-8xl"
+                      style={{ color: item.accent }}
+                    >
+                      0{i + 1}
+                    </span>
+                    <span
+                      className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10"
+                      style={{ color: item.accent }}
+                    >
+                      <item.icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 text-2xl font-bold text-white md:text-4xl">{item.title}</h3>
+                    <p className="mt-3 max-w-md leading-relaxed text-slate-300">{item.description}</p>
+                    <span
+                      className="mt-8 inline-flex items-center gap-2 font-semibold"
+                      style={{ color: item.accent }}
+                    >
+                      Explore
+                      <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                    </span>
+                    <div
+                      className="mt-5 h-0.5 w-0 transition-all duration-700 group-hover:w-full"
+                      style={{ background: item.accent }}
+                    />
+                  </div>
+                </Link>
+              </Reveal>
+            </div>
           ))}
         </div>
       </div>

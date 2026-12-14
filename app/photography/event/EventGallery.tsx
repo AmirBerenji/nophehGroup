@@ -74,15 +74,15 @@ export default function EventGallery() {
       backHref="/photography"
       backLabel="Back to Photography"
     >
-      <div className="mb-10 flex flex-wrap gap-3">
+      <div className="fx-rise !flex mb-10 flex-wrap gap-3" style={{ animationDelay: "850ms" }}>
         {categories.map((category) => (
           <button
             key={category}
             onClick={() => setSelectedCategory(category)}
-            className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
+            className={`rounded-full px-5 py-2 active:scale-95 text-sm font-medium transition-all duration-300 ${
               selectedCategory === category
-                ? "bg-[#209EBB] text-white shadow-md"
-                : "border border-gray-200 bg-white text-gray-600 hover:border-[#209EBB]/50 hover:text-[#209EBB]"
+                ? "bg-[#209EBB] text-[#04141c] shadow-lg shadow-[#209EBB]/30"
+                : "border border-white/15 bg-white/5 text-slate-300 backdrop-blur-md hover:border-[#209EBB]/60 hover:text-white"
             }`}
           >
             {category}

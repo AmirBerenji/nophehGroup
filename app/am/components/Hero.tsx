@@ -9,6 +9,8 @@ export default function Hero() {
       id="hero"
       className="relative w-full bg-gradient-to-b from-[#209EBB]/[0.06] to-white px-4 sm:px-6 py-14 sm:py-20 lg:py-24 scroll-mt-16 overflow-hidden"
     >
+      <div className="fx-orb !mix-blend-normal fx-orb-a left-[-8%] top-[5%] h-72 w-72 bg-[#209EBB]/25" aria-hidden />
+      <div className="fx-orb !mix-blend-normal fx-orb-b right-[-6%] bottom-[0%] h-72 w-72 bg-[#fc8500]/20" aria-hidden />
       <div className="relative max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Text */}
         <Reveal className="text-center lg:text-left">
@@ -18,7 +20,7 @@ export default function Hero() {
 
           <h1 className="mt-5 font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#023047]">
             Ձեր բիզնեսի համար ստեղծում ենք{" "}
-            <span className="text-[#209EBB]">ժամանակակից թվային լուծումներ</span>
+            <span className="fx-shimmer">ժամանակակից թվային լուծումներ</span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
@@ -46,7 +48,7 @@ export default function Hero() {
 
         {/* Photo */}
         <Reveal delay={150} className="relative flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
+          <div className="fx-float relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#209EBB]/20 to-[#fc8500]/20 blur-2xl"></div>
             <Image
               src="/assets/likeboss.jpg"

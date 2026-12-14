@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ScrollEffects from "../component/motion/ScrollEffects";
 
 export default function RootLayout({
   children,
@@ -8,8 +7,6 @@ export default function RootLayout({
 }) {
   return (
     <>
-      <ScrollEffects />
-
       {/* Cinematic fixed backdrop */}
       <div className="w-full fixed h-screen -z-30 top-0 overflow-hidden fx-grain">
         <Image

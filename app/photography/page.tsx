@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Camera, CheckCircle2, ArrowRight, MapPin, PartyPopper } from "lucide-react";
+import { Camera, ArrowUpRight, MapPin, PartyPopper } from "lucide-react";
+import PageHero from "../component/motion/PageHero";
+import SectionTitle from "../component/motion/SectionTitle";
+import Reveal from "../component/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Brand Photography",
@@ -52,137 +55,58 @@ export default function PhotographyPage() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100 pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28">
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgb(0 0 0) 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        ></div>
+      <PageHero
+        eyebrow="Brand Photography"
+        icon={Camera}
+        titleBefore="Make your brand"
+        titleAccent="unforgettable"
+        description="Our team specializes in brand, event, real estate, interior design, food, and product photography. We capture the true essence of your brand, creating images that build trust and attract attention — from every detail to the final composition."
+        features={features}
+        primary={{ label: "Book a shoot", href: "/#contactus" }}
+        secondary={{ label: "View categories", href: "#categories" }}
+        image="/assets/brandphotography.jpg"
+        imageAlt="Brand photography"
+        accent="#209EBB"
+      />
 
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#209EBB]/20 blur-3xl"></div>
-        <div className="absolute top-1/2 -left-24 h-72 w-72 rounded-full bg-[#fc8500]/10 blur-3xl"></div>
+      <section id="categories" className="relative bg-[#04141c] px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle eyebrow="Explore our work" title="Photography for every occasion" />
 
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-10 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Text Section */}
-          <div className="order-2 lg:order-1 text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#209EBB]/10 border border-[#209EBB]/30 px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide text-[#209EBB]">
-              <Camera className="w-4 h-4" />
-              BRAND PHOTOGRAPHY
-            </span>
-
-            <h1 className="mt-5 font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#023047]">
-              Make your brand{" "}
-              <span className="text-[#209EBB]">unforgettable</span>
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0 text-left">
-              Our team specializes in brand, event, real estate, interior
-              design, food, and product photography. We capture the true
-              essence of your brand, creating images that build trust and
-              attract attention &mdash; from every detail to the final
-              composition.
-            </p>
-
-            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto lg:mx-0">
-              {features.map((feature) => (
-                <li
-                  key={feature}
-                  className="flex items-start gap-2 text-sm text-gray-700 text-left"
+          <Reveal variant="up">
+            <div className="flex flex-col gap-4 lg:h-[540px] lg:flex-row">
+              {categories.map((c, i) => (
+                <Link
+                  href={c.href}
+                  key={c.title}
+                  className="group relative block h-80 overflow-hidden rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-[#209EBB] shrink-0 mt-0.5" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
+                  <Image
+                    src={c.img}
+                    alt={c.title}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04141c] via-[#04141c]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-[#209EBB]/0 transition-colors duration-500 group-hover:bg-[#209EBB]/10" />
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Link
-                href="/#contactus"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#023047] px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#209EBB]"
-              >
-                Book a shoot
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="#categories"
-                className="inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3 font-semibold text-[#023047] transition-colors duration-300 hover:border-[#209EBB] hover:text-[#209EBB]"
-              >
-                View categories
-              </a>
-            </div>
-          </div>
+                  <span className="absolute left-6 top-6 text-5xl font-black text-white/25">0{i + 1}</span>
+                  <span className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-500 group-hover:rotate-45 group-hover:bg-[#fc8500]">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </span>
 
-          {/* Image Section */}
-          <div className="order-1 lg:order-2 flex justify-center">
-            <div className="relative w-full max-w-xs sm:max-w-md">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#209EBB]/20 to-[#fc8500]/20 blur-2xl"></div>
-              <Image
-                src="/assets/brandphotography.jpg"
-                alt="Brand photography"
-                width={800}
-                height={600}
-                className="relative w-full h-80 sm:h-96 object-cover object-center rounded-3xl shadow-2xl ring-1 ring-black/5"
-              />
-              <div className="absolute -bottom-6 -left-6 hidden sm:flex items-center gap-2 rounded-2xl bg-white px-5 py-4 shadow-xl">
-                <Camera className="w-6 h-6 text-[#209EBB]" />
-                <p className="text-sm font-semibold text-[#023047]">
-                  Every detail, captured
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories Section */}
-      <section id="categories" className="relative bg-white px-4 sm:px-8 md:px-16 lg:px-24 py-16 sm:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#209EBB]">
-              Explore our work
-            </h2>
-            <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#023047]">
-              Photography for every occasion
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {categories.map((category) => (
-              <Link href={category.href} key={category.title} className="group">
-                <div className="relative h-full bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
-                  {/* Image */}
-                  <div className="relative w-full h-64 overflow-hidden">
-                    <Image
-                      src={category.img}
-                      alt={category.title}
-                      width={800}
-                      height={600}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#209EBB]/20 to-[#209EBB]/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-                    <div className="absolute top-0 left-0 h-0 w-1 bg-[#209EBB] transition-all duration-500 group-hover:h-full"></div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="text-xl font-bold text-[#023047]">
-                        {category.title}
-                      </h3>
-                      <ArrowRight className="mt-1 w-6 h-6 text-[#023047] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
-                    </div>
-                    <p className="text-gray-600 leading-relaxed text-sm">
-                      {category.description}
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                    <c.icon className="mb-3 h-6 w-6 text-[#209EBB]" />
+                    <h3 className="text-2xl font-bold text-white sm:text-3xl">{c.title}</h3>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300 lg:translate-y-3 lg:opacity-0 lg:transition-all lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                      {c.description}
                     </p>
-                    <div className="mt-6 h-0.5 w-0 bg-[#209EBB] transition-all duration-500 group-hover:w-full"></div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
