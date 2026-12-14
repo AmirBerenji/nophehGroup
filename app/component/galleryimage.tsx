@@ -1,7 +1,7 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { X, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ArrowLeft, Expand } from "lucide-react";
 import { GalleryImage } from "../models/galleryimage";
 
 interface ImageMasonryGalleryProps {
@@ -13,6 +13,50 @@ interface ImageMasonryGalleryProps {
   children?: React.ReactNode;
 }
 
+/** One masonry tile; owns its own observer so filtering never leaves tiles hidden. */
+function Tile({ image, index, onOpen }: { image: GalleryImage; index: number; onOpen: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("is-visible");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open ${image.alt || "photo"}`}
+      data-variant="up"
+      style={{ transitionDelay: `${(index % 4) * 110}ms` }}
+      className="fx-reveal group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-white/5 text-left ring-1 ring-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#209EBB]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image.src}
+        alt={image.alt || ""}
+        loading="lazy"
+        className="h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <span className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        <Expand className="h-4 w-4" />
+      </span>
+    </button>
+  );
+}
+
 const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   images,
   title = "",
@@ -22,79 +66,69 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   children,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [visibleImages, setVisibleImages] = useState<Set<number>>(new Set());
-  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const close = useCallback(() => setSelectedIndex(null), []);
+  const prev = useCallback(
+    () => setSelectedIndex((i) => (i === null ? i : i > 0 ? i - 1 : images.length - 1)),
+    [images.length]
+  );
+  const next = useCallback(
+    () => setSelectedIndex((i) => (i === null ? i : i < images.length - 1 ? i + 1 : 0)),
+    [images.length]
+  );
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(
-              entry.target.getAttribute("data-index") || "0"
-            );
-            setVisibleImages((prev) => new Set(prev).add(index));
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "50px" }
-    );
-
-    imageRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const openGallery = (index: number) => setSelectedIndex(index);
-  const closeGallery = () => setSelectedIndex(null);
-  const goToPrevious = () =>
-    setSelectedIndex((prev) =>
-      prev !== null && prev > 0 ? prev - 1 : images.length - 1
-    );
-  const goToNext = () =>
-    setSelectedIndex((prev) =>
-      prev !== null && prev < images.length - 1 ? prev + 1 : 0
-    );
-
-  const handleKeyDown = (e: KeyboardEvent) => {
     if (selectedIndex === null) return;
-    if (e.key === "ArrowLeft") goToPrevious();
-    if (e.key === "ArrowRight") goToNext();
-    if (e.key === "Escape") closeGallery();
-  };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedIndex, prev, next, close]);
 
-  useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedIndex]);
+  const current = selectedIndex !== null ? images[selectedIndex] : null;
+  const btn =
+    "absolute z-10 flex items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 active:scale-90";
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 sm:px-8 pb-16 pt-28 sm:pt-32">
-      <div className="max-w-7xl mx-auto">
+    <div className="relative min-h-screen overflow-hidden bg-[#04141c] px-4 pb-24 pt-28 sm:px-8 sm:pt-36">
+      <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-[#209EBB]/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-32 top-1/2 h-96 w-96 rounded-full bg-[#fc8500]/10 blur-[130px]" />
+
+      <div className="relative mx-auto max-w-7xl">
         {backHref && (
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-[#209EBB]"
+            className="fx-rise !inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#209EBB]"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" />
             {backLabel}
           </Link>
         )}
 
         {title && (
-          <div className={backHref ? "mt-4 mb-10" : "mb-10"}>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#023047]">
-              {title}
+          <div className={backHref ? "mt-6 mb-12" : "mb-12"}>
+            <h1 className="text-4xl font-bold text-white sm:text-6xl">
+              {title.split(" ").map((w, i) => (
+                <span key={i} className="fx-rise mr-[0.25em]" style={{ animationDelay: `${150 + i * 100}ms` }}>
+                  {w}
+                </span>
+              ))}
             </h1>
-            <div className="mt-3 h-1 w-16 rounded-full bg-[#209EBB]"></div>
+            <div className="fx-rule is-visible mt-5 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] to-[#fc8500]" />
             {subtitle && (
-              <p className="mt-4 max-w-2xl text-gray-600 leading-relaxed">
+              <p className="fx-rise !block mt-5 max-w-2xl text-lg leading-relaxed text-slate-300" style={{ animationDelay: "600ms" }}>
                 {subtitle}
               </p>
             )}
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="fx-rise !block mt-3 text-sm text-slate-500" style={{ animationDelay: "750ms" }}>
               {images.length} photo{images.length === 1 ? "" : "s"}
             </p>
           </div>
@@ -102,83 +136,61 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
 
         {children}
 
-        {/* Masonry Grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
+        {/* key forces fresh tiles (and observers) when the filter changes */}
+        <div key={images.map((i) => i.src).join("|")} className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
           {images.map((image, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                imageRefs.current[index] = el;
-              }}
-              data-index={index}
-              onClick={() => openGallery(index)}
-              className={`break-inside-avoid cursor-pointer group relative overflow-hidden rounded-lg transition-all duration-700 ease-out hover:scale-[1.02] ${
-                visibleImages.has(index)
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-12"
-              }`}
-              style={{ transitionDelay: `${(index % 4) * 150}ms` }}
-            >
-              <img
-                src={image.src}
-                alt={image.alt || ""}
-                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
-                <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-lg font-semibold"></span>
-              </div>
-            </div>
+            <Tile key={image.src} image={image} index={index} onOpen={() => setSelectedIndex(index)} />
           ))}
         </div>
-
-        {/* Gallery Modal */}
-        {selectedIndex !== null && (
-          <div className="fixed inset-0 bg-black bg-opacity-95 z-50 flex items-center justify-center p-4 animate-in fade-in duration-300">
-            {/* Close Button */}
-            <button
-              onClick={closeGallery}
-              className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors p-2 rounded-full hover:bg-white hover:bg-opacity-10 z-10"
-              aria-label="Close gallery"
-            >
-              <X size={32} />
-            </button>
-
-            {/* Previous Button */}
-            <button
-              onClick={goToPrevious}
-              className="absolute left-4 text-white hover:text-gray-300 transition-colors p-3 rounded-full hover:bg-white hover:bg-opacity-10 z-10"
-              aria-label="Previous image"
-            >
-              <ChevronLeft size={40} />
-            </button>
-
-            {/* Image Display */}
-            <div className="max-w-6xl max-h-[90vh] flex flex-col items-center">
-              <img
-                src={images[selectedIndex].src}
-                alt={images[selectedIndex].alt || ""}
-                className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl animate-in zoom-in-95 duration-500"
-              />
-              <div className="text-white mt-4 text-center">
-                {images[selectedIndex].alt && <p className="text-lg"></p>}
-                <p className="text-sm text-gray-400 mt-1">
-                  {selectedIndex + 1} / {images.length}
-                </p>
-              </div>
-            </div>
-
-            {/* Next Button */}
-            <button
-              onClick={goToNext}
-              className="absolute right-4 text-white hover:text-gray-300 transition-colors p-3 rounded-full hover:bg-white hover:bg-opacity-10 z-10"
-              aria-label="Next image"
-            >
-              <ChevronRight size={40} />
-            </button>
-          </div>
-        )}
       </div>
+
+      {current && selectedIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo viewer"
+          className="fx-lightbox fixed inset-0 z-[10001] flex items-center justify-center bg-[#020c12]/95 p-4 backdrop-blur-md"
+          onClick={close}
+        >
+          <button onClick={close} className={`${btn} right-4 top-4 h-12 w-12`} aria-label="Close gallery">
+            <X size={24} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
+            className={`${btn} left-3 h-12 w-12 sm:left-6`}
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={26} />
+          </button>
+
+          <div className="flex max-h-[92vh] max-w-6xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={current.src}
+              src={current.src}
+              alt={current.alt || ""}
+              className="fx-lightbox-img max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+            <p className="mt-4 text-sm tabular-nums text-slate-400">
+              {selectedIndex + 1} / {images.length}
+            </p>
+          </div>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
+            className={`${btn} right-3 h-12 w-12 sm:right-6`}
+            aria-label="Next image"
+          >
+            <ChevronRight size={26} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

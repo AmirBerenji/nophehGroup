@@ -1,97 +1,107 @@
 import React from "react";
+import { Phone, Mail, Clock3, Facebook, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
 import Reveal from "./motion/Reveal";
-import { Phone, Mail, Clock3, Facebook, Instagram, Linkedin } from "lucide-react";
+import Magnetic from "./motion/Magnetic";
+
+const social = [
+  { label: "Facebook", href: "https://www.facebook.com/share/1CoNkKtDE5/", icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/nofeh_code_studio/", icon: Instagram },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nofeh-code-studio/", icon: Linkedin },
+];
 
 export default function ContactUs() {
+  const cardCls =
+    "rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#209EBB]/50 hover:bg-white/[0.07]";
   return (
     <section
       id="contactus"
-      className="w-full bg-gray-100 py-16 sm:py-20 px-4 sm:px-6 lg:px-12"
+      className="relative w-full overflow-hidden bg-[#020c12] px-4 py-20 sm:px-6 sm:py-28 lg:px-12"
     >
-      <Reveal variant="scale" className="max-w-7xl mx-auto bg-white rounded-md shadow-lg p-8 md:p-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center md:pl-5 md:pr-10">
-          {/* Left Column - Description */}
-          <div>
-            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#209EBB]">
-              Contact
-            </h2>
-            <h3 className="text-2xl font-bold text-gray-800 mt-2 mb-4">
-              Get in Touch
-            </h3>
-            <p className="text-gray-600 text-lg leading-relaxed text-left">
-              At Nofeh, we&#39;re always here to help with your creative and
-              business needs. Whether you&#39;re looking for photography,
-              videography, branding, media consultation, or professional
-              programming services such as website and mobile app design and
-              development, don&#39;t hesitate to connect with us.
-              <br></br>
-              Our team is passionate about turning your ideas into visual and
-              digital stories. Drop us a message or visit us at our studio in
-              Armenia.
-            </p>
-          </div>
+      <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[60%] -translate-x-1/2 rounded-full bg-[#209EBB]/20 blur-[140px]" />
 
-          {/* Right Column - Contact Info */}
-          <div className="space-y-6 text-gray-700 text-lg md:pl-20 lg:pl-20 xl:pl-20">
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#209EBB]" /> Phone
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12 md:grid-cols-2 md:items-center">
+        <Reveal variant="left">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#209EBB] sm:text-sm">
+            Contact
+          </h2>
+          <h3 className="mt-3 text-4xl font-bold leading-tight text-white md:text-6xl">
+            Get in <span className="text-[#fc8500]">Touch</span>
+          </h3>
+          <p className="mt-6 text-left text-lg leading-relaxed text-slate-300">
+            At Nofeh, we&#39;re always here to help with your creative and
+            business needs. Whether you&#39;re looking for photography,
+            videography, branding, media consultation, or professional
+            programming services such as website and mobile app design and
+            development, don&#39;t hesitate to connect with us.
+            <br />
+            <br />
+            Our team is passionate about turning your ideas into visual and
+            digital stories. Drop us a message or visit us at our studio in
+            Armenia.
+          </p>
+          <div className="mt-8">
+            <Magnetic>
+              <a
+                href="mailto:nofehcodestudio@gmail.com"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#fc8500] px-7 py-4 font-semibold text-[#04141c] shadow-lg shadow-[#fc8500]/25 transition-all duration-300 hover:bg-[#209EBB] active:scale-[0.98]"
+              >
+                Email us
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </Magnetic>
+          </div>
+        </Reveal>
+
+        <div className="grid gap-4 text-slate-200">
+          <Reveal variant="right" delay={100}>
+            <div className={cardCls}>
+              <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-400">
+                <Phone className="h-4 w-4 text-[#209EBB]" /> Phone
               </h3>
-              <p>
-                <a href="tel:+37495838831">+374 95 838 831</a>
-              </p>
+              <a href="tel:+37495838831" className="text-xl text-white hover:text-[#209EBB]">
+                +374 95 838 831
+              </a>
             </div>
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#209EBB]" /> Email
+          </Reveal>
+          <Reveal variant="right" delay={200}>
+            <div className={cardCls}>
+              <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-400">
+                <Mail className="h-4 w-4 text-[#209EBB]" /> Email
               </h3>
-              <p>
-                <a href="mailto:nofehcodestudio@gmail.com">
-                  nofehcodestudio@gmail.com
-                </a>
-              </p>
+              <a href="mailto:nofehcodestudio@gmail.com" className="break-all text-xl text-white hover:text-[#209EBB]">
+                nofehcodestudio@gmail.com
+              </a>
             </div>
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-                <Clock3 className="w-4 h-4 text-[#209EBB]" /> Business Hours
+          </Reveal>
+          <Reveal variant="right" delay={300}>
+            <div className={cardCls}>
+              <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-400">
+                <Clock3 className="h-4 w-4 text-[#209EBB]" /> Business Hours
               </h3>
-              <p>Mon - Fri: 8:00 AM - 7:00 PM</p>
+              <p className="text-xl text-white">Mon - Fri: 8:00 AM - 7:00 PM</p>
             </div>
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-1">Follow Us</h3>
-              <div className="flex gap-5 mt-2">
-                <a
-                  href="https://www.facebook.com/share/1CoNkKtDE5/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Nofeh Code Studio on Facebook"
-                  className="text-gray-800 hover:text-blue-800 transition-colors"
-                >
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://www.instagram.com/nofeh_code_studio/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Nofeh Code Studio on Instagram"
-                  className="text-gray-800 hover:text-pink-800 transition-colors"
-                >
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/nofeh-code-studio/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Nofeh Code Studio on LinkedIn"
-                  className="text-gray-800 hover:text-blue-900 transition-colors"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
+          </Reveal>
+          <Reveal variant="right" delay={400}>
+            <div className={cardCls}>
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Follow Us</h3>
+              <div className="flex gap-3">
+                {social.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Nofeh Code Studio on ${s.label}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#fc8500] hover:text-[#fc8500]"
+                  >
+                    <s.icon className="h-5 w-5" />
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import TopMenu from "./topmenu";
 import Footer from "./footer";
+import ScrollEffects from "./motion/ScrollEffects";
 
 /**
  * Wraps the main website's chrome (top navigation + footer).
@@ -16,11 +17,17 @@ export default function ChromeGate({ children }: { children: React.ReactNode }) 
   const isStandaloneLanding = pathname === "/am" || pathname?.startsWith("/am/");
 
   if (isStandaloneLanding) {
-    return <>{children}</>;
+    return (
+      <>
+        <ScrollEffects />
+        {children}
+      </>
+    );
   }
 
   return (
     <>
+      <ScrollEffects />
       <TopMenu />
       {children}
       <Footer />
