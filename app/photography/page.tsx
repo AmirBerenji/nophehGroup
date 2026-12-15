@@ -96,10 +96,12 @@ export default function PhotographyPage() {
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
 
-                  <div className="glass-strong absolute inset-x-3 bottom-3 rounded-2xl p-5 sm:p-6">
-                    <c.icon className="mb-3 h-6 w-6 text-[#4fd0ee]" />
-                    <h3 className="text-2xl font-bold text-white sm:text-3xl">{c.title}</h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300 lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                  <div className="glass-strong absolute inset-x-2.5 bottom-2.5 rounded-2xl p-3 sm:inset-x-3 sm:bottom-3 sm:p-6">
+                    <div className="flex items-center gap-2.5 sm:block">
+                      <c.icon className="h-5 w-5 shrink-0 text-[#4fd0ee] sm:mb-3 sm:h-6 sm:w-6" />
+                      <h3 className="text-base font-bold leading-tight text-white sm:text-2xl lg:text-3xl">{c.title}</h3>
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 max-w-sm text-xs leading-snug text-slate-300 sm:mt-2 sm:text-sm sm:leading-relaxed lg:line-clamp-none lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {c.description}
                     </p>
                   </div>

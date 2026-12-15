@@ -78,17 +78,17 @@ export default function Card() {
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
 
-                  <div className={`glass-strong absolute inset-x-3 bottom-3 rounded-2xl ${s.big ? "p-4 sm:p-5" : "p-3 sm:p-4"}`}>
+                  <div className={`glass-strong absolute inset-x-3 bottom-3 rounded-2xl ${s.big ? "p-3 sm:p-5" : "p-3 sm:p-4"}`}>
                     <div className="flex items-center gap-3">
                       <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 sm:h-10 sm:w-10"
                         style={{ color: s.accent }}
                       >
                         <s.icon className="h-5 w-5" />
                       </span>
-                      <h3 className={`font-bold text-white ${s.big ? "text-xl sm:text-2xl" : "text-lg"}`}>{s.title}</h3>
+                      <h3 className={`font-bold leading-tight text-white ${s.big ? "text-base sm:text-2xl" : "text-base sm:text-lg"}`}>{s.title}</h3>
                     </div>
-                    <p className={`mt-2 text-sm leading-relaxed text-slate-200 ${s.big ? "" : "lg:line-clamp-1"}`}>{s.description}</p>
+                    <p className={`mt-1.5 line-clamp-2 text-xs leading-snug text-slate-200 sm:mt-2 sm:text-sm sm:leading-relaxed ${s.big ? "sm:line-clamp-none" : "lg:line-clamp-1"}`}>{s.description}</p>
                   </div>
                 </Link>
               </Tilt>
