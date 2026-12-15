@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EventGallery from "./EventGallery";
+import { withMeta } from "@/app/lib/galleryMeta";
 
 export const metadata: Metadata = {
   title: "Events Photography",
@@ -16,6 +17,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  return <EventGallery />;
+const events = [
+  { n: 1, category: "Conference" },
+  { n: 2, category: "Workshop" },
+  { n: 3, category: "Conference" },
+  { n: 4, category: "Seminar" },
+  { n: 5, category: "Workshop" },
+  { n: 7, category: "Conference" },
+  { n: 8, category: "Seminar" },
+];
+
+export default async function Page() {
+  const images = await withMeta(
+    events.map((e) => ({
+      src: `/assets/images/event/event${e.n}.jpg`,
+      alt: `${e.category} event photograph ${e.n}`,
+      category: e.category,
+    }))
+  );
+  return <EventGallery images={images} />;
 }
