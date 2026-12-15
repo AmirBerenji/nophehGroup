@@ -59,7 +59,7 @@ export default function Contact() {
             <div className="space-y-4">
               <a
                 href={`tel:${CONTACT_PHONE_TEL}`}
-                className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 transition-all duration-300 hover:border-[#209EBB]/40 hover:-translate-y-0.5"
+                className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#209EBB]/40 hover:-translate-y-0.5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#209EBB]/10 text-[#209EBB]">
                   <Phone className="w-5 h-5" />
@@ -74,7 +74,7 @@ export default function Contact() {
 
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 transition-all duration-300 hover:border-[#209EBB]/40 hover:-translate-y-0.5"
+                className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#209EBB]/40 hover:-translate-y-0.5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fc8500]/10 text-[#fc8500]">
                   <Mail className="w-5 h-5" />

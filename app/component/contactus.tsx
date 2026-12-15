@@ -11,22 +11,22 @@ const social = [
 
 export default function ContactUs() {
   const cardCls =
-    "rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#209EBB]/50 hover:bg-white/[0.07]";
+    "glass glass-hover rounded-2xl p-5";
   return (
     <section
       id="contactus"
-      className="relative w-full overflow-hidden bg-[#020c12] px-4 py-20 sm:px-6 sm:py-28 lg:px-12"
+      className="relative w-full overflow-hidden bg-[#020c12]/85 px-4 py-20 sm:px-6 sm:py-28 lg:px-12"
     >
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[60%] -translate-x-1/2 rounded-full bg-[#209EBB]/20 blur-[140px]" />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12 md:grid-cols-2 md:items-center">
         <Reveal variant="left">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#209EBB] sm:text-sm">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#4fd0ee] sm:text-sm">
             Contact
-          </h2>
-          <h3 className="mt-3 text-4xl font-bold leading-tight text-white md:text-6xl">
+          </p>
+          <h2 className="mt-3 text-4xl font-bold leading-tight text-white md:text-6xl">
             Get in <span className="text-[#fc8500]">Touch</span>
-          </h3>
+          </h2>
           <p className="mt-6 text-left text-lg leading-relaxed text-slate-300">
             At Nofeh, we&#39;re always here to help with your creative and
             business needs. Whether you&#39;re looking for photography,
@@ -43,9 +43,9 @@ export default function ContactUs() {
             <Magnetic>
               <a
                 href="mailto:nofehcodestudio@gmail.com"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#fc8500] px-7 py-4 font-semibold text-[#04141c] shadow-lg shadow-[#fc8500]/25 transition-all duration-300 hover:bg-[#209EBB] active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#fc8500] px-7 py-4 font-semibold text-[#04141c] shadow-lg shadow-[#fc8500]/25 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#209EBB] active:scale-[0.98]"
               >
-                Email us
+                Email Us
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </Magnetic>
@@ -92,7 +92,7 @@ export default function ContactUs() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Nofeh Code Studio on ${s.label}`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#fc8500] hover:text-[#fc8500]"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-1 hover:border-[#fc8500] hover:text-[#fc8500]"
                   >
                     <s.icon className="h-5 w-5" />
                   </a>

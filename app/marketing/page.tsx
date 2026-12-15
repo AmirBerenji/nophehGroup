@@ -59,14 +59,14 @@ export default function MarketinPage() {
         titleAccent="customers"
         description="We analyze your brand's strengths and weaknesses to build a marketing strategy that actually fits your business. From identifying your ideal audience to optimizing every channel, we guide you with data-driven decisions that turn your vision into real, measurable growth."
         features={features}
-        primary={{ label: "Book a consultation", href: "/#contactus" }}
-        secondary={{ label: "See what we offer", href: "#what-we-offer" }}
+        primary={{ label: "Book a Consultation", href: "/#contactus" }}
+        secondary={{ label: "See What We Offer", href: "#what-we-offer" }}
         image="/assets/marketing.jpg"
         imageAlt="Marketing strategy consultation"
         accent="#fc8500"
       />
 
-      <section id="what-we-offer" className="relative w-full overflow-hidden bg-[#04141c] px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
+      <section id="what-we-offer" className="relative w-full overflow-hidden px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
         <div className="pointer-events-none absolute right-0 top-1/3 h-80 w-80 rounded-full bg-[#fc8500]/10 blur-[130px]" />
         <div className="relative mx-auto max-w-6xl">
           <SectionTitle eyebrow="What we offer" title="A strategy built around your business" accent="#fc8500" />
@@ -86,7 +86,7 @@ export default function MarketinPage() {
                   {i + 1}
                 </span>
                 <Reveal delay={i * 150} variant="up">
-                  <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#fc8500]/50 hover:bg-white/[0.07]">
+                  <div className="glass glass-hover group rounded-2xl p-6">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fc8500]/10 text-[#fc8500] transition-colors duration-300 group-hover:bg-[#fc8500] group-hover:text-[#04141c]">
                       <item.icon className="h-6 w-6" />
                     </div>

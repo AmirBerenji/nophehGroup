@@ -47,7 +47,7 @@ export default function Counter({
   }, [to, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-nums ${className}`}>
       {value}
       {suffix}
     </span>

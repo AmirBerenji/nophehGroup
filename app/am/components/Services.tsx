@@ -74,7 +74,7 @@ export default function Services() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {services.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 100}>
-              <div className="h-full rounded-2xl border border-slate-100 bg-slate-50/60 p-6 transition-all duration-300 hover:shadow-xl hover:shadow-[#209EBB]/10 hover:-translate-y-2 hover:border-[#209EBB]/40">
+              <div className="h-full rounded-2xl border border-slate-100 bg-slate-50/60 p-6 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:shadow-xl hover:shadow-[#209EBB]/10 hover:-translate-y-2 hover:border-[#209EBB]/40">
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-xl ${
                     index % 2 === 0

@@ -47,10 +47,11 @@ function Tile({ image, index, onOpen }: { image: GalleryImage; index: number; on
         src={image.src}
         alt={image.alt || ""}
         loading="lazy"
+        decoding="async"
         className="fx-settle h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <span className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+      <span className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 group-hover:translate-y-0 group-hover:opacity-100">
         <Expand className="h-4 w-4" />
       </span>
     </button>
@@ -67,6 +68,8 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
   const close = useCallback(() => setSelectedIndex(null), []);
   const prev = useCallback(
     () => setSelectedIndex((i) => (i === null ? i : i > 0 ? i - 1 : images.length - 1)),
@@ -93,12 +96,22 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
     };
   }, [selectedIndex, prev, next, close]);
 
+  const isOpen = selectedIndex !== null;
+  useEffect(() => {
+    if (isOpen) {
+      lastFocus.current = document.activeElement as HTMLElement | null;
+      closeRef.current?.focus();
+    } else {
+      lastFocus.current?.focus?.();
+    }
+  }, [isOpen]);
+
   const current = selectedIndex !== null ? images[selectedIndex] : null;
   const btn =
-    "absolute z-10 flex items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 active:scale-90";
+    "absolute z-10 flex items-center justify-center glass rounded-full text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-white/20 active:scale-90";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#04141c] px-4 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <div className="relative min-h-screen overflow-hidden px-4 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-[#209EBB]/15 blur-[130px]" />
       <div className="pointer-events-none absolute -right-32 top-1/2 h-96 w-96 rounded-full bg-[#fc8500]/10 blur-[130px]" />
 
@@ -149,10 +162,10 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
-          className="fx-lightbox fixed inset-0 z-[10001] flex items-center justify-center bg-[#020c12]/95 p-4 backdrop-blur-md"
+          className="fx-lightbox overscroll-contain fixed inset-0 z-[10001] flex items-center justify-center bg-[#020c12]/95 p-4 backdrop-blur-md"
           onClick={close}
         >
-          <button onClick={close} className={`${btn} right-4 top-4 h-12 w-12`} aria-label="Close gallery">
+          <button ref={closeRef} onClick={close} className={`${btn} right-4 top-4 h-12 w-12`} aria-label="Close gallery">
             <X size={24} />
           </button>
           <button

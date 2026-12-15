@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[70%] -translate-x-1/2 rounded-full bg-[#209EBB]/15 blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl px-6 pt-16">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="glass flex flex-col gap-10 rounded-3xl p-6 sm:p-8 md:flex-row md:items-start md:justify-between">
           <div className="flex items-center gap-3">
             <Image src="/assets/logo.png" alt="Nofeh Code Studio logo" width={50} height={50} />
             <span className="text-lg font-semibold text-white">Nofeh Code Studio</span>
@@ -50,7 +50,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Nofeh Code Studio on ${s.label}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-[#209EBB] hover:text-[#209EBB]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-1 hover:border-[#209EBB] hover:text-[#209EBB]"
               >
                 <s.icon className="h-5 w-5" />
               </a>
@@ -61,6 +61,7 @@ export default function Footer() {
         {/* Oversized wordmark */}
         <Reveal variant="up" className="select-none">
           <p
+            translate="no"
             aria-hidden
             className="mt-14 text-center font-black leading-none tracking-tighter text-[22vw] md:text-[17vw] bg-gradient-to-b from-white/25 to-white/0 bg-clip-text text-transparent"
           >

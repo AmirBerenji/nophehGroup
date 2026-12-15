@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 // import { Inter } from 'next/font/google'
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ChromeGate from "./component/chromegate";
 
-// const inter = Inter({ subsets: ['latin'] })
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -105,7 +106,7 @@ export default function RootLayout({
         {/* Additional meta tags that can't be added via Metadata API */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#04141c" />
         <script
     type="application/ld+json"
     dangerouslySetInnerHTML={{
@@ -131,7 +132,7 @@ export default function RootLayout({
     }}
   />
       </head>
-      <body>
+      <body className={jakarta.className}>
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-67SXLCJ81Z"

@@ -62,14 +62,14 @@ export default function PhotographyPage() {
         titleAccent="unforgettable"
         description="Our team specializes in brand, event, real estate, interior design, food, and product photography. We capture the true essence of your brand, creating images that build trust and attract attention — from every detail to the final composition."
         features={features}
-        primary={{ label: "Book a shoot", href: "/#contactus" }}
-        secondary={{ label: "View categories", href: "#categories" }}
+        primary={{ label: "Book a Shoot", href: "/#contactus" }}
+        secondary={{ label: "View Categories", href: "#categories" }}
         image="/assets/brandphotography.jpg"
         imageAlt="Brand photography"
         accent="#209EBB"
       />
 
-      <section id="categories" className="relative bg-[#04141c] px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
+      <section id="categories" className="relative px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
         <div className="mx-auto max-w-6xl">
           <SectionTitle eyebrow="Explore our work" title="Photography for every occasion" />
 
@@ -92,14 +92,14 @@ export default function PhotographyPage() {
                   <div className="absolute inset-0 bg-[#209EBB]/0 transition-colors duration-500 group-hover:bg-[#209EBB]/10" />
 
                   <span className="absolute left-6 top-6 text-5xl font-black text-white/25">0{i + 1}</span>
-                  <span className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-500 group-hover:rotate-45 group-hover:bg-[#fc8500]">
+                  <span className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 group-hover:rotate-45 group-hover:bg-[#fc8500]">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
 
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                    <c.icon className="mb-3 h-6 w-6 text-[#209EBB]" />
+                  <div className="glass-strong absolute inset-x-3 bottom-3 rounded-2xl p-5 sm:p-6">
+                    <c.icon className="mb-3 h-6 w-6 text-[#4fd0ee]" />
                     <h3 className="text-2xl font-bold text-white sm:text-3xl">{c.title}</h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300 lg:translate-y-3 lg:opacity-0 lg:transition-all lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300 lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {c.description}
                     </p>
                   </div>
