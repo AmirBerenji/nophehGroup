@@ -124,7 +124,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
       ([e]) => {
         if (e.isIntersecting) setShown((n) => Math.min(n + BATCH, images.length));
       },
-      { rootMargin: "900px 0px" }
+      { rootMargin: "400px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
