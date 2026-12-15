@@ -250,3 +250,78 @@ html {
   .fx-lightbox, .fx-lightbox-img { animation: none !important; }
   .fx-vline { transform: none; animation: none !important; }
 }
+
+/* ---------- Mobile / touch: play the "hover" moments when scrolled into view ---------- */
+@media (max-width: 767px), (hover: none) {
+  .fx-settle { transform: scale(1.2); transition: transform 2.8s var(--ease-cine); }
+  .is-visible .fx-settle, .fx-settle.is-visible { transform: scale(1); }
+  .fx-touch-line { width: 0; transition: width 1.4s 0.5s var(--ease-cine); }
+  .is-visible .fx-touch-line { width: 100%; }
+  .fx-tap { transition: transform 0.2s ease-out; }
+  .fx-tap:active { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-settle { transform: none !important; transition: none !important; }
+  .fx-touch-line { width: 100% !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   Glassmorphism system (tokens + surfaces)
+   ========================================================================== */
+:root {
+  --glass-fill: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  --glass-fill-strong: linear-gradient(135deg, rgba(14,42,58,0.62), rgba(6,24,34,0.5));
+  --glass-border: rgba(255,255,255,0.16);
+  --glass-border-hover: rgba(255,255,255,0.32);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.04), 0 24px 60px -24px rgba(0,0,0,0.65);
+  --brand: #209EBB;
+  --accent: #fc8500;
+  --blue: #1856FF;
+}
+
+.glass, .glass-strong {
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.glass { background: var(--glass-fill); }
+.glass-strong { background: var(--glass-fill-strong); }
+.glass-hover { transition: transform 0.5s var(--ease-cine), border-color 0.4s, background-color 0.4s, box-shadow 0.5s; }
+.glass-hover:hover { transform: translate3d(0, -4px, 0); border-color: var(--glass-border-hover); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-strong { background: rgba(8, 28, 40, 0.88); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-strong { background: #0b2230; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Ambient mesh behind every glass page */
+@keyframes mesh-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(10vw,8vh,0) scale(1.2); } }
+@keyframes mesh-b { 0%,100% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-12vw,-6vh,0) scale(0.9); } }
+.fx-ambient { position: fixed; inset: 0; z-index: -50; background: #04141c; overflow: hidden; pointer-events: none; }
+.fx-ambient::before, .fx-ambient::after { content: ""; position: absolute; border-radius: 9999px; filter: blur(110px); will-change: transform; }
+.fx-ambient::before { width: 55vw; height: 55vw; left: -12vw; top: -10vw; background: rgba(32,158,187,0.34); animation: mesh-a 26s ease-in-out infinite; }
+.fx-ambient::after { width: 48vw; height: 48vw; right: -12vw; bottom: -12vw; background: rgba(24,86,255,0.26); animation: mesh-b 32s ease-in-out infinite; }
+.fx-ambient i { position: absolute; width: 34vw; height: 34vw; right: 18vw; top: 8vh; border-radius: 9999px; background: rgba(252,133,0,0.16); filter: blur(120px); }
+
+/* Keyboard focus: always visible (WCAG 2.2 AA) */
+:focus-visible { outline: 2px solid #8fe9ff; outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ambient::before, .fx-ambient::after { animation: none !important; }
+  .glass-hover:hover { transform: none; }
+}
+
+body { word-spacing: 0.05em; font-feature-settings: "ss01"; }
+
+/* ---------- Web Interface Guidelines pass ---------- */
+html { scroll-padding-top: 96px; }
+section[id], [id].scroll-target { scroll-margin-top: 96px; }
+html:has(.fx-ambient) { color-scheme: dark; }
+a, button, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: rgba(32, 158, 187, 0.25); }
+h1, h2, h3 { text-wrap: balance; }
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 10002; padding: 0.75rem 1.25rem; border-radius: 9999px; background: #fff; color: #04141c; font-weight: 600; transition: top 0.2s; }
+.skip-link:focus { top: 1rem; }

@@ -61,7 +61,7 @@ export default function WhyUs() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {benefits.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 100}>
-              <div className="h-full flex items-start gap-4 rounded-2xl bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+              <div className="h-full flex items-start gap-4 rounded-2xl bg-white p-5 sm:p-6 shadow-sm transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:shadow-md hover:-translate-y-1">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#209EBB]/10 text-[#209EBB]">
                   <item.icon className="w-5 h-5" />
                 </span>

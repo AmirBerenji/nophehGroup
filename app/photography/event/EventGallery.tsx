@@ -79,10 +79,10 @@ export default function EventGallery() {
           <button
             key={category}
             onClick={() => setSelectedCategory(category)}
-            className={`rounded-full px-5 py-2 active:scale-95 text-sm font-medium transition-all duration-300 ${
+            className={`rounded-full px-5 py-2 active:scale-95 text-sm font-medium transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 ${
               selectedCategory === category
                 ? "bg-[#209EBB] text-[#04141c] shadow-lg shadow-[#209EBB]/30"
-                : "border border-white/15 bg-white/5 text-slate-300 backdrop-blur-md hover:border-[#209EBB]/60 hover:text-white"
+                : "glass text-slate-200 hover:border-[#209EBB]/60 hover:text-white"
             }`}
           >
             {category}

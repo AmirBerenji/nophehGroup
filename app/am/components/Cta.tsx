@@ -15,7 +15,7 @@ export default function Cta() {
             <div className="mt-8">
               <Link
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fc8500] px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:bg-[#209EBB] hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fc8500] px-8 py-4 text-base font-semibold text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#209EBB] hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] active:translate-y-0"
               >
                 Կապվեք մեզ հետ
                 <ArrowRight className="w-4 h-4" />

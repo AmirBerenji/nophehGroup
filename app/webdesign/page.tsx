@@ -50,7 +50,7 @@ export default function WebDesignPage() {
       aria-label={`Visit ${c.name}`}
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
-      className="group mx-3 flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white p-4 transition-all duration-300 hover:-translate-y-2 hover:border-green-400/60 hover:shadow-[0_20px_40px_rgba(74,222,128,0.2)] sm:h-32 sm:w-32"
+      className="group mx-3 flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white p-4 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-2 hover:border-green-400/60 hover:shadow-[0_20px_40px_rgba(74,222,128,0.2)] sm:h-32 sm:w-32"
     >
       <Image
         src={c.logo}
@@ -71,20 +71,20 @@ export default function WebDesignPage() {
         titleAccent="customers"
         description="We blend creativity with functionality to create visually stunning, user-friendly websites and apps that captivate your audience and drive engagement. Every element is tailored to your business goals so your digital platform doesn't just look great — it converts."
         features={features}
-        primary={{ label: "Start your project", href: "/#contactus" }}
-        secondary={{ label: "See our work", href: "#our-clients" }}
+        primary={{ label: "Start Your Project", href: "/#contactus" }}
+        secondary={{ label: "See Our Work", href: "#our-clients" }}
         image="/assets/websitedesign.jpg"
         imageAlt="Website and app design"
         accent="#4ade80"
       />
 
-      <section id="our-clients" className="relative w-full overflow-hidden bg-[#04141c] px-4 py-20 sm:py-28">
+      <section id="our-clients" className="relative w-full overflow-hidden px-4 py-20 sm:py-28">
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[60%] -translate-x-1/2 rounded-full bg-green-400/10 blur-[130px]" />
         <div className="relative mx-auto max-w-6xl">
           <SectionTitle eyebrow="Trusted by" title="Brands we've helped grow online" accent="#4ade80" />
 
-          <Reveal variant="scale" className="mb-14 text-center">
-            <p className="text-6xl font-black text-white sm:text-8xl">
+          <Reveal variant="scale" className="glass mx-auto mb-14 w-fit rounded-3xl px-12 py-8 text-center">
+            <p className="text-6xl font-extrabold text-white sm:text-7xl">
               <Counter to={customers.length} suffix="+" />
             </p>
             <p className="mt-2 text-sm uppercase tracking-widest text-slate-400">Client websites live</p>

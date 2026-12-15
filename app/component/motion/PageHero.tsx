@@ -73,8 +73,8 @@ export default function PageHero({
       <div className="relative mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-8">
         <div className="max-w-2xl text-center lg:text-left">
           <span
-            className="fx-rise !inline-flex items-center gap-2 whitespace-nowrap rounded-full border bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur-md sm:text-sm"
-            style={{ animationDelay: "150ms", borderColor: `${accent}66`, color: accent }}
+            className="fx-rise !inline-flex items-center gap-2 whitespace-nowrap glass rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest sm:text-sm"
+            style={{ animationDelay: "150ms", color: accent }}
           >
             <Icon className="h-4 w-4" />
             {eyebrow}
@@ -93,7 +93,7 @@ export default function PageHero({
           </p>
 
           <ul
-            className="fx-rise !grid mt-8 max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 mx-auto lg:mx-0"
+            className="fx-rise glass !grid mt-8 max-w-xl grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-2 mx-auto lg:mx-0"
             style={{ animationDelay: "1100ms" }}
           >
             {features.map((f) => (
@@ -111,7 +111,7 @@ export default function PageHero({
             <Magnetic>
               <Link
                 href={primary.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold text-[#04141c] shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold text-[#04141c] shadow-lg transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
                 style={{ background: accent, boxShadow: `0 10px 30px ${accent}55` }}
               >
                 {primary.label}
@@ -120,7 +120,7 @@ export default function PageHero({
             </Magnetic>
             <a
               href={secondary.href}
-              className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-full glass rounded-full px-7 py-3.5 font-semibold text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 hover:border-white active:scale-[0.98]"
             >
               {secondary.label}
             </a>

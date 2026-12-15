@@ -27,9 +27,11 @@ export default function ChromeGate({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <div className="fx-ambient" aria-hidden><i /></div>
       <ScrollEffects />
       <TopMenu />
-      {children}
+      <main id="main">{children}</main>
       <Footer />
     </>
   );

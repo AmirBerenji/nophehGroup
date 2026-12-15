@@ -22,7 +22,7 @@ export default function Header() {
         {/* The ONLY navigation element on this page: back to the main website */}
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-[#023047] shrink-0 transition-all duration-300 hover:border-[#209EBB] hover:text-[#209EBB] active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-[#023047] shrink-0 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#209EBB] hover:text-[#209EBB] active:scale-95"
         >
           <Home className="w-4 h-4" />
           Գլխավոր

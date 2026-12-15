@@ -27,7 +27,7 @@ export default function BannerMainPage() {
     >
       <div className="fx-parallax-fade text-slate-100 px-6 md:px-20 lg:px-56 will-change-transform">
         <span
-          className="fx-rise !inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-slate-100/30 bg-white/5 px-4 py-1.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider sm:tracking-widest text-slate-100/80 backdrop-blur-md"
+          className="fx-rise glass !inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-1.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider sm:tracking-widest text-slate-100/80"
           style={{ animationDelay: "200ms" }}
         >
           <span className="relative flex h-2 w-2 shrink-0">
@@ -38,7 +38,7 @@ export default function BannerMainPage() {
         </span>
 
         <h1 className="mt-6 font-bold text-4xl md:text-6xl lg:text-7xl [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
-          <span className="ml-3 text-4xl md:text-6xl lg:text-7xl text-[#209EBB] tracking-tight inline-block">
+          <span translate="no" className="ml-3 text-4xl md:text-6xl lg:text-7xl text-[#209EBB] tracking-tight inline-block">
             <Letters text="NOFEH" start={450} step={90} />
           </span>
           <span className="ml-2 text-xl md:text-2xl lg:text-4xl text-[#fc8500] inline-block">
@@ -62,16 +62,16 @@ export default function BannerMainPage() {
         >
           <Link
             href="#service"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-all duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            View our work
+            View Our Service
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link
             href="#contactus"
-            className="inline-flex items-center justify-center rounded-full border border-slate-100/40 bg-white/5 px-7 py-3.5 font-semibold text-slate-100 backdrop-blur-md transition-all duration-300 hover:border-[#fc8500] hover:text-[#fc8500] hover:-translate-y-0.5 active:scale-[0.98]"
+            className="glass inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold text-slate-100 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#fc8500] hover:text-[#fc8500] hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            Get in touch
+            Get in Touch
           </Link>
         </div>
       </div>

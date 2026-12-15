@@ -28,7 +28,7 @@ export default function BusinessValue() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {points.map((point, index) => (
             <Reveal key={point} delay={(index % 2) * 100}>
-              <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-5 py-4 transition-all duration-300 hover:bg-[#209EBB]/5">
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-5 py-4 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#209EBB]/5">
                 <CheckCircle2 className="w-5 h-5 text-[#209EBB] shrink-0" />
                 <span className="text-sm sm:text-base font-medium text-[#023047]">
                   {point}

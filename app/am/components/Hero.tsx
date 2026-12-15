@@ -32,14 +32,14 @@ export default function Hero() {
           <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-4 text-base font-semibold text-white shadow-lg shadow-[#209EBB]/20 transition-all duration-300 hover:bg-[#fc8500] hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-4 text-base font-semibold text-white shadow-lg shadow-[#209EBB]/20 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#fc8500] hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0"
             >
               Կապվեք մեզ հետ
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="#services"
-              className="inline-flex items-center justify-center rounded-full border border-slate-200 px-7 py-4 text-base font-semibold text-[#023047] transition-all duration-300 hover:border-[#209EBB] hover:text-[#209EBB] hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 px-7 py-4 text-base font-semibold text-[#023047] transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#209EBB] hover:text-[#209EBB] hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0"
             >
               Իմանալ ավելին
             </Link>
