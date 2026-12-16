@@ -1,0 +1,127 @@
+
+> nopheh@0.1.0 dev
+> next dev -p 3400
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3400
+   - Network:      http://192.168.0.1:3400
+
+ ✓ Starting...
+ ✓ Ready in 4.5s
+ ○ Compiling /webdesign ...
+ ✓ Compiled /webdesign in 4s (770 modules)
+ GET /webdesign 200 in 5441ms
+ ✓ Compiled in 1771ms (296 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 1014ms (762 modules)
+ GET / 200 in 1798ms
+ ✓ Compiled /favicon.ico in 269ms (494 modules)
+ GET /favicon.ico 200 in 643ms
+ GET / 200 in 1148ms
+ GET /favicon.ico 200 in 105ms
+ ○ Compiling /webdesign ...
+ ✓ Compiled /webdesign in 1258ms (517 modules)
+ GET /webdesign 200 in 3112ms
+ ✓ Compiled in 594ms (299 modules)
+ GET /webdesign 200 in 103ms
+ ✓ Compiled in 493ms (299 modules)
+ GET /webdesign 200 in 79ms
+ ✓ Compiled in 441ms (299 modules)
+ GET /webdesign 200 in 75ms
+ ✓ Compiled in 404ms (299 modules)
+ GET /webdesign 200 in 91ms
+ ✓ Compiled in 2.7s (826 modules)
+ GET /webdesign 200 in 856ms
+ ✓ Compiled in 1337ms (808 modules)
+ GET /webdesign 200 in 288ms
+ ✓ Compiled in 605ms (304 modules)
+ ✓ Compiled in 492ms (304 modules)
+ GET /webdesign 200 in 498ms
+ GET /webdesign 200 in 70ms
+ ✓ Compiled in 649ms (304 modules)
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/webdesign'
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 7.4s (1185 modules)
+ GET /webdesign 500 in 9390ms
+ GET /webdesign 200 in 532ms
+ GET /webdesign 200 in 93ms
+ GET /webdesign 200 in 98ms
+ GET /webdesign 200 in 651ms
+ GET /webdesign 200 in 304ms
+ GET /webdesign 200 in 899ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 888ms (732 modules)
+ GET /favicon.ico 200 in 1413ms
+ GET /webdesign 200 in 1519ms
+ GET /favicon.ico 200 in 52ms
+ GET /webdesign 200 in 651ms
+ GET /favicon.ico 200 in 37ms
+ GET /webdesign 200 in 756ms
+ GET /favicon.ico 200 in 54ms
+ GET /webdesign 200 in 1415ms
+ GET /favicon.ico 200 in 46ms
+ ✓ Compiled in 4.1s (1115 modules)
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /webdesign 200 in 2289ms
+ GET /webdesign 200 in 3247ms
+ GET /webdesign 200 in 3052ms
+ GET /webdesign 200 in 3061ms
+ GET /favicon.ico 200 in 123ms
+ GET /favicon.ico 200 in 62ms
+ GET /webdesign 200 in 735ms
+ GET /favicon.ico 200 in 41ms
+ GET /webdesign 200 in 742ms
+ GET /favicon.ico 200 in 38ms
+ GET /webdesign 200 in 965ms
+ GET /favicon.ico 200 in 287ms
+ GET /webdesign 200 in 3076ms
+ GET /favicon.ico 200 in 86ms
+ GET /webdesign 200 in 800ms
+ GET /favicon.ico 200 in 39ms
+ ✓ Compiled in 5s (1106 modules)
+ GET /webdesign 200 in 722ms
+ GET /webdesign 200 in 872ms
+ GET /favicon.ico 200 in 198ms
+ GET /webdesign 200 in 651ms
+ GET /favicon.ico 200 in 37ms
+ GET /webdesign 200 in 711ms
+ GET /favicon.ico 200 in 62ms
+ GET /webdesign 200 in 735ms
+ GET /favicon.ico 200 in 59ms
+ GET /webdesign 200 in 583ms
+ GET /favicon.ico 200 in 38ms
+ GET /webdesign 200 in 639ms
+ GET /favicon.ico 200 in 32ms
+ GET /webdesign 200 in 661ms
+ GET /favicon.ico 200 in 44ms
+ GET /webdesign 200 in 2709ms
+ GET /webdesign 200 in 3564ms
+ GET /favicon.ico 200 in 354ms
+ GET /webdesign 200 in 4101ms
+ GET /favicon.ico 200 in 131ms
+ GET /webdesign 200 in 572ms
+ GET /favicon.ico 200 in 44ms
+ GET /webdesign 200 in 980ms
+ GET /favicon.ico 200 in 127ms
+ GET /webdesign 200 in 913ms
+ GET /favicon.ico 200 in 36ms
+ GET /webdesign 200 in 483ms
+ GET /favicon.ico 200 in 24ms
+ GET /webdesign 200 in 570ms
+ GET /favicon.ico 200 in 25ms
+ GET /webdesign 200 in 543ms
+ GET /favicon.ico 200 in 30ms
+ GET /webdesign 200 in 866ms
+ GET /favicon.ico 200 in 37ms
+ GET /webdesign 200 in 753ms
+ GET /favicon.ico 200 in 27ms
+ GET /webdesign 200 in 906ms
+ GET /favicon.ico 200 in 160ms
+ ✓ Compiled in 4.4s (1106 modules)
+ GET /webdesign 200 in 908ms
+ GET /webdesign 200 in 854ms
+[?25h

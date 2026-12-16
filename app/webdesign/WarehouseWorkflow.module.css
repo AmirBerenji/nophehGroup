@@ -1,0 +1,105 @@
+/* Scoped styles for the warehouse workflow demo (nothing here leaks to other pages) */
+.section { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Fine grid behind the scene */
+.scene {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+/* Connectors: a hairline always visible, a teal trace drawn over it */
+.base { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; }
+.port { fill: rgba(255, 255, 255, 0.28); transition: fill 0.3s var(--ease-out); }
+.port[data-s="active"], .port[data-s="done"] { fill: #4fd0ee; }
+
+.flow {
+  fill: none;
+  stroke: #4fd0ee;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.flow[data-s="active"] {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(79, 208, 238, 0.7));
+  transition: stroke-dashoffset 0.8s var(--ease-out) var(--d, 0ms), opacity 0.2s ease var(--d, 0ms);
+}
+.flow[data-s="done"] {
+  stroke-dashoffset: 0;
+  opacity: 0.6;
+  stroke-width: 1.75;
+  transition: opacity 0.35s ease;
+}
+
+/* A small light travelling along the active connector */
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #d5f8ff;
+  box-shadow: 0 0 10px 3px rgba(79, 208, 238, 0.75);
+  offset-rotate: 0deg;
+  animation: travel 0.9s var(--ease-out) var(--d, 0ms) both;
+  pointer-events: none;
+}
+@keyframes travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Nodes: idle is dimmed but readable, route keeps full strength, active gets a ring */
+.node {
+  transition: opacity 0.4s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.node[data-a="false"] { opacity: 0.66; }
+.node[data-a="route"] { opacity: 1; }
+.node[data-a="true"] {
+  opacity: 1;
+  border-color: rgba(79, 208, 238, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(79, 208, 238, 0.3), 0 20px 50px -18px rgba(32, 158, 187, 0.6);
+}
+.node[data-a="true"][data-tone="orange"] {
+  border-color: rgba(252, 133, 0, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(252, 133, 0, 0.4), 0 20px 50px -18px rgba(252, 133, 0, 0.5);
+}
+
+/* Inventory pips inside each warehouse card */
+.pip {
+  aspect-ratio: 1 / 1.3;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+.pip[data-p="on"] { background: #4fd0ee; border-color: #4fd0ee; }
+.pip[data-p="reserved"] { background: #fc8500; border-color: #fc8500; }
+.pip[data-p="gone"] { background: transparent; border-style: dashed; border-color: rgba(252, 133, 0, 0.55); opacity: 0.7; }
+.pip[data-p="unknown"] { background: rgba(255, 255, 255, 0.04); }
+
+/* Short vertical connector (phone layout) */
+.vlink { position: relative; width: 2px; height: 26px; margin: 0 auto; background: rgba(255, 255, 255, 0.16); }
+.vlink::after { content: ""; position: absolute; inset: 0; background: #4fd0ee; transform: scaleY(0); transform-origin: top; transition: transform 0.6s var(--ease-out); }
+.vlink[data-s="active"]::after, .vlink[data-s="done"]::after { transform: scaleY(1); }
+.vlink[data-s="done"]::after { opacity: 0.55; }
+.vlink[data-s="active"]::after { box-shadow: 0 0 6px rgba(79, 208, 238, 0.8); }
+.vdot { position: absolute; left: -3.5px; width: 9px; height: 9px; border-radius: 9999px; background: #d5f8ff; box-shadow: 0 0 10px 3px rgba(79, 208, 238, 0.75); animation: vdown 0.8s var(--ease-out) both; }
+.vdot[data-up="true"] { animation-name: vup; }
+@keyframes vdown { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 9px); opacity: 0; } }
+@keyframes vup { 0% { top: calc(100% - 9px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 0; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow, .flow[data-s="active"], .flow[data-s="done"], .node, .pip, .port, .vlink::after { transition: none !important; }
+  .dot, .vdot { display: none !important; }
+}
