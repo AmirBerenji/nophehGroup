@@ -7,7 +7,7 @@ import { useDemoLoop } from "./demo/useDemo";
 import styles from "./demo/Demo.module.css";
 
 /* A fictional appointment business. Everything here is invented; nothing is requested or booked. */
-const DURATIONS = [3400, 3600, 3800, 4800] as const;
+const DURATIONS = [1100, 1600, 1600, 1800] as const;
 const BRAND = { name: "Fernwood Studio", ink: "#17302a", green: "#1f4d3f", cream: "#f7f2e9", sage: "#e9f0e6", clay: "#c9673a", line: "#e3dccd" };
 const SERVICE = { name: "Deep tissue massage", mins: 60, price: "$85" };
 const BOOKING = { id: "BK-4821", day: "Thu 18 Dec", time: "10:30", who: "Sample Guest" };
@@ -49,7 +49,7 @@ function Browser({ step, cycle }: { step: number; cycle: number }) {
         <div className="relative min-h-0 flex-1">
         {/* 1 · Discover */}
         <div className={styles.pane} data-on={step === 1} aria-hidden={step !== 1}>
-          <div key={`p1-${cycle}`} className="relative h-full px-4 pt-5 sm:px-6">
+          <div key={`p1-${cycle}`} className="relative h-full px-3 pt-4 sm:px-6 sm:pt-5">
             <p className="text-xs font-bold uppercase tracking-widest" style={{ color: BRAND.clay }}>Our services</p>
             <h4 className="mt-1 text-xl font-extrabold leading-tight sm:text-2xl">Restore, in an hour.</h4>
             <ul className="mt-4 space-y-2.5">
@@ -64,16 +64,16 @@ function Browser({ step, cycle }: { step: number; cycle: number }) {
                 </li>
               ))}
             </ul>
-            <MousePointer2 className={styles.cursor} style={{ left: 0, top: 0, ["--x0" as string]: "230px", ["--y0" as string]: "300px", ["--x1" as string]: "250px", ["--y1" as string]: "150px", color: BRAND.ink, fill: "#fff" }} aria-hidden />
+            <MousePointer2 className={styles.cursor} style={{ left: "76%", top: "8.2rem", ["--dx" as string]: "-80px", ["--dy" as string]: "90px", color: BRAND.ink, fill: "#fff" }} aria-hidden />
           </div>
         </div>
 
         {/* 2 · Choose a time */}
         <div className={styles.pane} data-on={step === 2} aria-hidden={step !== 2}>
-          <div key={`p2-${cycle}`} className="h-full px-4 pt-5 sm:px-6">
+          <div key={`p2-${cycle}`} className="relative h-full px-3 pt-4 sm:px-6 sm:pt-5">
             <p className="text-xs font-bold uppercase tracking-widest" style={{ color: BRAND.clay }}>{SERVICE.name} · {SERVICE.mins} min</p>
             <h4 className="mt-1 text-xl font-extrabold leading-tight sm:text-2xl">Pick a time</h4>
-            <div className="mt-3 flex gap-2 text-xs font-bold">
+            <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
               {["Wed 17 Dec", BOOKING.day, "Fri 19 Dec"].map((d) => (
                 <span key={d} className="rounded-full px-3 py-1.5" style={d === BOOKING.day ? { background: BRAND.green, color: "#fff" } : { background: "#fff", boxShadow: `0 0 0 1px ${BRAND.line}` }}>{d}</span>
               ))}
@@ -83,12 +83,13 @@ function Browser({ step, cycle }: { step: number; cycle: number }) {
                 <li key={t} className={`${t === BOOKING.time ? styles.pickTime : ""} rounded-xl py-3 text-center text-sm font-bold`} style={t === BOOKING.time ? { background: BRAND.green, color: "#fff" } : { background: "#fff", boxShadow: `0 0 0 1px ${BRAND.line}` }}>{t}</li>
               ))}
             </ul>
+            <MousePointer2 className={styles.cursor} style={{ left: "80%", top: "9.4rem", ["--dx" as string]: "-70px", ["--dy" as string]: "60px", color: BRAND.ink, fill: "#fff" }} aria-hidden />
           </div>
         </div>
 
         {/* 3 · Confirm */}
         <div className={styles.pane} data-on={step === 3} aria-hidden={step !== 3}>
-          <div key={`p3-${cycle}`} className="h-full px-4 pt-5 sm:px-6">
+          <div key={`p3-${cycle}`} className="h-full px-3 pt-4 sm:px-6 sm:pt-5">
             <p className="text-xs font-bold uppercase tracking-widest" style={{ color: BRAND.clay }}>Review and confirm</p>
             <div className="mt-3 rounded-xl bg-white p-4" style={{ boxShadow: `0 0 0 1px ${BRAND.line}` }}>
               <p className="text-base font-extrabold">{SERVICE.name}</p>
@@ -103,7 +104,7 @@ function Browser({ step, cycle }: { step: number; cycle: number }) {
         </div>
         {/* step 4: the site keeps showing the confirmation while attention moves to the phone */}
         <div className={styles.pane} data-on={step === 4} aria-hidden={step !== 4}>
-          <div className="h-full px-4 pt-5 sm:px-6">
+          <div className="h-full px-3 pt-4 sm:px-6 sm:pt-5">
             <p className="text-xs font-bold uppercase tracking-widest" style={{ color: BRAND.clay }}>You&rsquo;re booked</p>
             <div className="mt-3 rounded-xl p-4" style={{ background: BRAND.sage, color: BRAND.green }}>
               <p className="flex items-center gap-2 text-sm font-extrabold"><Check className="h-4 w-4" aria-hidden /> Booking confirmed · {BOOKING.id}</p>
@@ -187,14 +188,7 @@ export default function BookingDemo() {
   const { step, cycle } = loop;
 
   return (
-    <DemoSection
-      id="booking-demo"
-      eyebrow="WEBSITE + MOBILE APP"
-      title="One booking, from web to app."
-      intro="A visitor books on the website and sees the same appointment, with the same ID and time, in the mobile app."
-      srTitle="Website and mobile app: one booking, from web to app"
-      panelRef={panelRef}
-    >
+    <DemoSection panelRef={panelRef}>
       <DemoStage phase={loop.phase} active={loop.active}>
         <DemoProgress
           label="Booking steps"

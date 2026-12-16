@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Boxes, Check, Hash, MessageSquare, Sparkles, Webhook } from "lucide-react";
 import { DemoProgress, DemoSection, DemoStage } from "./demo/DemoParts";
 import { useDemoLoop } from "./demo/useDemo";
 import styles from "./demo/Demo.module.css";
 
 /* Mock data only. Read-only story: no live Slack, stock system or AI call is involved. */
-const DURATIONS = [3200, 3000, 3400, 4200, 4600] as const;
+const DURATIONS = [1100, 1200, 1300, 1600, 1300] as const;
 const SKU = "SKU-204";
 const QTY = 12;
 const STOCK = [
@@ -92,15 +92,25 @@ export default function SlackStockDemo() {
   const { step, cycle } = loop;
   const showReply = step === 5;
 
+  // The request visibly travels from the Slack message to the n8n node as soon as the demo opens.
+  const qRef = useRef<HTMLDivElement>(null);
+  const n8nRef = useRef<HTMLDivElement>(null);
+  const [fly, setFly] = useState<CSSProperties | null>(null);
+  useLayoutEffect(() => {
+    const p = panelRef.current?.getBoundingClientRect();
+    const q = qRef.current?.getBoundingClientRect();
+    const n = n8nRef.current?.getBoundingClientRect();
+    if (!p || !q || !n) return;
+    setFly({
+      "--x0": `${q.left - p.left + Math.min(q.width, 220) / 2}px`,
+      "--y0": `${q.top - p.top + q.height / 2}px`,
+      "--x1": `${n.left - p.left + n.width / 2}px`,
+      "--y1": `${n.top - p.top + n.height / 2}px`,
+    } as CSSProperties);
+  }, [cycle, panelRef]);
+
   return (
-    <DemoSection
-      id="ai-slack-workflow"
-      eyebrow="AI + N8N AUTOMATION"
-      title="A stock question, answered in Slack."
-      intro="A teammate asks in plain language. AI reads the question, n8n checks structured stock data, and plain code does the maths."
-      srTitle="AI and n8n automation: a stock question answered in Slack"
-      panelRef={panelRef}
-    >
+    <DemoSection panelRef={panelRef}>
       <DemoStage phase={loop.phase} active={loop.active}>
         <DemoProgress
           label="Automation steps"
@@ -114,6 +124,11 @@ export default function SlackStockDemo() {
           onNext={loop.next}
         />
 
+        {fly && (
+          <span key={`fly-${cycle}`} className={styles.flyChip} style={fly} aria-hidden>
+            Can we ship 12 units of SKU-204 today?
+          </span>
+        )}
         <div className="mt-6 grid grid-cols-1 gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-x-10">
           {/* Slack window (desktop). On phones it dissolves into two cards: the question first, the answer last. */}
           <div className="contents lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:rounded-2xl lg:border lg:border-white/15 lg:bg-white/5 lg:p-5 lg:backdrop-blur-xl">
@@ -128,7 +143,7 @@ export default function SlackStockDemo() {
               <Hash className="h-4 w-4 text-slate-300" aria-hidden /> warehouse-ops
               <span className="ml-auto text-xs font-medium text-slate-400">Sample conversation</span>
             </div>
-            <div key={cycle} className={`${styles.msg} mt-4 flex gap-3 lg:mt-0`}>
+            <div key={cycle} ref={qRef} className={`${styles.msg} mt-4 flex gap-3 lg:mt-0`}>
               <Avatar>M</Avatar>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-white">Maya <span className="ml-1 text-xs font-medium text-slate-400">10:24</span></p>
@@ -153,7 +168,7 @@ export default function SlackStockDemo() {
                           <ul className="mt-2 grid grid-cols-3 gap-2">
                             {STOCK.map((s) => (
                               <li key={s.loc} className="rounded-lg bg-white/5 px-2 py-1.5 text-center">
-                                <span className="block text-[11px] text-slate-300">Warehouse {s.loc}</span>
+                                <span className="block text-[11px] text-slate-300"><span className="sr-only sm:not-sr-only">Warehouse </span>{s.loc}</span>
                                 <span className="text-sm font-semibold tabular-nums text-white">{s.qty}</span>
                               </li>
                             ))}
@@ -181,7 +196,7 @@ export default function SlackStockDemo() {
                 const s = num === step ? "active" : num < step ? "done" : "idle";
                 return (
                   <li key={n.title}>
-                    <div className={`${styles.wnode} glass rounded-2xl p-3.5 sm:p-4`} data-s={s} aria-current={num === step ? "step" : undefined}>
+                    <div ref={i === 1 ? n8nRef : undefined} className={`${styles.wnode} glass rounded-2xl p-3.5 sm:p-4`} data-s={s} aria-current={num === step ? "step" : undefined}>
                       <div className="flex items-center gap-3">
                         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ${s === "idle" ? "text-slate-300" : "text-[#8fe9ff]"}`}>{n.icon}</span>
                         <div className="min-w-0 flex-1">

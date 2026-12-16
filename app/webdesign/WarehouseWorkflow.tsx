@@ -10,7 +10,7 @@ import styles from "./WarehouseWorkflow.module.css";
 /* Sample data. Illustrative only: not connected to any live system.   */
 /* ------------------------------------------------------------------ */
 type Step = 1 | 2 | 3 | 4 | 5;
-const DURATIONS = [3200, 3400, 3200, 3400, 3800] as const; // how long each step is shown; step 5 doubles as the "shipped" hold
+const DURATIONS = [1200, 1400, 1200, 1400, 1200] as const; // how long each step is shown; step 5 doubles as the "shipped" hold
 const ORDER = { units: 5, customer: "Sample Customer" };
 const orderId = (cycle: number) => `#${1042 + cycle}`;
 const WAREHOUSES = [
@@ -59,7 +59,7 @@ function connectorState(id: CId, step: Step): CState {
       return step === 5 ? "active" : "off";
   }
 }
-const DELAY: Record<CId, number> = { order: 0, checkA: 0, checkB: 90, checkC: 180, ship: 0, status: 520, sync: 0, };
+const DELAY: Record<CId, number> = { order: 0, checkA: 0, checkB: 60, checkC: 120, ship: 0, status: 200, sync: 0 };
 
 type NodeLevel = "true" | "route" | "false";
 function nodeLevel(node: "crm" | "cust" | "inv" | WKey, step: Step): NodeLevel {
@@ -213,10 +213,12 @@ const Pips = ({ pips, cols = 10 }: { pips: string[]; cols?: number }) => (
 );
 
 /** Short vertical connector for the phone layout. */
-function VLink({ s, up = false, k }: { s: CState; up?: boolean; k: string }) {
+function VLink({ s, up = false, k, label }: { s: CState; up?: boolean; k: string; label?: string }) {
   return (
     <div className={styles.vlink} data-s={s} aria-hidden>
-      {s === "active" && <span key={k} className={styles.vdot} data-up={up} />}
+      {s === "active" && (
+        <span key={k} className={`${styles.vdot} ${label ? styles.vchip : ""}`} data-up={up}>{label}</span>
+      )}
     </div>
   );
 }
@@ -292,14 +294,7 @@ export default function WarehouseWorkflow() {
   };
 
   return (
-    <DemoSection
-      id="warehouse-workflow"
-      eyebrow="WAREHOUSE & CRM INTEGRATION"
-      title="Three warehouses. One connected workflow."
-      intro="We connected three warehouses with inventory, orders, and CRM so teams can follow an order from stock check to customer update."
-      srTitle="Warehouse and CRM integration: three warehouses, one connected workflow"
-      panelRef={panelRef}
-    >
+    <DemoSection panelRef={panelRef}>
       <DemoStage phase={loop.phase} active={loop.active}>
         <DemoProgress
           label="Workflow steps"
@@ -335,7 +330,9 @@ export default function WarehouseWorkflow() {
             <div className="pointer-events-none absolute inset-0 z-20" aria-hidden>
               {(Object.keys(geo.paths) as CId[]).map((cid) =>
                 connectorState(cid, step) === "active" ? (
-                  <span key={`${cid}-${step}-${cycle}`} className={styles.dot} style={{ offsetPath: `path("${geo.paths[cid]}")`, "--d": `${DELAY[cid]}ms` } as CSSProperties} />
+                  <span key={`${cid}-${step}-${cycle}`} className={`${styles.dot} ${cid === "order" ? styles.chip : ""}`} style={{ offsetPath: `path("${geo.paths[cid]}")`, "--d": `${DELAY[cid]}ms` } as CSSProperties}>
+                    {cid === "order" ? `Order ${id}` : null}
+                  </span>
                 ) : null
               )}
             </div>
@@ -381,7 +378,7 @@ export default function WarehouseWorkflow() {
         {/* Phones and tablets: its own vertical composition, CRM → Inventory → three warehouses → Customer Record */}
         <div className="mx-auto mt-5 flex max-w-md flex-col lg:hidden">
           <CrmCard step={step} id={id} />
-          <VLink s={mobileLinks.top} up={step === 4} k={`t-${cycle}-${step}`} />
+          <VLink s={mobileLinks.top} up={step === 4} k={`t-${cycle}-${step}`} label={step === 1 ? `Order ${id}` : undefined} />
           <InvCard step={step} id={id} />
           <VLink s={mobileLinks.mid} k={`m-${cycle}-${step}`} />
           <div className="grid grid-cols-3 gap-2" role="group" aria-label="Warehouses">
