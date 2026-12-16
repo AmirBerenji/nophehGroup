@@ -30,7 +30,7 @@
   stroke-dashoffset: 0;
   opacity: 1;
   filter: drop-shadow(0 0 4px rgba(79, 208, 238, 0.7));
-  transition: stroke-dashoffset 0.8s var(--ease-out) var(--d, 0ms), opacity 0.2s ease var(--d, 0ms);
+  transition: stroke-dashoffset 0.4s var(--ease-out) var(--d, 0ms), opacity 0.2s ease var(--d, 0ms);
 }
 .flow[data-s="done"] {
   stroke-dashoffset: 0;
@@ -50,7 +50,7 @@
   background: #d5f8ff;
   box-shadow: 0 0 10px 3px rgba(79, 208, 238, 0.75);
   offset-rotate: 0deg;
-  animation: travel 0.9s var(--ease-out) var(--d, 0ms) both;
+  animation: travel 0.45s var(--ease-out) var(--d, 0ms) both;
   pointer-events: none;
 }
 @keyframes travel {
@@ -62,7 +62,7 @@
 
 /* Nodes: idle is dimmed but readable, route keeps full strength, active gets a ring */
 .node {
-  transition: opacity 0.4s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  transition: opacity 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
 .node[data-a="false"] { opacity: 0.66; }
 .node[data-a="route"] { opacity: 1; }
@@ -81,7 +81,7 @@
   aspect-ratio: 1 / 1.3;
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
 }
 .pip[data-p="on"] { background: #4fd0ee; border-color: #4fd0ee; }
 .pip[data-p="reserved"] { background: #fc8500; border-color: #fc8500; }
@@ -89,12 +89,12 @@
 .pip[data-p="unknown"] { background: rgba(255, 255, 255, 0.04); }
 
 /* Short vertical connector (phone layout) */
-.vlink { position: relative; width: 2px; height: 26px; margin: 0 auto; background: rgba(255, 255, 255, 0.16); }
-.vlink::after { content: ""; position: absolute; inset: 0; background: #4fd0ee; transform: scaleY(0); transform-origin: top; transition: transform 0.6s var(--ease-out); }
+.vlink { position: relative; width: 2px; height: 32px; margin: 0 auto; background: rgba(255, 255, 255, 0.16); }
+.vlink::after { content: ""; position: absolute; inset: 0; background: #4fd0ee; transform: scaleY(0); transform-origin: top; transition: transform 0.35s var(--ease-out); }
 .vlink[data-s="active"]::after, .vlink[data-s="done"]::after { transform: scaleY(1); }
 .vlink[data-s="done"]::after { opacity: 0.55; }
 .vlink[data-s="active"]::after { box-shadow: 0 0 6px rgba(79, 208, 238, 0.8); }
-.vdot { position: absolute; left: -3.5px; width: 9px; height: 9px; border-radius: 9999px; background: #d5f8ff; box-shadow: 0 0 10px 3px rgba(79, 208, 238, 0.75); animation: vdown 0.8s var(--ease-out) both; }
+.vdot { position: absolute; left: -3.5px; width: 9px; height: 9px; border-radius: 9999px; background: #d5f8ff; box-shadow: 0 0 10px 3px rgba(79, 208, 238, 0.75); animation: vdown 0.45s var(--ease-out) both; }
 .vdot[data-up="true"] { animation-name: vup; }
 @keyframes vdown { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 9px); opacity: 0; } }
 @keyframes vup { 0% { top: calc(100% - 9px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 0; opacity: 0; } }
@@ -103,3 +103,10 @@
   .flow, .flow[data-s="active"], .flow[data-s="done"], .node, .pip, .port, .vlink::after { transition: none !important; }
   .dot, .vdot { display: none !important; }
 }
+
+/* The order itself: a small labelled card that travels from the CRM toward Inventory & Orders */
+.chip { width: auto; height: auto; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; line-height: 1.2; color: #04141c; white-space: nowrap; background: #eafcff; box-shadow: 0 0 0 1px rgba(79, 208, 238, 0.7), 0 6px 20px -4px rgba(79, 208, 238, 0.9); }
+.vchip { left: 50%; width: auto; height: auto; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; color: #04141c; white-space: nowrap; background: #eafcff; box-shadow: 0 0 0 1px rgba(79, 208, 238, 0.7), 0 6px 20px -4px rgba(79, 208, 238, 0.9); transform: translateX(-50%); }
+.vlink { z-index: 5; }
+.vchip { animation-name: vchipdown; z-index: 6; }
+@keyframes vchipdown { 0% { top: -22px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }

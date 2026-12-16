@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -16,8 +17,8 @@ import styles from "./Demo.module.css";
 
 /* One small context so the three demos behave as a collection:
    a single pause switch, and a record of which demos are on screen. */
-type Ctx = { paused: boolean; report: (id: string, visible: boolean) => void };
-const DemoCtx = createContext<Ctx>({ paused: false, report: () => {} });
+type Ctx = { paused: boolean; report: (id: string, visible: boolean) => void; toggle: () => void };
+const DemoCtx = createContext<Ctx>({ paused: false, report: () => {}, toggle: () => {} });
 
 export function useReducedMotion() {
   return useSyncExternalStore(
@@ -33,30 +34,27 @@ export function useReducedMotion() {
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState<string[]>([]);
-  const reduced = useReducedMotion();
-  const report = useCallback((id: string, v: boolean) => {
-    setVisible((prev) => (prev.includes(id) === v ? prev : v ? [...prev, id] : prev.filter((x) => x !== id)));
-  }, []);
-  const show = visible.length > 0 && !reduced;
-
+  const report = useCallback(() => {}, []);
   return (
-    <DemoCtx.Provider value={{ paused, report }}>
-      {/* Discreet, keyboard-reachable switch for every demo. Only present while a demo is on screen. */}
-      <button
-        type="button"
-        onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
-        tabIndex={show ? 0 : -1}
-        aria-hidden={!show}
-        className={`${styles.pauseBtn} glass-strong fixed bottom-4 left-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold text-slate-100 sm:text-sm`}
-        data-show={show}
-      >
-        {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-        {paused ? "Resume animations" : "Pause animations"}
-      </button>
-      {children}
-    </DemoCtx.Provider>
+    <DemoCtx.Provider value={{ paused, report, toggle: () => setPaused((p) => !p) }}>{children}</DemoCtx.Provider>
+  );
+}
+
+/** Discreet pause switch that sits inside the open demo. Hidden under reduced motion (nothing autoplays then). */
+export function PauseButton() {
+  const { paused, toggle } = useContext(DemoCtx);
+  const reduced = useReducedMotion();
+  if (reduced) return null;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={paused}
+      className={`${styles.press} inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-xs font-semibold text-slate-200 hover:bg-white/10 sm:text-sm`}
+    >
+      {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+      {paused ? "Resume animations" : "Pause animations"}
+    </button>
   );
 }
 
@@ -67,7 +65,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
  * The clock only runs while the demo is on screen, the tab is visible, nobody paused it,
  * and the visitor hasn't asked for reduced motion.
  */
-const FADE_MS = 450;
+const FADE_MS = 220;
 export function useDemoLoop(ref: RefObject<HTMLElement | null>, durations: readonly number[]) {
   const { paused, report } = useContext(DemoCtx);
   const reduced = useReducedMotion();
@@ -79,6 +77,12 @@ export function useDemoLoop(ref: RefObject<HTMLElement | null>, durations: reado
   const [phase, setPhase] = useState<"play" | "out" | "reset">("play");
   const n = durations.length;
 
+  // Start on the very first frame: if the panel is already on screen when it mounts, don't wait for the observer.
+  useLayoutEffect(() => {
+    const r = ref.current?.getBoundingClientRect();
+    if (r && r.bottom > 0 && r.top < window.innerHeight) setInView(true);
+  }, [ref]);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -87,7 +91,7 @@ export function useDemoLoop(ref: RefObject<HTMLElement | null>, durations: reado
         setInView(e.isIntersecting);
         report(id, e.isIntersecting);
       },
-      { threshold: 0.1 }
+      { threshold: 0 }
     );
     io.observe(el);
     return () => {
@@ -117,7 +121,7 @@ export function useDemoLoop(ref: RefObject<HTMLElement | null>, durations: reado
         setPhase("reset");
       }, FADE_MS);
     } else {
-      t = window.setTimeout(() => setPhase("play"), 90);
+      t = window.setTimeout(() => setPhase("play"), 40);
     }
     return () => window.clearTimeout(t);
   }, [active, phase, step, n, durations]);

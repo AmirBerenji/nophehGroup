@@ -2,54 +2,24 @@
 
 import { type CSSProperties, type ReactNode, type RefObject } from "react";
 import { SkipForward } from "lucide-react";
-import Reveal from "../../component/motion/Reveal";
-import SectionTitle from "../../component/motion/SectionTitle";
 import styles from "./Demo.module.css";
 
-/** Same header, spacing and glass panel for all three demos, so they read as one collection. */
+/** The panel every demo lives in. Mounted only while its row is open, so a closed demo costs nothing. */
 export function DemoSection({
-  id,
-  eyebrow,
-  title,
-  intro,
-  srTitle,
   panelRef,
   children,
 }: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  intro: string;
-  srTitle: string;
   panelRef: RefObject<HTMLDivElement>;
   children: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={`${styles.section} relative w-full overflow-x-clip px-4 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-20 md:px-16 lg:px-24`}
-    >
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-[60%] -translate-x-1/2 rounded-full bg-[#209EBB]/10 blur-[130px]" />
-      <div className="relative mx-auto max-w-6xl">
-        <SectionTitle eyebrow={eyebrow} title={title} accent="#4fd0ee" />
-        <span id={`${id}-title`} className="sr-only">{srTitle}</span>
-
-        <Reveal className="-mt-8 mb-8 text-center sm:-mt-9 sm:mb-10">
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{intro}</p>
-          <p className="glass mx-auto mt-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#4fd0ee]" aria-hidden />
-            Interactive demo · sample data
-          </p>
-        </Reveal>
-
-        <Reveal variant="up" threshold={0.03}>
-          <div ref={panelRef} className={`${styles.scene} glass rounded-[1.75rem] p-3 sm:p-6 lg:p-8`}>
-            {children}
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <div ref={panelRef} className={`${styles.section} ${styles.scene} relative rounded-2xl border border-white/10 bg-black/15 p-2.5 sm:p-5 lg:p-7`}>
+      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#4fd0ee]" aria-hidden />
+        Interactive demo · sample data
+      </p>
+      {children}
+    </div>
   );
 }
 
