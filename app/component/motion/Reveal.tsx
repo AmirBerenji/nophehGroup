@@ -10,6 +10,8 @@ type RevealProps = {
   /** Stagger delay in ms */
   delay?: number;
   className?: string;
+  /** Share of the element that must be visible; lower it for very tall blocks */
+  threshold?: number;
 };
 
 /** Scroll-triggered cinematic reveal (blur + slide / scale / curtain). */
@@ -18,6 +20,7 @@ export default function Reveal({
   variant = "up",
   delay = 0,
   className = "",
+  threshold = 0.15,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -31,11 +34,11 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+      { threshold, rootMargin: "0px 0px -8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div

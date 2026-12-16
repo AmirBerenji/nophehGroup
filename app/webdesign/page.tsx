@@ -5,6 +5,10 @@ import PageHero from "../component/motion/PageHero";
 import SectionTitle from "../component/motion/SectionTitle";
 import Reveal from "../component/motion/Reveal";
 import Counter from "../component/motion/Counter";
+import WarehouseWorkflow from "./WarehouseWorkflow";
+import SlackStockDemo from "./SlackStockDemo";
+import BookingDemo from "./BookingDemo";
+import { DemoProvider } from "./demo/useDemo";
 
 export const metadata: Metadata = {
   title: "Website & App Design",
@@ -72,11 +76,17 @@ export default function WebDesignPage() {
         description="We blend creativity with functionality to create visually stunning, user-friendly websites and apps that captivate your audience and drive engagement. Every element is tailored to your business goals so your digital platform doesn't just look great — it converts."
         features={features}
         primary={{ label: "Start Your Project", href: "/#contactus" }}
-        secondary={{ label: "See Our Work", href: "#our-clients" }}
+        secondary={{ label: "See Our Work", href: "#warehouse-workflow" }}
         image="/assets/websitedesign.jpg"
         imageAlt="Website and app design"
         accent="#4ade80"
       />
+
+      <DemoProvider>
+        <WarehouseWorkflow />
+        <SlackStockDemo />
+        <BookingDemo />
+      </DemoProvider>
 
       <section id="our-clients" className="relative w-full overflow-hidden px-4 py-20 sm:py-28">
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[60%] -translate-x-1/2 rounded-full bg-green-400/10 blur-[130px]" />
