@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Variant = "up" | "left" | "right" | "scale" | "curtain";
 
@@ -23,18 +23,25 @@ export default function Reveal({
   threshold = 0.15,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
+  // IntersectionObserver reports elements that are already on screen right after mount,
+  // so nothing needs to be measured synchronously (no layout thrash).
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("is-visible");
+          setVisible(true);
           io.disconnect();
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" }
+      { threshold, rootMargin: "0px 0px 15% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -44,7 +51,7 @@ export default function Reveal({
     <div
       ref={ref}
       data-variant={variant}
-      className={`fx-reveal ${className}`}
+      className={`fx-reveal${visible ? " is-visible" : ""} ${className}`.trim()}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

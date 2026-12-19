@@ -1,23 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-
-/** Splits text into per-letter spans that rise in with a stagger (pure CSS). */
-function Letters({ text, start = 0, step = 55, inner = "" }: { text: string; start?: number; step?: number; inner?: string }) {
-  return (
-    <>
-      {text.split("").map((ch, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="fx-rise"
-          style={{ animationDelay: `${start + i * step}ms` }}
-        >
-          <span className={inner}>{ch === " " ? " " : ch}</span>
-        </span>
-      ))}
-    </>
-  );
-}
+import { AnimatedLetters, AnimatedWords } from "./motion/AnimatedText";
+import { HOME } from "../content/home";
 
 export default function BannerMainPage() {
   return (
@@ -25,7 +9,7 @@ export default function BannerMainPage() {
       className="relative h-screen w-full bg-transparent flex flex-col justify-center items-center text-center md:text-left overflow-hidden"
       id="home"
     >
-      <div className="fx-parallax-fade text-slate-100 px-6 md:px-20 lg:px-56 will-change-transform">
+      <div className="fx-parallax-fade text-slate-100 px-6 md:px-16 lg:px-40 will-change-transform">
         <span
           className="fx-rise glass !inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-1.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider sm:tracking-widest text-slate-100/80"
           style={{ animationDelay: "200ms" }}
@@ -34,44 +18,49 @@ export default function BannerMainPage() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fc8500] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#fc8500]" />
           </span>
-          Creative &amp; Digital Studio &middot; Yerevan, Armenia
+          {HOME.hero.pill}
         </span>
 
-        <h1 className="mt-6 font-bold text-4xl md:text-6xl lg:text-7xl [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
-          <span translate="no" className="ml-3 text-4xl md:text-6xl lg:text-7xl text-[#209EBB] tracking-tight inline-block">
-            <Letters text="NOFEH" start={450} step={90} />
+        {/* Logo lockup: decorative, not a heading. The one H1 below carries the keywords. */}
+        <p aria-hidden="true" translate="no" className="mt-6 font-bold [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
+          <span className="text-4xl text-[#209EBB] tracking-tight md:text-6xl lg:text-7xl">
+            <AnimatedLetters text={HOME.hero.brandLine.brand} start={150} step={80} />
+          </span>{" "}
+          <span className="text-xl text-[#fc8500] md:text-3xl lg:text-4xl">
+            <AnimatedLetters text={HOME.hero.brandLine.rest} start={650} step={40} />
           </span>
-          <span className="ml-2 text-xl md:text-2xl lg:text-4xl text-[#fc8500] inline-block">
-            <Letters text="Code Studio" start={950} step={45} />
-          </span>
-          <span className="sr-only">
-            NOFEH Code Studio &mdash; Web &amp; App Design, Photography and Marketing Agency in Yerevan, Armenia
-          </span>
+        </p>
+
+        <h1
+          aria-label={HOME.hero.h1}
+          className="mt-4 font-bold text-lg leading-tight text-white sm:text-xl md:text-2xl lg:text-3xl [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]"
+        >
+          <AnimatedWords text={HOME.hero.h1} start={300} step={55} />
         </h1>
 
         <p
-          className="fx-rise !block mt-6 text-xl md:text-2xl lg:text-3xl text-[#fc8500]"
-          style={{ animationDelay: "1500ms" }}
+          className="fx-rise !block mt-5 text-lg font-semibold text-[#ffa733] md:text-xl lg:text-2xl [text-shadow:0_2px_14px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.8)]"
+          style={{ animationDelay: "900ms" }}
         >
-          Where code feels and images speak
+          {HOME.hero.subtitle}
         </p>
 
         <div
-          className="fx-rise !flex mt-12 flex-col sm:flex-row gap-4 justify-center md:justify-start"
-          style={{ animationDelay: "1800ms" }}
+          className="fx-rise !flex mt-10 flex-col sm:flex-row gap-3 sm:mt-12 sm:gap-4 justify-center md:justify-start"
+          style={{ animationDelay: "1100ms" }}
         >
           <Link
-            href="#service"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#209EBB] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
+            href={HOME.hero.primary.href}
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#17809a] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            View Our Service
+            {HOME.hero.primary.label}
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link
-            href="#contactus"
-            className="glass inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold text-slate-100 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#fc8500] hover:text-[#fc8500] hover:-translate-y-0.5 active:scale-[0.98]"
+            href={HOME.hero.secondary.href}
+            className="glass inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3.5 font-semibold text-slate-100 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:border-[#fc8500] hover:text-[#fc8500] hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            Get in Touch
+            {HOME.hero.secondary.label}
           </Link>
         </div>
       </div>

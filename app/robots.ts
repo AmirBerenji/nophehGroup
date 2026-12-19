@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://www.nofehstudio.com";
+import { SITE } from "./config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

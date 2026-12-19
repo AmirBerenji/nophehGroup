@@ -2,7 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone, Mail, ArrowRight } from "lucide-react";
+import { SITE } from "../config/site";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const links = [
@@ -10,6 +11,16 @@ const links = [
   { id: "about", label: "About", href: "/#about" },
   { id: "service", label: "Services", href: "/#service" },
   { id: "contactus", label: "Contact", href: "/#contactus" },
+];
+/** Direct links to every service page, shown in the mobile menu */
+const serviceLinks = [
+  { label: "Photography", href: "/photography", sub: [
+    { label: "Product", href: "/photography/product" },
+    { label: "Real estate & interior", href: "/photography/property" },
+    { label: "Event", href: "/photography/event" },
+  ] },
+  { label: "Website & app design", href: "/webdesign", sub: [] },
+  { label: "Marketing strategy", href: "/marketing", sub: [] },
 ];
 const sections = links.map((l) => l.id);
 const servicePaths = ["/photography", "/webdesign", "/marketing"];
@@ -22,6 +33,8 @@ export default function TopMenu() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
@@ -55,6 +68,33 @@ export default function TopMenu() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Mobile menu: lock page scroll, close on Escape, keep focus inside while open
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const items = () =>
+      Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? []).concat(toggleRef.current ? [toggleRef.current] : []);
+    items()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      } else if (e.key === "Tab") {
+        const f = items();
+        if (f.length === 0) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
   // Sliding highlight behind the active link
   useLayoutEffect(() => {
     const measure = () => {
@@ -80,8 +120,8 @@ export default function TopMenu() {
             : "border-white/10 bg-[#04141c]/35"
         }`}
       >
-        <Link href="/#home" aria-label="Nofeh Code Studio home" className="shrink-0">
-          <Image src="/assets/logo.png" alt="Nofeh Code Studio" width={40} height={40} className="h-9 w-auto" />
+        <Link href="/#home" aria-label="Nofeh Code Studio home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center">
+          <Image src="/assets/logo.png" alt="Nofeh Code Studio" width={49} height={36} sizes="49px" priority className="h-9 w-[49px]" />
         </Link>
 
         {/* Desktop links */}
@@ -112,32 +152,36 @@ export default function TopMenu() {
 
         <button
           type="button"
+          ref={toggleRef}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
         </button>
       </nav>
 
       {/* Mobile panel */}
       <div
-        className={`mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#04141c]/90 backdrop-blur-xl transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
-          open ? "max-h-80 opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
+        id="mobile-menu"
+        ref={panelRef}
+        role={open ? "dialog" : undefined}
+        aria-label="Site menu"
+        inert={!open}
+        className={`mx-auto mt-2 max-w-5xl overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-[#04141c]/95 backdrop-blur-xl transition-[transform,opacity,max-height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          open ? "max-h-[calc(100dvh-5.5rem)] opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
         }`}
       >
         <ul className="flex flex-col p-3">
-          {links.map((l, i) => (
-            <li
-              key={l.id}
-              style={{ transitionDelay: open ? `${i * 60}ms` : "0ms" }}
-              className={`transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
-            >
+          {links.map((l) => (
+            <li key={l.id}>
               <Link
                 href={l.href}
-                className={`block rounded-2xl px-4 py-3 text-base font-medium ${
-                  active === l.id ? "bg-white/10 text-white" : "text-slate-300"
+                onClick={() => setOpen(false)}
+                className={`flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-medium ${
+                  active === l.id ? "bg-white/10 text-white" : "text-slate-200"
                 }`}
               >
                 {l.label}
@@ -145,6 +189,57 @@ export default function TopMenu() {
             </li>
           ))}
         </ul>
+
+        <div className="border-t border-white/10 px-3 pb-2 pt-3">
+          <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-widest text-slate-400">Our services</p>
+          <ul>
+            {serviceLinks.map((sv) => (
+              <li key={sv.href}>
+                <Link
+                  href={sv.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={pathname === sv.href ? "page" : undefined}
+                  className="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-white"
+                >
+                  {sv.label}
+                </Link>
+                {sv.sub.length > 0 && (
+                  <ul className="mb-1 ml-4 border-l border-white/15 pl-2">
+                    {sv.sub.map((sub) => (
+                      <li key={sub.href}>
+                        <Link
+                          href={sub.href}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm text-slate-300"
+                        >
+                          {sub.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-2 border-t border-white/10 p-3">
+          <Link
+            href="/#contactus"
+            onClick={() => setOpen(false)}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#209EBB] px-6 py-3 text-base font-semibold text-white"
+          >
+            Get a free consultation <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <a href={`tel:${SITE.phone.tel}`} className="glass flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-white">
+              <Phone className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> Call us
+            </a>
+            <a href={`mailto:${SITE.email}`} className="glass flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-white">
+              <Mail className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> Email us
+            </a>
+          </div>
+        </div>
       </div>
     </header>
   );

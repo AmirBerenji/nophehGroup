@@ -3,19 +3,19 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X, ChevronLeft, ChevronRight, ArrowLeft, Expand, ArrowUpRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ArrowLeft, Expand } from "lucide-react";
 import { GalleryImage } from "../models/galleryimage";
 
 interface ImageMasonryGalleryProps {
   images: GalleryImage[];
-  title?: string;
-  subtitle?: string;
   backHref?: string;
   backLabel?: string;
   children?: React.ReactNode;
 }
 
 const BATCH = 12;
+/** Phones show fewer photos per step and load more only on request */
+const BATCH_PHONE = 8;
 
 const galleries = [
   { label: "Product", href: "/photography/product" },
@@ -23,16 +23,20 @@ const galleries = [
   { label: "Events", href: "/photography/event" },
 ];
 
-/** 2 columns on phones, 3 on tablets, 4 on desktops. */
+/** 2 columns on phones (photos stay >= 170px wide), 3 on tablets, 4 on desktops. `phone` also drives smaller batches. */
 function useColumns() {
   const [cols, setCols] = useState(2);
+  const [phone, setPhone] = useState(true);
   useEffect(() => {
-    const set = () => setCols(window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2);
+    const set = () => {
+      setCols(window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2);
+      setPhone(window.innerWidth < 640);
+    };
     set();
     window.addEventListener("resize", set);
     return () => window.removeEventListener("resize", set);
   }, []);
-  return cols;
+  return { cols, phone };
 }
 
 /** One photo: reserves its real aspect ratio, shows a blurred preview, lazy-loads, reveals on scroll. */
@@ -48,17 +52,22 @@ function Tile({
   onOpen: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          el.classList.add("is-visible");
+          setVisible(true);
           io.disconnect();
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px 15% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -69,10 +78,10 @@ function Tile({
       ref={ref}
       type="button"
       onClick={onOpen}
-      aria-label={`Open photo ${index + 1}: ${image.alt}`}
+      aria-label={`Open photo ${index + 1} in full screen`}
       data-variant="up"
       style={{ transitionDelay: `${(index % 3) * 90}ms`, aspectRatio: `${image.width} / ${image.height}` }}
-      className="fx-reveal group relative block w-full overflow-hidden rounded-xl bg-white/5 text-left ring-1 ring-white/10 sm:rounded-2xl"
+      className={`fx-reveal${visible ? " is-visible" : ""} group relative block w-full overflow-hidden rounded-xl bg-white/5 text-left ring-1 ring-white/10 sm:rounded-2xl`}
     >
       <Image
         src={image.src}
@@ -85,9 +94,12 @@ function Tile({
         priority={priority}
         className="fx-settle h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <span className="glass absolute bottom-2.5 right-2.5 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full text-white opacity-0 transition-[transform,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-        <Expand className="h-4 w-4" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 max-sm:hidden transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      <span aria-hidden="true" className="absolute inset-x-3 bottom-3 line-clamp-2 max-sm:hidden pr-10 text-left text-xs font-medium leading-snug text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+        {image.caption ?? image.alt}
+      </span>
+      <span className="glass absolute bottom-2.5 right-2.5 flex h-9 w-9 max-sm:hidden translate-y-2 items-center justify-center rounded-full text-white opacity-0 transition-[transform,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        <Expand className="h-4 w-4" aria-hidden />
       </span>
     </button>
   );
@@ -95,40 +107,45 @@ function Tile({
 
 const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   images,
-  title = "",
-  subtitle,
   backHref,
   backLabel = "Back",
   children,
 }) => {
   const pathname = usePathname();
-  const cols = useColumns();
-  const [shown, setShown] = useState(BATCH);
+  const { cols, phone } = useColumns();
+  const batch = phone ? BATCH_PHONE : BATCH;
+  const [pages, setPages] = useState(1);
+  const shown = Math.min(pages * batch, images.length);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const sentinel = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState({ scale: 1, x: 0, y: 0 });
+  const pinch = useRef<{ d: number; scale: number } | null>(null);
+  const pan = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
 
   const signature = images.map((i) => i.src).join("|");
-  useEffect(() => setShown(BATCH), [signature]);
+  useEffect(() => setPages(1), [signature]);
 
   const visible = images.slice(0, shown);
   const done = shown >= images.length;
 
-  // Load the next batch shortly before the end of the grid scrolls into view
+  // Larger screens load the next batch shortly before the end of the grid scrolls into view.
+  // Phones use the "Load more" button only (no surprise jumps, easy to reach the footer).
   useEffect(() => {
     const el = sentinel.current;
-    if (!el || done) return;
+    if (!el || done || phone) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) setShown((n) => Math.min(n + BATCH, images.length));
+        if (e.isIntersecting) setPages((n) => n + 1);
       },
       { rootMargin: "400px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [done, shown, images.length]);
+  }, [done, shown, phone]);
 
   // Balanced columns: each photo goes to the shortest column, so appending never reshuffles
   const columns = useMemo(() => {
@@ -144,6 +161,8 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   }, [visible, cols]);
 
   const close = useCallback(() => setSelectedIndex(null), []);
+  const resetZoom = useCallback(() => setZoom({ scale: 1, x: 0, y: 0 }), []);
+  useEffect(() => { resetZoom(); }, [selectedIndex, resetZoom]);
   const prev = useCallback(
     () => setSelectedIndex((i) => (i === null ? i : i > 0 ? i - 1 : images.length - 1)),
     [images.length]
@@ -159,6 +178,15 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
       if (e.key === "Escape") close();
+      if (e.key === "Tab") {
+        // focus trap: keep Tab inside the dialog
+        const f = dialogRef.current?.querySelectorAll<HTMLElement>("button");
+        if (!f || f.length === 0) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!dialogRef.current?.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -192,7 +220,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
     "glass absolute z-10 flex h-12 w-12 items-center justify-center rounded-full text-white transition-[transform,background-color] duration-300 hover:bg-white/20 active:scale-90";
 
   return (
-    <div className="relative min-h-screen overflow-hidden px-4 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <div className="relative overflow-hidden px-3 pb-8 pt-2 sm:px-8">
       <div className="relative mx-auto max-w-7xl">
         {/* Top row: back link + switcher between the three galleries */}
         <div className="fx-rise !flex flex-wrap items-center justify-between gap-4">
@@ -211,7 +239,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
                 key={g.href}
                 href={g.href}
                 aria-current={pathname === g.href ? "page" : undefined}
-                className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition-[background-color,color] duration-300 ${
+                className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium transition-[background-color,color] duration-300 ${
                   pathname === g.href ? "bg-white text-[#04141c]" : "text-slate-200 hover:bg-white/10"
                 }`}
               >
@@ -221,31 +249,18 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
           </nav>
         </div>
 
-        {title && (
-          <div className="mb-10 mt-8 sm:mb-14 sm:mt-10">
-            <h1 className="text-4xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-              {title.split(" ").map((w, i) => (
-                <span key={i} className="fx-rise mr-[0.25em]" style={{ animationDelay: `${150 + i * 100}ms` }}>
-                  {w}
-                </span>
-              ))}
-            </h1>
-            <div className="fx-rule is-visible mt-5 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] to-[#fc8500]" />
-            <div className="fx-rise !flex mt-5 flex-wrap items-center gap-3" style={{ animationDelay: "600ms" }}>
-              {subtitle && <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>}
-              <span className="glass rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums text-white">
-                {images.length} photo{images.length === 1 ? "" : "s"}
-              </span>
-            </div>
-          </div>
-        )}
+        <p className="mb-6">
+          <span className="glass rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums text-white">
+            {images.length} photo{images.length === 1 ? "" : "s"}
+          </span>
+        </p>
 
         {children}
 
         {/* Balanced masonry */}
-        <div key={signature} className="flex items-start gap-3 sm:gap-4">
+        <div key={signature} className="flex items-start gap-2 sm:gap-4">
           {columns.map((col, c) => (
-            <div key={c} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
+            <div key={c} className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-4">
               {col.map((i) => (
                 <Tile
                   key={visible[i].src}
@@ -265,51 +280,64 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
             <button
               ref={sentinel}
               type="button"
-              onClick={() => setShown((n) => Math.min(n + BATCH, images.length))}
-              className="glass glass-hover min-h-12 rounded-full px-7 py-3 text-sm font-semibold text-white"
+              onClick={() => setPages((n) => n + 1)}
+              className="glass glass-hover min-h-12 w-full max-w-xs rounded-full px-7 py-3 text-base font-semibold text-white sm:w-auto sm:text-sm"
             >
-              Showing {shown} of {images.length} · Load More
+              Load more photos ({shown} of {images.length})
             </button>
-          ) : (
-            <div className="glass w-full max-w-2xl rounded-3xl p-6 sm:p-8">
-              <p className="text-sm font-medium uppercase tracking-widest text-[#4fd0ee]">
-                All {images.length} photos
-              </p>
-              <p className="mt-2 text-xl font-bold text-white sm:text-2xl">Want a shoot like this for your brand?</p>
-              <Link
-                href="/#contactus"
-                className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#fc8500] px-7 py-3 font-semibold text-[#04141c] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#ffa133] active:scale-[0.98]"
-              >
-                Book a Shoot
-                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          )}
+          ) : null}
         </div>
       </div>
 
       {current && selectedIndex !== null && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
-          className="fx-lightbox fixed inset-0 z-[10001] flex touch-pan-y items-center justify-center overscroll-contain bg-[#020c12]/95 p-3 backdrop-blur-md sm:p-4"
+          aria-describedby="lightbox-caption"
+          className="fx-lightbox fixed inset-0 z-[10001] flex items-center justify-center overscroll-contain bg-[#020c12]/95 p-3 backdrop-blur-md sm:p-4"
           onClick={close}
           onTouchStart={(e) => {
+            if (e.touches.length === 2) {
+              const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+              pinch.current = { d, scale: zoom.scale };
+              touch.current = null;
+              return;
+            }
+            if (zoom.scale > 1) {
+              pan.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, ox: zoom.x, oy: zoom.y };
+              return;
+            }
             touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
           }}
+          onTouchMove={(e) => {
+            if (e.touches.length === 2 && pinch.current) {
+              const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+              const scale = Math.min(4, Math.max(1, pinch.current.scale * (d / pinch.current.d)));
+              setZoom((z) => (scale === 1 ? { scale, x: 0, y: 0 } : { ...z, scale }));
+            } else if (e.touches.length === 1 && pan.current && zoom.scale > 1) {
+              setZoom((z) => ({
+                ...z,
+                x: pan.current!.ox + (e.touches[0].clientX - pan.current!.x),
+                y: pan.current!.oy + (e.touches[0].clientY - pan.current!.y),
+              }));
+            }
+          }}
           onTouchEnd={(e) => {
+            if (e.touches.length < 2) pinch.current = null;
+            if (pan.current && e.touches.length === 0) pan.current = null;
             const t = touch.current;
             touch.current = null;
-            if (!t) return;
+            if (!t || zoom.scale > 1 || e.changedTouches.length === 0) return;
             const dx = e.changedTouches[0].clientX - t.x;
             const dy = e.changedTouches[0].clientY - t.y;
             if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)();
             else if (dy > 90) close();
           }}
         >
-          <button ref={closeRef} onClick={close} className={`${btn} right-3 top-3 sm:right-4 sm:top-4`} aria-label="Close gallery">
-            <X size={24} />
+          <button ref={closeRef} onClick={close} className={`${btn} right-3 top-3 sm:right-4 sm:top-4`} aria-label="Close photo viewer">
+            <X size={24} aria-hidden />
           </button>
           <button
             onClick={(e) => {
@@ -319,7 +347,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
             className={`${btn} bottom-5 left-5 sm:bottom-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2`}
             aria-label="Previous image"
           >
-            <ChevronLeft size={26} />
+            <ChevronLeft size={26} aria-hidden />
           </button>
 
           <div className="flex max-h-[86vh] max-w-6xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
@@ -330,9 +358,13 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               alt={current.alt}
               width={current.width}
               height={current.height}
-              className="fx-lightbox-img max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl sm:rounded-2xl"
+              draggable={false}
+              onDoubleClick={() => setZoom((z) => (z.scale > 1 ? { scale: 1, x: 0, y: 0 } : { scale: 2, x: 0, y: 0 }))}
+              style={{ transform: `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})`, touchAction: "none" }}
+              className="fx-lightbox-img max-h-[78vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl sm:rounded-2xl"
             />
-            <p className="mt-4 text-sm tabular-nums text-slate-300">
+            <p id="lightbox-caption" className="mt-4 max-w-2xl text-center text-sm text-slate-200">{current.caption ?? current.alt}</p>
+            <p className="mt-1 text-xs tabular-nums text-slate-400" aria-live="polite">Photo{" "}
               {selectedIndex + 1} / {images.length}
             </p>
           </div>
@@ -345,7 +377,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
             className={`${btn} bottom-5 right-5 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2`}
             aria-label="Next image"
           >
-            <ChevronRight size={26} />
+            <ChevronRight size={26} aria-hidden />
           </button>
         </div>
       )}

@@ -6,21 +6,13 @@ import SectionTitle from "../component/motion/SectionTitle";
 import Reveal from "../component/motion/Reveal";
 import Counter from "../component/motion/Counter";
 import DemoAccordion from "./DemoAccordion";
+import { buildMetadata } from "../lib/seo";
+import { WEBDESIGN } from "../content/webdesign";
+import { SITE } from "../config/site";
+import ServiceJsonLd from "../component/seo/ServiceJsonLd";
+import { FaqSection, FinalCta, IncludedSection, IntroSection, PricingSection, ProcessSection, RemoteSection, RelatedServices } from "../component/sections/ServiceSections";
 
-export const metadata: Metadata = {
-  title: "Website & App Design",
-  description:
-    "Custom website and mobile app design services from Nofeh Code Studio — responsive, SEO-friendly, user-focused designs that turn visitors into customers.",
-  alternates: {
-    canonical: "https://www.nofehstudio.com/webdesign",
-  },
-  openGraph: {
-    title: "Website & App Design | Nofeh Code Studio",
-    description:
-      "Custom website and mobile app design services — responsive, SEO-friendly, user-focused designs that turn visitors into customers.",
-    url: "https://www.nofehstudio.com/webdesign",
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: WEBDESIGN.path, ...WEBDESIGN.seo });
 
 export default function WebDesignPage() {
   // Sample customer data - replace with your actual customer logos and URLs
@@ -33,13 +25,6 @@ export default function WebDesignPage() {
     { id: 6, name: "AURELIE", logo: "/assets/images/customer/aurelie.png", url: "https://bridal-inky.vercel.app/" },
     { id: 7, name: "Solace", logo: "/assets/images/customer/solace.png", url: "https://solace-livid-five.vercel.app/" },
     { id: 8, name: "Movement", logo: "/assets/images/customer/movement.png", url: "https://movement.college/crm" },
-  ];
-
-  const features = [
-    "Responsive, mobile-first layouts",
-    "SEO-friendly structure & speed",
-    "Custom UI/UX, not templates",
-    "Ongoing support & maintenance",
   ];
 
   const logoTile = (c: (typeof customers)[number], hidden = false) => (
@@ -55,7 +40,7 @@ export default function WebDesignPage() {
     >
       <Image
         src={c.logo}
-        alt={hidden ? "" : c.name}
+        alt={`${c.name} website logo`}
         width={150}
         height={150}
         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
@@ -65,30 +50,22 @@ export default function WebDesignPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Website & App Design"
-        icon={Code2}
-        titleBefore="Designs that turn visitors into"
-        titleAccent="customers"
-        description="We blend creativity with functionality to create visually stunning, user-friendly websites and apps that captivate your audience and drive engagement. Every element is tailored to your business goals so your digital platform doesn't just look great — it converts."
-        features={features}
-        primary={{ label: "Start Your Project", href: "/#contactus" }}
-        secondary={{ label: "See Our Work", href: "#how-it-works" }}
-        image="/assets/websitedesign.jpg"
-        imageAlt="Website and app design"
-        accent="#4ade80"
-      />
+      <ServiceJsonLd content={WEBDESIGN} />
+      <PageHero icon={Code2} {...WEBDESIGN.hero} />
+      <IntroSection data={WEBDESIGN.intro} accent={WEBDESIGN.hero.accent} />
+      <IncludedSection data={WEBDESIGN.included} accent={WEBDESIGN.hero.accent} />
+      <ProcessSection data={WEBDESIGN.process} accent={WEBDESIGN.hero.accent} />
 
       <DemoAccordion />
 
-      <section id="our-clients" className="relative w-full overflow-hidden px-4 py-20 sm:py-28">
+      <section id="our-clients" className="relative w-full overflow-hidden px-4 py-12 sm:py-28">
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[60%] -translate-x-1/2 rounded-full bg-green-400/10 blur-[130px]" />
         <div className="relative mx-auto max-w-6xl">
           <SectionTitle eyebrow="Trusted by" title="Brands we've helped grow online" accent="#4ade80" />
 
-          <Reveal variant="scale" className="glass mx-auto mb-14 w-fit rounded-3xl px-12 py-8 text-center">
-            <p className="text-6xl font-extrabold text-white sm:text-7xl">
-              <Counter to={customers.length} suffix="+" />
+          <Reveal variant="scale" className="glass mx-auto mb-8 w-fit rounded-3xl px-10 py-5 text-center sm:mb-14 sm:px-12 sm:py-8">
+            <p className="text-5xl font-extrabold text-white sm:text-7xl">
+              <Counter to={SITE.stats.clientWebsites} suffix="+" />
             </p>
             <p className="mt-2 text-sm uppercase tracking-widest text-slate-400">Client websites live</p>
           </Reveal>
@@ -101,6 +78,12 @@ export default function WebDesignPage() {
           </div>
         </div>
       </section>
+
+      <PricingSection data={WEBDESIGN.pricing} accent={WEBDESIGN.hero.accent} />
+      <RemoteSection data={WEBDESIGN.remote} accent={WEBDESIGN.hero.accent} />
+      <FaqSection data={WEBDESIGN.faq} accent={WEBDESIGN.hero.accent} />
+      <FinalCta data={WEBDESIGN.finalCta} accent={WEBDESIGN.hero.accent} />
+      <RelatedServices items={WEBDESIGN.related} />
     </>
   );
 }

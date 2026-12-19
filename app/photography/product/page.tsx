@@ -1,32 +1,19 @@
 import type { Metadata } from "next";
 import ImageMasonryGallery from "@/app/component/galleryimage";
-import { numbered, withMeta } from "@/app/lib/galleryMeta";
+import { withMeta } from "@/app/lib/galleryMeta";
+import { buildMetadata } from "@/app/lib/seo";
+import { PRODUCT } from "@/app/content/product";
+import PhotoServicePage from "../PhotoServicePage";
 
-export const metadata: Metadata = {
-  title: "Product Photography",
-  description:
-    "Clean, detail-focused product photography from Nofeh Code Studio that makes your products sell themselves.",
-  alternates: {
-    canonical: "https://www.nofehstudio.com/photography/product",
-  },
-  openGraph: {
-    title: "Product Photography | Nofeh Code Studio",
-    description:
-      "Clean, detail-focused product photography that makes your products sell themselves.",
-    url: "https://www.nofehstudio.com/photography/product",
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: PRODUCT.path, ...PRODUCT.seo });
 
 export default async function Page() {
-  const images = await withMeta(numbered("product", "product", 15, "Product"));
-
+  const images = await withMeta(PRODUCT.gallery ?? []);
   return (
-    <ImageMasonryGallery
-      images={images}
-      title="Product Photography"
-      subtitle="Clean, detail-focused shots that make your products sell themselves."
-      backHref="/photography"
-      backLabel="Back to Photography"
+    <PhotoServicePage
+      content={PRODUCT}
+      crumb="Product Photography"
+      gallery={<ImageMasonryGallery images={images} backHref="/photography" backLabel="Back to Photography" />}
     />
   );
 }

@@ -4,55 +4,25 @@ import { Camera, Code2, Megaphone, ArrowUpRight, Rocket } from "lucide-react";
 import Reveal from "./motion/Reveal";
 import Tilt from "./motion/Tilt";
 import Counter from "./motion/Counter";
+import { HOME } from "../content/home";
 
-const services = [
-  {
-    img: "/assets/brandphotography.jpg",
-    title: "Brand photography",
-    description: "Transform your brand with stunning visuals that tell your story.",
-    href: "/photography",
-    icon: Camera,
-    accent: "#35c4e6",
-    span: "lg:col-span-2 lg:row-span-2",
-    big: true,
-  },
-  {
-    img: "/assets/websitedesign.jpg",
-    title: "Website and app design",
-    description: "Turning your vision into a website that’s as powerful as it is beautiful.",
-    href: "/webdesign",
-    icon: Code2,
-    accent: "#4ade80",
-    span: "lg:col-span-2",
-    big: false,
-  },
-  {
-    img: "/assets/marketing.jpg",
-    title: "Marketing strategy",
-    description: "Unlock your brand's potential with tailored marketing strategies.",
-    href: "/marketing",
-    icon: Megaphone,
-    accent: "#fc8500",
-    span: "lg:col-span-2",
-    big: false,
-  },
+const look = [
+  { icon: Camera, accent: "#35c4e6", span: "lg:col-span-2 lg:row-span-2", big: true },
+  { icon: Code2, accent: "#4ade80", span: "lg:col-span-2", big: false },
+  { icon: Megaphone, accent: "#fc8500", span: "lg:col-span-2", big: false },
 ];
-
-const stats = [
-  { to: 8, suffix: "+", label: "Client websites live" },
-  { to: 3, suffix: "", label: "Core disciplines" },
-  { to: 4, suffix: "", label: "Photography specialities" },
-];
+const services = HOME.services.cards.map((c, i) => ({ ...c, ...look[i] }));
+const stats = HOME.stats;
 
 export default function Card() {
   return (
     <section className="relative w-full bg-[#04141c]/70 backdrop-blur-sm" id="service">
-      <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:px-10">
-        <Reveal className="mb-14 text-center">
+      <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-28 lg:px-10">
+        <Reveal className="mb-8 text-center sm:mb-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#4fd0ee] sm:text-sm">
-            What we do
+            {HOME.services.eyebrow}
           </p>
-          <h2 className="mt-3 text-3xl font-bold text-white md:text-5xl">Our Services</h2>
+          <h2 className="mt-3 text-3xl font-bold text-white md:text-5xl">{HOME.services.heading}</h2>
           <div className="fx-rule mx-auto mt-5 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] via-green-400 to-[#fc8500]" />
         </Reveal>
 
@@ -63,11 +33,11 @@ export default function Card() {
               <Tilt className="h-full" max={3}>
                 <Link
                   href={s.href}
-                  className="fx-glow-card fx-sheen fx-tap group glass-hover relative block h-full min-h-[300px] overflow-hidden rounded-3xl border border-white/15 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)] lg:min-h-0"
+                  className="fx-glow-card fx-sheen fx-tap group glass-hover relative block h-full min-h-[220px] overflow-hidden rounded-3xl border border-white/15 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)] lg:min-h-0"
                 >
                   <Image
                     src={s.img}
-                    alt=""
+                    alt={s.alt}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
@@ -88,30 +58,32 @@ export default function Card() {
                       </span>
                       <h3 className={`font-bold leading-tight text-white ${s.big ? "text-base sm:text-2xl" : "text-base sm:text-lg"}`}>{s.title}</h3>
                     </div>
-                    <p className={`mt-1.5 line-clamp-2 text-xs leading-snug text-slate-200 sm:mt-2 sm:text-sm sm:leading-relaxed ${s.big ? "sm:line-clamp-none" : "lg:line-clamp-1"}`}>{s.description}</p>
+                    <p className={`mt-1.5 text-sm leading-snug text-slate-200 sm:mt-2 sm:leading-relaxed ${s.big ? "" : "md:line-clamp-2 lg:line-clamp-1"}`}>{s.description}</p>
                   </div>
                 </Link>
               </Tilt>
             </Reveal>
           ))}
 
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={360 + i * 100} className="h-full">
-              <div className="glass glass-hover flex h-full min-h-[150px] flex-col justify-between rounded-3xl p-6">
-                <p className="text-5xl font-extrabold text-white">
-                  <Counter to={s.to} suffix={s.suffix} />
-                </p>
-                <p className="text-sm font-medium text-slate-300">{s.label}</p>
-              </div>
-            </Reveal>
-          ))}
+          <div className="grid grid-cols-3 gap-3 sm:col-span-2 sm:gap-4 lg:contents">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={360 + i * 100} className="h-full">
+                <div className="glass glass-hover flex h-full min-h-[104px] flex-col justify-between rounded-2xl p-3.5 sm:min-h-[150px] sm:rounded-3xl sm:p-6">
+                  <p className="text-3xl font-extrabold text-white sm:text-5xl">
+                    <Counter to={s.to} suffix={s.suffix} />
+                  </p>
+                  <p className="text-xs font-medium leading-tight text-slate-300 sm:text-sm">{s.label}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
-          <Reveal delay={660} className="h-full">
+          <Reveal delay={660} className="h-full sm:col-span-2 lg:col-span-1">
             <Link
               href="/#contactus"
-              className="fx-tap group relative flex h-full min-h-[150px] flex-col justify-between overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br from-[#209EBB] to-[#1856FF] p-6 shadow-[0_20px_50px_-20px_rgba(24,86,255,0.7)] transition-transform duration-500 hover:-translate-y-1"
+              className="fx-tap group relative flex h-full min-h-[64px] flex-row items-center justify-between gap-3 overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br from-[#209EBB] to-[#1856FF] p-4 shadow-[0_20px_50px_-20px_rgba(24,86,255,0.7)] lg:min-h-[150px] lg:flex-col lg:items-stretch lg:justify-between lg:p-6 transition-transform duration-500 hover:-translate-y-1"
             >
-              <Rocket className="h-7 w-7 text-white" />
+              <Rocket className="h-7 w-7 shrink-0 text-white" aria-hidden />
               <span className="flex items-end justify-between gap-2 text-xl font-bold leading-tight text-white">
                 Start a Project
                 <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -119,6 +91,25 @@ export default function Card() {
             </Link>
           </Reveal>
         </div>
+
+        <nav aria-label="Photography specialities" className="mt-8 text-center sm:mt-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 sm:text-sm">
+            {HOME.services.photographyLinks.heading}
+          </p>
+          <ul className="mt-4 flex flex-wrap justify-center gap-3">
+            {HOME.services.photographyLinks.items.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="glass glass-hover inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+                >
+                  {l.label}
+                  <ArrowUpRight className="h-4 w-4 text-[#4fd0ee]" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

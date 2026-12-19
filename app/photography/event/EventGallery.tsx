@@ -25,8 +25,6 @@ export default function EventGallery({ images: eventImages }: { images: Categori
   return (
     <ImageMasonryGallery
       images={filteredImages}
-      title="Events Photography"
-      subtitle="Candid, high-energy coverage that captures the moments that matter."
       backHref="/photography"
       backLabel="Back to Photography"
     >

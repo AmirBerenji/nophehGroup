@@ -3,77 +3,31 @@ import { Megaphone, Target, Search, BarChart3, Repeat } from "lucide-react";
 import PageHero from "../component/motion/PageHero";
 import SectionTitle from "../component/motion/SectionTitle";
 import Reveal from "../component/motion/Reveal";
+import { buildMetadata } from "../lib/seo";
+import { MARKETING } from "../content/marketing";
+import ServiceJsonLd from "../component/seo/ServiceJsonLd";
+import { FaqSection, FinalCta, IntroSection, PricingSection, ProcessSection, RemoteSection, RelatedServices } from "../component/sections/ServiceSections";
 
-export const metadata: Metadata = {
-  title: "Marketing Strategy",
-  description:
-    "Marketing strategy consultation from Nofeh Code Studio — audience research, brand positioning, and data-driven campaign strategy that turns attention into customers.",
-  alternates: {
-    canonical: "https://www.nofehstudio.com/marketing",
-  },
-  openGraph: {
-    title: "Marketing Strategy | Nofeh Code Studio",
-    description:
-      "Audience research, brand positioning, and data-driven campaign strategy that turns attention into customers.",
-    url: "https://www.nofehstudio.com/marketing",
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: MARKETING.path, ...MARKETING.seo });
 
-export default function MarketinPage() {
-  const features = [
-    "Audience & competitor research",
-    "Brand positioning that stands out",
-    "Channel-by-channel strategy",
-    "Data-driven, measurable results",
-  ];
-
-  const offerings = [
-    {
-      icon: Search,
-      title: "Audience research",
-      description: "We identify who your customers are and what makes them act.",
-    },
-    {
-      icon: Target,
-      title: "Brand positioning",
-      description: "A clear, consistent message that sets you apart from competitors.",
-    },
-    {
-      icon: BarChart3,
-      title: "Campaign strategy",
-      description: "Targeted plans across the channels that matter most to your goals.",
-    },
-    {
-      icon: Repeat,
-      title: "Ongoing optimization",
-      description: "We track performance and refine the approach as results come in.",
-    },
-  ];
+export default function MarketingPage() {
+  const icons = [Search, Target, BarChart3, Repeat];
+  const offerings = (MARKETING.included?.items ?? []).map((it, i) => ({ ...it, icon: icons[i % icons.length] }));
 
   return (
     <>
-      <PageHero
-        eyebrow="Marketing Strategy"
-        icon={Megaphone}
-        titleBefore="Strategies that turn attention into"
-        titleAccent="customers"
-        description="We analyze your brand's strengths and weaknesses to build a marketing strategy that actually fits your business. From identifying your ideal audience to optimizing every channel, we guide you with data-driven decisions that turn your vision into real, measurable growth."
-        features={features}
-        primary={{ label: "Book a Consultation", href: "/#contactus" }}
-        secondary={{ label: "See What We Offer", href: "#what-we-offer" }}
-        image="/assets/marketing.jpg"
-        imageAlt="Marketing strategy consultation"
-        accent="#fc8500"
-      />
+      <ServiceJsonLd content={MARKETING} />
+      <PageHero icon={Megaphone} {...MARKETING.hero} />
+      <IntroSection data={MARKETING.intro} accent={MARKETING.hero.accent} />
 
-      <section id="what-we-offer" className="relative w-full overflow-hidden px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
+      <section id="what-we-offer" className="relative w-full overflow-hidden px-4 py-12 sm:px-8 sm:py-28 md:px-16 lg:px-24">
         <div className="pointer-events-none absolute right-0 top-1/3 h-80 w-80 rounded-full bg-[#fc8500]/10 blur-[130px]" />
         <div className="relative mx-auto max-w-6xl">
-          <SectionTitle eyebrow="What we offer" title="A strategy built around your business" accent="#fc8500" />
+          <SectionTitle eyebrow={MARKETING.included?.eyebrow ?? ""} title={MARKETING.included?.heading ?? ""} accent={MARKETING.hero.accent} />
 
-          <ol className="relative grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-6">
+          <ol className="relative grid grid-cols-1 gap-5 lg:grid-cols-4 lg:gap-6">
             {/* connecting line */}
-            <Reveal className="pointer-events-none absolute bottom-0 left-6 top-0 w-px lg:hidden">
+            <Reveal className="pointer-events-none absolute bottom-0 left-5 top-0 w-px lg:hidden">
               <div className="fx-vline h-full w-full bg-gradient-to-b from-[#fc8500] to-[#209EBB]" />
             </Reveal>
             <Reveal className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px lg:block">
@@ -81,17 +35,17 @@ export default function MarketinPage() {
             </Reveal>
 
             {offerings.map((item, i) => (
-              <li key={item.title} className="relative pl-16 lg:pl-0 lg:pt-16">
-                <span className="absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#fc8500]/60 bg-[#04141c] text-lg font-bold text-[#fc8500] shadow-[0_0_30px_rgba(252,133,0,0.3)]">
+              <li key={item.title} className="relative pl-14 lg:pl-0 lg:pt-16">
+                <span className="absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#fc8500]/60 sm:h-12 sm:w-12 bg-[#04141c] text-lg font-bold text-[#fc8500] shadow-[0_0_30px_rgba(252,133,0,0.3)]">
                   {i + 1}
                 </span>
                 <Reveal delay={i * 150} variant="up">
-                  <div className="glass glass-hover group rounded-2xl p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fc8500]/10 text-[#fc8500] transition-colors duration-300 group-hover:bg-[#fc8500] group-hover:text-[#04141c]">
+                  <div className="glass glass-hover group rounded-2xl p-4 sm:p-6">
+                    <div className="hidden h-12 w-12 items-center justify-center rounded-xl bg-[#fc8500]/10 sm:flex text-[#fc8500] transition-colors duration-300 group-hover:bg-[#fc8500] group-hover:text-[#04141c]">
                       <item.icon className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
+                    <h3 className="text-base font-bold text-white sm:mt-4 sm:text-lg">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300 sm:mt-2">{item.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -99,6 +53,13 @@ export default function MarketinPage() {
           </ol>
         </div>
       </section>
+
+      <ProcessSection data={MARKETING.process} accent={MARKETING.hero.accent} />
+      <PricingSection data={MARKETING.pricing} accent={MARKETING.hero.accent} />
+      <RemoteSection data={MARKETING.remote} accent={MARKETING.hero.accent} />
+      <FaqSection data={MARKETING.faq} accent={MARKETING.hero.accent} />
+      <FinalCta data={MARKETING.finalCta} accent={MARKETING.hero.accent} />
+      <RelatedServices items={MARKETING.related} />
     </>
   );
 }
