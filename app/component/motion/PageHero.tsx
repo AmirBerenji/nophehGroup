@@ -1,15 +1,21 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
 import Magnetic from "./Magnetic";
+import { AnimatedWords } from "./AnimatedText";
 
 type Cta = { label: string; href: string };
 
 type PageHeroProps = {
   eyebrow: string;
   icon: LucideIcon;
-  titleBefore: string;
-  titleAccent: string;
+  /** The page's single <h1> */
+  h1: string;
+  /** Number of trailing H1 words that take the accent colour */
+  accentWords?: number;
+  /** Slogan under the H1 */
+  subtitle: string;
   description: string;
   features: string[];
   primary: Cta;
@@ -18,31 +24,21 @@ type PageHeroProps = {
   imageAlt: string;
   /** Hex accent color for this page */
   accent: string;
+  /** Optional visible breadcrumb rendered above the eyebrow */
+  breadcrumb?: ReactNode;
+  /** Photo strip shown on phones/tablets (portfolio shots above the fold) */
+  strip?: { href: string; label: string; src: string; alt: string }[];
+  /** href of the strip item that is the current page */
+  stripCurrent?: string;
 };
-
-/** Words that rise in one after another (pure CSS, server-rendered). */
-function Words({ text, start, accent }: { text: string; start: number; accent?: string }) {
-  return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span
-          key={i}
-          className="fx-rise mr-[0.25em]"
-          style={{ animationDelay: `${start + i * 90}ms`, color: accent }}
-        >
-          {w}
-        </span>
-      ))}
-    </>
-  );
-}
 
 /** Cinematic full-bleed hero shared by all inner pages. */
 export default function PageHero({
   eyebrow,
   icon: Icon,
-  titleBefore,
-  titleAccent,
+  h1,
+  accentWords = 1,
+  subtitle,
   description,
   features,
   primary,
@@ -50,10 +46,16 @@ export default function PageHero({
   image,
   imageAlt,
   accent,
+  breadcrumb,
+  strip,
+  stripCurrent,
 }: PageHeroProps) {
-  const beforeCount = titleBefore.split(" ").length;
+  const words = h1.split(" ");
+  const split = Math.max(0, words.length - accentWords);
+  const before = words.slice(0, split).join(" ");
+  const accented = words.slice(split).join(" ");
   return (
-    <section className="relative isolate flex min-h-[92vh] w-full items-center overflow-hidden bg-[#04141c] pt-32 pb-20 fx-grain">
+    <section className="relative isolate flex min-h-[70vh] w-full items-center overflow-hidden bg-[#04141c] pt-28 pb-12 fx-grain sm:min-h-[92vh] sm:pt-32 sm:pb-20">
       <Image
         src={image}
         alt={imageAlt}
@@ -62,7 +64,8 @@ export default function PageHero({
         sizes="100vw"
         className="fx-kenburns -z-30 object-cover"
       />
-      <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#04141c] via-[#04141c]/80 to-[#04141c]/30" />
+      <div className="absolute inset-0 -z-20 hidden bg-gradient-to-r from-[#04141c] via-[#04141c]/80 to-[#04141c]/30 lg:block" />
+      <div className="absolute inset-0 -z-20 bg-[#04141c]/70 lg:hidden" />
       <div className="absolute inset-0 -z-20 bg-gradient-to-t from-[#04141c] via-transparent to-[#04141c]/60" />
       <div
         className="fx-orb fx-orb-a -z-10 -left-20 top-1/4 h-[420px] w-[420px] opacity-30"
@@ -72,6 +75,7 @@ export default function PageHero({
 
       <div className="relative mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-8">
         <div className="max-w-2xl text-center lg:text-left">
+          {breadcrumb}
           <span
             className="fx-rise !inline-flex items-center gap-2 whitespace-nowrap glass rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest sm:text-sm"
             style={{ animationDelay: "150ms", color: accent }}
@@ -80,20 +84,34 @@ export default function PageHero({
             {eyebrow}
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
-            <Words text={titleBefore} start={350} />
-            <Words text={titleAccent} start={350 + beforeCount * 90} accent={accent} />
+          <h1
+            aria-label={h1}
+            className="mt-5 text-3xl font-bold leading-[1.1] min-[400px]:text-4xl text-white sm:text-5xl lg:text-6xl [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]"
+          >
+            {before && (
+              <>
+                <AnimatedWords text={before} start={150} step={70} />{" "}
+              </>
+            )}
+            <AnimatedWords text={accented} start={150 + split * 70} step={70} style={{ color: accent }} />
           </h1>
 
           <p
-            className="fx-rise !block mt-6 max-w-xl text-base leading-relaxed text-slate-200/90 sm:text-lg mx-auto lg:mx-0 text-left"
-            style={{ animationDelay: "900ms" }}
+            className="fx-rise !block mt-4 text-lg font-semibold sm:text-xl"
+            style={{ animationDelay: "500ms", color: accent }}
+          >
+            {subtitle}
+          </p>
+
+          <p
+            className="fx-rise !block mt-4 max-w-xl text-base leading-relaxed text-slate-200/90 sm:text-lg mx-auto lg:mx-0 text-left"
+            style={{ animationDelay: "700ms" }}
           >
             {description}
           </p>
 
           <ul
-            className="fx-rise glass !grid mt-8 max-w-xl grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-2 mx-auto lg:mx-0"
+            className="fx-rise glass max-sm:!hidden !grid mt-6 max-w-xl grid-cols-1 gap-2.5 rounded-2xl p-4 sm:mt-8 sm:grid-cols-2 sm:gap-3 sm:p-5 mx-auto lg:mx-0"
             style={{ animationDelay: "1100ms" }}
           >
             {features.map((f) => (
@@ -105,13 +123,13 @@ export default function PageHero({
           </ul>
 
           <div
-            className="fx-rise !flex mt-10 flex-col gap-4 sm:flex-row justify-center lg:justify-start"
+            className="fx-rise !flex mt-7 flex-col gap-3 sm:mt-10 sm:gap-4 sm:flex-row justify-center lg:justify-start"
             style={{ animationDelay: "1300ms" }}
           >
             <Magnetic>
               <Link
                 href={primary.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold text-[#04141c] shadow-lg transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group inline-flex items-center justify-center gap-2 min-h-12 rounded-full px-7 py-3.5 font-semibold text-[#04141c] shadow-lg transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
                 style={{ background: accent, boxShadow: `0 10px 30px ${accent}55` }}
               >
                 {primary.label}
@@ -120,11 +138,29 @@ export default function PageHero({
             </Magnetic>
             <a
               href={secondary.href}
-              className="inline-flex items-center justify-center rounded-full glass rounded-full px-7 py-3.5 font-semibold text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 hover:border-white active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-full glass min-h-12 rounded-full px-7 py-3.5 font-semibold text-white transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-0.5 hover:border-white active:scale-[0.98]"
             >
               {secondary.label}
             </a>
           </div>
+          {strip && strip.length > 0 && (
+            <nav aria-label="Photography portfolio highlights" className="mt-8 lg:hidden">
+              <ul className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:-mx-10 sm:px-10">
+                {strip.map((it, i) => (
+                  <li key={it.href} className="w-[68%] shrink-0 snap-center sm:w-[42%]">
+                    <Link
+                      href={it.href}
+                      aria-current={it.href === stripCurrent ? "page" : undefined}
+                      className={`relative block aspect-[4/3] overflow-hidden rounded-2xl border ${it.href === stripCurrent ? "border-white/70" : "border-white/20"}`}
+                    >
+                      <Image src={it.src} alt={it.alt} fill priority={i === 0} sizes="(min-width: 640px) 42vw, 68vw" quality={75} className="object-cover" />
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-8 text-left text-sm font-semibold text-white">{it.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </div>
 

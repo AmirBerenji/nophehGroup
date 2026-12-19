@@ -1,75 +1,26 @@
-import type { Metadata } from "next";
-// import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ChromeGate from "./component/chromegate";
+import JsRevealFlag from "./component/motion/JsRevealFlag";
+import JsonLd from "./component/seo/JsonLd";
+import { SITE } from "./config/site";
+import { businessSchema, websiteSchema } from "./lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], display: "swap" });
 
+/**
+ * Site-wide defaults only. Title, description, canonical, Open Graph and Twitter are set per page
+ * (see app/lib/seo.ts buildMetadata) so no page can inherit another page's canonical or og:url.
+ */
 export const metadata: Metadata = {
-  title: {
-    default:
-      "Nofeh Code Studio | Photography, Web Design, Mobile Apps & Marketing",
-    template: "%s | Nofeh Code Studio",
-  },
-  description:
-    "Nofeh Code Studio offers professional photography, custom web design, mobile app development, and digital marketing services. Transform your digital presence with our expert solutions.",
-  keywords: [
-    "photography services",
-    "web design",
-    "mobile app development",
-    "digital marketing",
-    "Nofeh Code Studio",
-    "custom website design",
-    "iOS app development",
-    "Android app development",
-    "SEO services",
-    "brand photography",
-    "UI/UX design",
-    "e-commerce development",
-    "social media marketing",
-  ],
-  authors: [{ name: "Amir Berenji" }],
-  creator: "Nofeh Code Studio",
-  publisher: "Nofeh Code Studio",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://www.nofehstudio.com"),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title:
-      "Nofeh Code Studio | Photography, Web Design, Mobile Apps & Marketing",
-    description:
-      "Transform your digital presence with professional photography, custom web design, mobile app development, and digital marketing services.",
-    url: "https://www.nofehstudio.com",
-    siteName: "Nofeh Code Studio",
-    images: [
-      {
-        url: "/og-image.jpg", // Add your Open Graph image
-        width: 1200,
-        height: 630,
-        alt: "Nofeh Code Studio - Digital Solutions",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Nofeh Code Studio | Photography, Web Design, Mobile Apps & Marketing",
-    description:
-      "Professional photography, web design, mobile apps & marketing services.",
-    images: ["/twitter-image.jpg"], // Add your Twitter card image
-    creator: "@nofehcodestudio", // Add your Twitter handle
-  },
+  metadataBase: new URL(SITE.url),
+  applicationName: SITE.name,
+  authors: [{ name: SITE.founder }],
+  creator: SITE.name,
+  publisher: SITE.name,
   robots: {
     index: true,
     follow: true,
@@ -82,71 +33,42 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "google-site-verification=vTdq19hKmIpPZqaIYAVG8NTj_4LcxWTGX2N05IWFSkQ", // Add Google Search Console verification
-    // yandex: "your-yandex-verification-code",
-    // bing: "your-bing-verification-code",
+    google: "google-site-verification=vTdq19hKmIpPZqaIYAVG8NTj_4LcxWTGX2N05IWFSkQ",
   },
-  category: "technology",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   other: {
-    "geo.region": "AM-ER", // Armenia - Yerevan
-    "geo.placename": "Yerevan",
-    "geo.position": "40.1776;44.5126", // Yerevan coordinates
-    ICBM: "40.1776, 44.5126",
+    "geo.region": SITE.location.regionCode,
+    "geo.placename": SITE.location.city,
+    "geo.position": `${SITE.location.geo.latitude};${SITE.location.geo.longitude}`,
+    ICBM: `${SITE.location.geo.latitude}, ${SITE.location.geo.longitude}`,
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: SITE.themeColor };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
-        {/* Additional meta tags that can't be added via Metadata API */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="theme-color" content="#04141c" />
-        <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "Nofeh Code Studio",
-        url: "https://www.nofehstudio.com",
-        logo: "https://www.nofehstudio.com/assets/logo.png",
-        sameAs: [
-          "https://www.facebook.com/share/1CoNkKtDE5/",
-          "https://www.instagram.com/nofeh_code_studio/",
-          "https://www.linkedin.com/in/nofeh-code-studio/",
-        ],
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+37495838831",
-          contactType: "customer service",
-          areaServed: "AM",
-          availableLanguage: ["English", "Armenian", "Persian"],
-        },
-      }),
-    }}
-  />
+        <JsonLd data={businessSchema()} />
+        <JsonLd data={websiteSchema()} />
       </head>
       <body className={jakarta.className}>
         {/* Google tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-67SXLCJ81Z"
-          strategy="afterInteractive"
-        />
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-67SXLCJ81Z');
+            gtag('config', '${SITE.gaId}');
           `}
         </Script>
         <ChromeGate>{children}</ChromeGate>
+        <JsRevealFlag />
         <Analytics />
       </body>
     </html>

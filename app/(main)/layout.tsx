@@ -11,12 +11,13 @@ export default function RootLayout({
       <div className="w-full fixed h-screen -z-30 top-0 overflow-hidden fx-grain">
         <Image
           src="/assets/background.jpeg"
-          alt="Nofeh Code Studio"
-          className="fx-kenburns absolute inset-0 w-full h-full object-cover"
-          width={0}
-          height={0}
+          alt=""
+          aria-hidden="true"
+          fill
           sizes="100vw"
+          quality={60}
           priority
+          className="fx-kenburns object-cover"
         />
         {/* Grade + vignette */}
         <div className="absolute inset-0 bg-black/55" />

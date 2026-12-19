@@ -5,47 +5,40 @@ import { Camera, ArrowUpRight, MapPin, PartyPopper } from "lucide-react";
 import PageHero from "../component/motion/PageHero";
 import SectionTitle from "../component/motion/SectionTitle";
 import Reveal from "../component/motion/Reveal";
+import { buildMetadata } from "../lib/seo";
+import { PHOTOGRAPHY } from "../content/photography";
+import ServiceJsonLd from "../component/seo/ServiceJsonLd";
+import { Breadcrumbs, FaqSection, FinalCta, IncludedSection, IntroSection, PricingSection, ProcessSection, RemoteSection, RelatedServices } from "../component/sections/ServiceSections";
+import { PHOTO_STRIP } from "../content/strip";
 
-export const metadata: Metadata = {
-  title: "Brand Photography",
-  description:
-    "Professional brand, product, real estate, and event photography from Nofeh Code Studio — images that build trust and make your brand unforgettable.",
-  alternates: {
-    canonical: "https://www.nofehstudio.com/photography",
-  },
-  openGraph: {
-    title: "Brand Photography | Nofeh Code Studio",
-    description:
-      "Professional brand, product, real estate, and event photography that build trust and make your brand unforgettable.",
-    url: "https://www.nofehstudio.com/photography",
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: PHOTOGRAPHY.path, ...PHOTOGRAPHY.seo });
 
 export default function PhotographyPage() {
-  const features = [
-    "Brand & product photography",
-    "Real estate & interior shoots",
-    "Full event coverage",
-    "Fast turnaround & editing",
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Photography", path: "/photography" },
   ];
 
-  const categories = [
+  const categories: { title: string; alt: string; description: string; img: string; href: string; icon: typeof Camera }[] = [
     {
       title: "Product Photography",
+      alt: "Product photography of fountain pens styled on a desk",
       description: "Clean, detail-focused shots that make your products sell themselves.",
       img: "/assets/product.jpg",
       href: "/photography/product",
       icon: Camera,
     },
     {
-      title: "Property Photography",
+      title: "Real Estate & Interior Photography",
+      alt: "Real estate and interior photography of a bright living room",
       description: "Real estate and interior photos that highlight every space at its best.",
       img: "/assets/property.jpg",
       href: "/photography/property",
       icon: MapPin,
     },
     {
-      title: "Events Photography",
+      title: "Event Photography",
+      alt: "Event photography of a cultural festival crowd",
       description: "Candid, high-energy coverage that captures the moments that matter.",
       img: "/assets/events.jpg",
       href: "/photography/event",
@@ -55,23 +48,13 @@ export default function PhotographyPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Brand Photography"
-        icon={Camera}
-        titleBefore="Make your brand"
-        titleAccent="unforgettable"
-        description="Our team specializes in brand, event, real estate, interior design, food, and product photography. We capture the true essence of your brand, creating images that build trust and attract attention — from every detail to the final composition."
-        features={features}
-        primary={{ label: "Book a Shoot", href: "/#contactus" }}
-        secondary={{ label: "View Categories", href: "#categories" }}
-        image="/assets/brandphotography.jpg"
-        imageAlt="Brand photography"
-        accent="#209EBB"
-      />
+      <ServiceJsonLd content={PHOTOGRAPHY} trail={trail} />
+      <PageHero icon={Camera} {...PHOTOGRAPHY.hero} breadcrumb={<Breadcrumbs trail={trail} />} strip={PHOTO_STRIP} stripCurrent="/photography" />
+      <IntroSection data={PHOTOGRAPHY.intro} accent={PHOTOGRAPHY.hero.accent} />
 
-      <section id="categories" className="relative px-4 py-20 sm:px-8 sm:py-28 md:px-16 lg:px-24">
+      <section id="categories" className="relative px-4 py-12 sm:px-8 sm:py-28 md:px-16 lg:px-24">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle eyebrow="Explore our work" title="Photography for every occasion" />
+          <SectionTitle eyebrow={PHOTOGRAPHY.portfolio?.eyebrow ?? ""} title={PHOTOGRAPHY.portfolio?.heading ?? ""} />
 
           <Reveal variant="up">
             <div className="flex flex-col gap-4 lg:h-[540px] lg:flex-row">
@@ -79,11 +62,11 @@ export default function PhotographyPage() {
                 <Link
                   href={c.href}
                   key={c.title}
-                  className="fx-tap group relative block h-80 overflow-hidden rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
+                  className="fx-tap group relative block h-60 overflow-hidden sm:h-80 rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
                 >
                   <Image
                     src={c.img}
-                    alt={c.title}
+                    alt={c.alt}
                     fill
                     sizes="(min-width: 1024px) 40vw, 100vw"
                     className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
@@ -101,7 +84,7 @@ export default function PhotographyPage() {
                       <c.icon className="h-5 w-5 shrink-0 text-[#4fd0ee] sm:mb-3 sm:h-6 sm:w-6" />
                       <h3 className="text-base font-bold leading-tight text-white sm:text-2xl lg:text-3xl">{c.title}</h3>
                     </div>
-                    <p className="mt-1.5 line-clamp-2 max-w-sm text-xs leading-snug text-slate-300 sm:mt-2 sm:text-sm sm:leading-relaxed lg:line-clamp-none lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <p className="mt-1.5 max-w-sm sm:line-clamp-2 text-xs leading-snug text-slate-300 sm:mt-2 sm:text-sm sm:leading-relaxed lg:line-clamp-none lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {c.description}
                     </p>
                   </div>
@@ -111,6 +94,14 @@ export default function PhotographyPage() {
           </Reveal>
         </div>
       </section>
+
+      <IncludedSection data={PHOTOGRAPHY.included} accent={PHOTOGRAPHY.hero.accent} />
+      <ProcessSection data={PHOTOGRAPHY.process} accent={PHOTOGRAPHY.hero.accent} />
+      <PricingSection data={PHOTOGRAPHY.pricing} accent={PHOTOGRAPHY.hero.accent} />
+      <RemoteSection data={PHOTOGRAPHY.remote} accent={PHOTOGRAPHY.hero.accent} />
+      <FaqSection data={PHOTOGRAPHY.faq} accent={PHOTOGRAPHY.hero.accent} />
+      <FinalCta data={PHOTOGRAPHY.finalCta} accent={PHOTOGRAPHY.hero.accent} />
+      <RelatedServices items={PHOTOGRAPHY.related} />
     </>
   );
 }

@@ -115,6 +115,16 @@ html {
   animation: rise-blur 1.1s var(--ease-cine) forwards;
 }
 
+/* Headline entrance that starts from a VISIBLE state (blur + slide), so the headline is painted on the first frame (LCP) */
+@keyframes rise-soft {
+  0%   { transform: translate3d(0, 0.5em, 0); filter: blur(8px); }
+  100% { transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.fx-rise-soft {
+  display: inline-block;
+  animation: rise-soft 0.9s var(--ease-cine) both;
+}
+
 /* Shimmering gradient text */
 @keyframes shimmer {
   to { background-position: 200% center; }
@@ -151,23 +161,18 @@ html {
 
 /* Scroll-reveal variants (toggled by <Reveal />) */
 .fx-reveal {
-  opacity: 0;
   transition:
     opacity 1s var(--ease-cine),
     transform 1.1s var(--ease-cine),
     filter 1s var(--ease-cine);
-  will-change: opacity, transform;
 }
-.fx-reveal[data-variant="up"]    { transform: translate3d(0, 48px, 0); filter: blur(6px); }
-.fx-reveal[data-variant="left"]  { transform: translate3d(-64px, 0, 0); filter: blur(6px); }
-.fx-reveal[data-variant="right"] { transform: translate3d(64px, 0, 0); filter: blur(6px); }
-.fx-reveal[data-variant="scale"] { transform: scale(0.92); filter: blur(6px); }
-.fx-reveal[data-variant="curtain"] { transform: scale(1.12) translate3d(0, 24px, 0); filter: blur(10px); }
-.fx-reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
-}
+/* Hidden start state only once JS is running (class set by <JsRevealFlag />), so no-JS and crawlers see everything */
+.js-reveal .fx-reveal:not(.is-visible) { opacity: 0; will-change: opacity, transform; }
+.js-reveal .fx-reveal[data-variant="up"]:not(.is-visible)    { transform: translate3d(0, 48px, 0); filter: blur(6px); }
+.js-reveal .fx-reveal[data-variant="left"]:not(.is-visible)  { transform: translate3d(-64px, 0, 0); filter: blur(6px); }
+.js-reveal .fx-reveal[data-variant="right"]:not(.is-visible) { transform: translate3d(64px, 0, 0); filter: blur(6px); }
+.js-reveal .fx-reveal[data-variant="scale"]:not(.is-visible) { transform: scale(0.92); filter: blur(6px); }
+.js-reveal .fx-reveal[data-variant="curtain"]:not(.is-visible) { transform: scale(1.12) translate3d(0, 24px, 0); filter: blur(10px); }
 
 /* Gradient border glow on cards */
 .fx-glow-card { position: relative; }
@@ -221,6 +226,7 @@ html {
     animation: none !important;
   }
   .fx-rise { animation: none !important; opacity: 1; filter: none; transform: none; }
+  .fx-rise-soft { animation: none !important; filter: none; transform: none; }
   .fx-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .fx-rule { transform: none; animation: none !important; }
   .fx-parallax-slow, .fx-parallax-fade { transform: none; opacity: 1; }
@@ -318,7 +324,7 @@ html {
 body { word-spacing: 0.05em; font-feature-settings: "ss01"; }
 
 /* ---------- Web Interface Guidelines pass ---------- */
-html { scroll-padding-top: 96px; }
+html { scroll-padding-top: 96px; background-color: #04141c; }
 section[id], [id].scroll-target { scroll-margin-top: 96px; }
 html:has(.fx-ambient) { color-scheme: dark; }
 a, button, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: rgba(32, 158, 187, 0.25); }
