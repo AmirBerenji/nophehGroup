@@ -19,12 +19,13 @@ export default function PhotographyPage() {
     { name: "Photography", path: "/photography" },
   ];
 
-  const categories: { title: string; alt: string; description: string; img: string; href: string; icon: typeof Camera }[] = [
+  const categories: { title: string; alt: string; description: string; img: string; pos: string; href: string; icon: typeof Camera }[] = [
     {
       title: "Product Photography",
       alt: "Product photography of fountain pens styled on a desk",
       description: "Clean, detail-focused shots that make your products sell themselves.",
       img: "/assets/product.jpg",
+      pos: "35% 50%",
       href: "/photography/product",
       icon: Camera,
     },
@@ -33,6 +34,7 @@ export default function PhotographyPage() {
       alt: "Real estate and interior photography of a bright living room",
       description: "Real estate and interior photos that highlight every space at its best.",
       img: "/assets/property.jpg",
+      pos: "40% 50%",
       href: "/photography/property",
       icon: MapPin,
     },
@@ -41,6 +43,7 @@ export default function PhotographyPage() {
       alt: "Event photography of a cultural festival crowd",
       description: "Candid, high-energy coverage that captures the moments that matter.",
       img: "/assets/events.jpg",
+      pos: "38% 50%",
       href: "/photography/event",
       icon: PartyPopper,
     },
@@ -62,29 +65,33 @@ export default function PhotographyPage() {
                 <Link
                   href={c.href}
                   key={c.title}
-                  className="fx-tap group relative block h-60 overflow-hidden sm:h-80 rounded-3xl border border-white/10 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
+                  className="fx-tap group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:block md:h-72 lg:h-auto lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:flex-[2.2]"
                 >
-                  <Image
-                    src={c.img}
-                    alt={c.alt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#04141c] via-[#04141c]/30 to-transparent" />
-                  <div className="absolute inset-0 bg-[#209EBB]/0 transition-colors duration-500 group-hover:bg-[#209EBB]/10" />
+                  {/* Phones: photo fully visible on top, text underneath. md+: text overlays the photo. */}
+                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden md:absolute md:inset-0 md:aspect-auto">
+                    <Image
+                      src={c.img}
+                      alt={c.alt}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      style={{ objectPosition: c.pos }}
+                      className="fx-settle object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 hidden bg-gradient-to-t from-[#04141c] via-[#04141c]/30 to-transparent md:block" />
+                    <div className="absolute inset-0 bg-[#209EBB]/0 transition-colors duration-500 group-hover:bg-[#209EBB]/10" />
+                  </div>
 
-                  <span className="absolute left-6 top-6 text-5xl font-black text-white/25">0{i + 1}</span>
-                  <span className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 group-hover:rotate-45 group-hover:bg-[#fc8500]">
-                    <ArrowUpRight className="h-5 w-5" />
+                  <span className="absolute left-4 top-3 text-4xl font-black text-white/60 [text-shadow:0_2px_10px_rgba(0,0,0,0.6)] md:left-6 md:top-6 md:text-5xl md:text-white/25">0{i + 1}</span>
+                  <span className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 group-hover:rotate-45 group-hover:bg-[#fc8500] md:right-6 md:top-6">
+                    <ArrowUpRight className="h-5 w-5" aria-hidden />
                   </span>
 
-                  <div className="glass-strong absolute inset-x-2.5 bottom-2.5 rounded-2xl p-3 sm:inset-x-3 sm:bottom-3 sm:p-6">
-                    <div className="flex items-center gap-2.5 sm:block">
-                      <c.icon className="h-5 w-5 shrink-0 text-[#4fd0ee] sm:mb-3 sm:h-6 sm:w-6" />
-                      <h3 className="text-base font-bold leading-tight text-white sm:text-2xl lg:text-3xl">{c.title}</h3>
+                  <div className="glass-strong rounded-b-3xl p-4 md:absolute md:inset-x-3 md:bottom-3 md:rounded-2xl md:p-5 lg:p-6">
+                    <div className="flex items-center gap-2.5 md:block">
+                      <c.icon className="h-5 w-5 shrink-0 text-[#4fd0ee] md:mb-3 md:h-6 md:w-6" aria-hidden />
+                      <h3 className="text-lg font-bold leading-tight text-white md:text-2xl lg:text-3xl">{c.title}</h3>
                     </div>
-                    <p className="mt-1.5 max-w-sm sm:line-clamp-2 text-xs leading-snug text-slate-300 sm:mt-2 sm:text-sm sm:leading-relaxed lg:line-clamp-none lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300 lg:translate-y-3 lg:opacity-0 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {c.description}
                     </p>
                   </div>
