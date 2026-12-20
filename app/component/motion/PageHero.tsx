@@ -154,7 +154,7 @@ export default function PageHero({
                       className={`relative block aspect-[4/3] overflow-hidden rounded-2xl border ${it.href === stripCurrent ? "border-white/70" : "border-white/20"}`}
                     >
                       <Image src={it.src} alt={it.alt} fill priority={i === 0} sizes="(min-width: 640px) 42vw, 68vw" quality={75} className="object-cover" />
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-8 text-left text-sm font-semibold text-white">{it.label}</span>
+                      <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-black/60 px-3 py-1 text-left text-xs font-semibold text-white backdrop-blur-sm">{it.label}</span>
                     </Link>
                   </li>
                 ))}
