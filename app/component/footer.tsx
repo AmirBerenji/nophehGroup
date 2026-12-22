@@ -16,8 +16,12 @@ const services = [
 ];
 const company = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contactus" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Հայերեն", href: "/hy", lang: "hy" },
+  { label: "فارسی", href: "/fa", lang: "fa" },
 ];
 
 const socialIcons = { Facebook, Instagram, LinkedIn: Linkedin } as const;
@@ -62,7 +66,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-0 text-sm">
               {services.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={linkCls}>{l.label}</Link>
+                  <Link href={l.href} className={linkCls} lang={"lang" in l ? (l.lang as string) : undefined} hrefLang={"lang" in l ? (l.lang as string) : undefined}>{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -90,11 +94,22 @@ export default function Footer() {
                   {[SITE.location.streetAddress, SITE.location.postalCode, SITE.location.city, SITE.location.country]
                     .filter(Boolean)
                     .join(", ")}
+                  <br />
+                  <a href={SITE.location.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls}`}>
+                    View on Google Maps
+                  </a>
                 </dd>
               </div>
               <div>
                 <dt className="sr-only">Phone</dt>
-                <dd><a href={`tel:${SITE.phone.tel}`} className={`${linkCls} text-base`}>{SITE.phone.display}</a></dd>
+                <dd>
+                  <a href={`tel:${SITE.phone.tel}`} className={`${linkCls} text-base`}>{SITE.phone.display}</a>
+                  <span className="flex gap-4">
+                    {SITE.messengers.map((m) => (
+                      <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{m.label}</a>
+                    ))}
+                  </span>
+                </dd>
               </div>
               <div>
                 <dt className="sr-only">Email</dt>

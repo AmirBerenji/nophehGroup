@@ -6,13 +6,15 @@ export const HOME = {
   seo: {
     title: "Web Design & Photography in Yerevan | Nofeh Code Studio",
     description:
-      "Yerevan studio for websites, mobile apps, brand photography and marketing strategy. One team that makes your business look great and sell more. Get in touch.",
+      "Yerevan studio for websites, mobile apps, brand photography and marketing strategy. One team to make your business look great and sell more. Get in touch.",
   },
   hero: {
     pill: "Creative & Digital Studio · Yerevan, Armenia",
     brandLine: { brand: SITE.brand, rest: "Code Studio" },
-    h1: "Web Design, App Development & Brand Photography",
+    h1: "Web Design, App Development & Brand Photography in Yerevan",
     subtitle: "Where code feels and images speak",
+    answer:
+      "Nofeh Code Studio is a creative and digital studio in Yerevan, Armenia. We design and build websites and mobile apps, photograph brands, products, properties and events, and plan marketing strategy. One team works in English, Armenian or Persian, so your visuals, technology and marketing fit together.",
     primary: { label: "View Our Services", href: "#service" },
     secondary: { label: "Get in Touch", href: "#contactus" },
   },
@@ -20,8 +22,8 @@ export const HOME = {
     eyebrow: "About us",
     heading: "One studio that makes you look great, work smarter and sell more",
     accent: "sell more",
-    // TODO(owner): founder story, years in business and team size were not supplied, so they are left out.
-    body: "Nofeh Code Studio is a creative and digital studio in Yerevan, Armenia. We photograph your brand, products, properties and events, build your website or mobile app, and plan the marketing that brings customers to it. Most businesses juggle a photographer, a developer and a marketer who never talk to each other. With us, visuals, technology and strategy come from one team, led by founder Amir Berenji, in English, Armenian or Persian.",
+    // TODO(owner): roles/bios for Amir Berenji and Maral Amirkiantehran, years in business and team size were not supplied, so they are left out.
+    body: "Nofeh Code Studio is a creative and digital studio in Yerevan, Armenia. We photograph your brand, products, properties and events, build your website or mobile app, and plan the marketing that brings customers to it. Most businesses juggle a photographer, a developer and a marketer who never talk to each other. With us, visuals, technology and strategy come from one team, led by founder Amir Berenji together with Maral Amirkiantehran, in English, Armenian or Persian.",
     // Photo: Vitaly Gariev (@silverkblack) on Unsplash, Unsplash License (free for commercial use, no attribution required).
     // https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-5ruK7pUXzrA  (see public/assets/CREDITS.md)
     // Stock photo of a model, NOT a member of the Nofeh team. Replace with a real studio/team photo (4:5, 1200x1500+) when available.

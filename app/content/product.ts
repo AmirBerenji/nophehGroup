@@ -8,7 +8,7 @@ export const PRODUCT: ServicePageContent = {
   path: "/photography/product",
   seo: {
     "title": "Product Photography in Yerevan | Nofeh Code Studio",
-    "description": "Product photography in Yerevan that makes shoppers want to buy: clean, consistent, retouched images for web, marketplaces and print. Book your shoot today.",
+    "description": "Product photography in Yerevan that makes shoppers want to buy: clean, consistent, retouched images for web, marketplaces and print. Book your shoot.",
     "image": "/og-image.jpg"
   },
   schema: {
@@ -18,10 +18,10 @@ export const PRODUCT: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Product Photography",
-    "h1": "Product Photography",
-    "accentWords": 1,
+    "h1": "Product Photography in Yerevan",
+    "accentWords": 2,
     "subtitle": "Photos that make your products look worth buying",
-    "description": "Dull or uneven product photos cost you sales. We shoot your products with clean light and consistent framing, so your shop, marketplace listings and catalogue look like one trusted brand. Editing and retouching are included.",
+    "description": "Nofeh Code Studio provides product photography in Yerevan, Armenia, for shops, brands and online stores. We shoot with clean light and consistent framing, on plain backgrounds or in styled scenes, so your listings and catalogue look like one trusted brand. Editing and retouching are included in every shoot.",
     "features": [
       "One consistent look across your range",
       "Plain-background and styled shots",
@@ -42,7 +42,7 @@ export const PRODUCT: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "Online, your photo is the product",
+    "heading": "Why do product photos matter for online sales?",
     "paragraphs": [
       "A buyer cannot hold your product, so the picture does the selling. When photos are dark, uneven or inconsistent, shoppers scroll on. Sharp, well-lit photos tell them the product, and the business behind it, can be trusted.",
       "This service is for e-commerce shops, craft and product brands, cafés and restaurants with packaged goods, and startups preparing a launch in Yerevan. We shoot in our studio or at your location.",
@@ -51,7 +51,7 @@ export const PRODUCT: ServicePageContent = {
   },
   included: {
     "eyebrow": "What's included",
-    "heading": "What every product shoot covers",
+    "heading": "What does a product shoot cover?",
     "items": [
       {
         "title": "Plain-background shots",
@@ -81,7 +81,7 @@ export const PRODUCT: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "From first message to finished files",
+    "heading": "How does a product shoot work?",
     "steps": [
       {
         "title": "Brief",
@@ -112,26 +112,30 @@ export const PRODUCT: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Product photography questions",
     "items": [
-      {
-        "q": "What products can you photograph?",
-        "a": "Small and medium products such as stationery, accessories, cosmetics, packaged food and craft goods. For larger items, contact us and we will tell you what is possible."
-      },
-      {
-        "q": "Do you offer plain backgrounds and styled scenes?",
-        "a": "Yes, both. Plain backgrounds suit listings and catalogues. Styled scenes suit campaigns and social media. Many clients order a mix."
-      },
-      {
-        "q": "Is editing included?",
-        "a": "Yes. Colour correction, cleaning and cut-outs are part of every shoot."
-      },
-      {
-        "q": "Where does the shoot take place?",
-        "a": "In our Yerevan studio, or at your location. Message us and we will plan it with you."
-      },
-      {
-        "q": "How much does a shoot cost?",
-        "a": "The price depends on the number of products and the shot types. Contact us with a short list and we will send a quote."
-      }
+        {
+          "q": "How much does product photography cost in Yerevan?",
+          "a": "The price depends on the number of products and the shot types, such as plain background or styled scene. Contact us with a short list and we will send a written quote."
+        },
+        {
+          "q": "How long does a product shoot take?",
+          "a": "It depends on how many products and how many angles you need. We agree the shooting day and the delivery date when you book."
+        },
+        {
+          "q": "What products can you photograph?",
+          "a": "Small and medium products such as stationery, accessories, cosmetics, packaged food and craft goods. For larger items, contact us and we will tell you what is possible."
+        },
+        {
+          "q": "Do you offer plain backgrounds and styled scenes?",
+          "a": "Yes, both. Plain backgrounds suit listings and catalogues. Styled scenes suit campaigns and social media. Many clients order a mix."
+        },
+        {
+          "q": "Is editing included?",
+          "a": "Yes. Colour correction, cleaning and cut-outs are part of every shoot."
+        },
+        {
+          "q": "Where does the shoot take place?",
+          "a": "In our Yerevan studio, or at your location. Message us and we will plan it with you."
+        }
     ]
   },
   finalCta: {

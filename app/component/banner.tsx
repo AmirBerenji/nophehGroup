@@ -45,8 +45,9 @@ export default function BannerMainPage() {
           {HOME.hero.subtitle}
         </p>
 
+
         <div
-          className="fx-rise !flex mt-10 flex-col sm:flex-row gap-3 sm:mt-12 sm:gap-4 justify-center md:justify-start"
+          className="fx-rise !flex mt-6 flex-col sm:flex-row gap-3 sm:mt-10 sm:gap-4 justify-center md:justify-start"
           style={{ animationDelay: "1100ms" }}
         >
           <Link
@@ -68,7 +69,7 @@ export default function BannerMainPage() {
       <Link
         href="#about"
         aria-label="Scroll to learn more"
-        className="absolute bottom-8 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-slate-100/60 hover:text-slate-100 transition-colors"
+        className="absolute bottom-8 hidden md:flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-slate-100/60 hover:text-slate-100 transition-colors"
       >
         Scroll
         <span className="fx-scroll-line relative block h-12 w-px overflow-hidden bg-white/20" />

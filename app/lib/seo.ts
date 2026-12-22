@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE, ids, absUrl } from "../config/site";
+import { hreflangFor, keyForEnglishPath } from "./i18n";
 
 export type PageSeo = {
   path: string;
@@ -17,7 +18,10 @@ export function buildMetadata({ path, title, description, image }: PageSeo): Met
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: (() => {
+      const key = keyForEnglishPath(path);
+      return key ? { canonical: url, languages: hreflangFor(key) } : { canonical: url };
+    })(),
     openGraph: {
       type: "website",
       siteName: SITE.name,
@@ -64,7 +68,7 @@ export function businessSchema() {
       "Web design, mobile app development, brand photography and marketing strategy studio in Yerevan, Armenia.",
     telephone: SITE.phone.tel,
     email: SITE.email,
-    founder: { "@type": "Person", name: SITE.founder },
+    founder: { "@type": "Person", "@id": `${SITE.url}/#founder`, name: SITE.founder, jobTitle: "Founder", worksFor: { "@id": ids.business } },
     priceRange: SITE.priceRange,
     address: {
       "@type": "PostalAddress",
@@ -74,6 +78,7 @@ export function businessSchema() {
       addressCountry: l.countryCode,
     },
     geo: { "@type": "GeoCoordinates", latitude: l.geo.latitude, longitude: l.geo.longitude },
+    hasMap: l.mapsUrl,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -139,5 +144,37 @@ export function faqSchema(items: { q: string; a: string }[]) {
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  });
+}
+
+/** Plain page of a given schema.org type (AboutPage, ContactPage, ...) tied to the business. */
+export function webPageSchema(p: { path: string; type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage"; name: string; description: string }) {
+  return clean({
+    "@context": "https://schema.org",
+    "@type": p.type,
+    "@id": `${absUrl(p.path)}#webpage`,
+    url: absUrl(p.path),
+    name: p.name,
+    description: p.description,
+    inLanguage: "en",
+    isPartOf: { "@id": ids.website },
+    about: { "@id": ids.business },
+  });
+}
+
+export function articleSchema(a: { path: string; title: string; description: string; published: string; updated?: string }) {
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${absUrl(a.path)}#article`,
+    mainEntityOfPage: absUrl(a.path),
+    headline: a.title,
+    description: a.description,
+    datePublished: a.published,
+    dateModified: a.updated ?? a.published,
+    inLanguage: "en",
+    author: { "@id": ids.business },
+    publisher: { "@id": ids.business },
+    image: absUrl(SITE.ogImage),
   });
 }
