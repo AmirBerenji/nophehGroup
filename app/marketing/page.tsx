@@ -6,18 +6,22 @@ import Reveal from "../component/motion/Reveal";
 import { buildMetadata } from "../lib/seo";
 import { MARKETING } from "../content/marketing";
 import ServiceJsonLd from "../component/seo/ServiceJsonLd";
-import { FaqSection, FinalCta, IntroSection, PricingSection, ProcessSection, RemoteSection, RelatedServices } from "../component/sections/ServiceSections";
+import { Breadcrumbs, FaqSection, FinalCta, IntroSection, PricingSection, ProcessSection, RemoteSection, RelatedServices } from "../component/sections/ServiceSections";
 
 export const metadata: Metadata = buildMetadata({ path: MARKETING.path, ...MARKETING.seo });
 
 export default function MarketingPage() {
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Marketing Strategy", path: "/marketing" },
+  ];
   const icons = [Search, Target, BarChart3, Repeat];
   const offerings = (MARKETING.included?.items ?? []).map((it, i) => ({ ...it, icon: icons[i % icons.length] }));
 
   return (
     <>
-      <ServiceJsonLd content={MARKETING} />
-      <PageHero icon={Megaphone} {...MARKETING.hero} />
+      <ServiceJsonLd content={MARKETING} trail={trail} />
+      <PageHero icon={Megaphone} {...MARKETING.hero} breadcrumb={<Breadcrumbs trail={trail} />} />
       <IntroSection data={MARKETING.intro} accent={MARKETING.hero.accent} />
 
       <section id="what-we-offer" className="relative w-full overflow-hidden px-4 py-12 sm:px-8 sm:py-28 md:px-16 lg:px-24">

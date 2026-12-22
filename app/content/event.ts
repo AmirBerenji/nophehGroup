@@ -19,10 +19,10 @@ export const EVENT: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Event Photography",
-    "h1": "Event Photography",
-    "accentWords": 1,
+    "h1": "Event Photography in Yerevan",
+    "accentWords": 2,
     "subtitle": "Your event, captured as it happened",
-    "description": "You cannot repeat your event, so the photos need to be right the first time. We cover festivals, exhibitions, conferences and ceremonies with candid, well-edited images, ready to share, publish and use to promote your next one.",
+    "description": "Nofeh Code Studio provides event photography in Yerevan, Armenia, covering festivals, exhibitions, conferences and ceremonies. We combine a planned shot list with candid coverage and deliver edited images, ready to share and promote. We work quietly, so guests stay relaxed and the photos stay natural.",
     "features": [
       "Candid, unobtrusive coverage",
       "Key moments, crowd and details",
@@ -43,7 +43,7 @@ export const EVENT: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "Photos that keep working after the event",
+    "heading": "Why do event photos matter?",
     "paragraphs": [
       "Good event photos do more than record the day. They show sponsors and partners what they paid for, give the press something to publish, and make people want to come next time.",
       "We work with event organizers, cultural venues, companies and families in Yerevan. We stay out of the way, follow the programme and catch the moments that tell the story: speakers, crowds, details and reactions.",
@@ -52,7 +52,7 @@ export const EVENT: ServicePageContent = {
   },
   included: {
     "eyebrow": "What's included",
-    "heading": "What event coverage includes",
+    "heading": "What does event coverage include?",
     "items": [
       {
         "title": "Planned shot list",
@@ -82,7 +82,7 @@ export const EVENT: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "From booking to shared gallery",
+    "heading": "How does event photography work, from booking to gallery?",
     "steps": [
       {
         "title": "Brief",
@@ -113,26 +113,30 @@ export const EVENT: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Event photography questions",
     "items": [
-      {
-        "q": "What events do you photograph?",
-        "a": "Festivals, exhibitions, conferences, ceremonies and company events in Yerevan and across Armenia."
-      },
-      {
-        "q": "Will the photographer disturb the event?",
-        "a": "No. We work quietly and follow the programme so guests stay relaxed and the photos stay natural."
-      },
-      {
-        "q": "When do we receive the photos?",
-        "a": "Turnaround is fast, and we agree the delivery plan with you when you book."
-      },
-      {
-        "q": "Can you cover events outside Yerevan?",
-        "a": "Yes. Contact us with the location and date and we will plan it."
-      },
-      {
-        "q": "How much does event photography cost?",
-        "a": "The price depends on the length of the event and the coverage you need. Send us the details and we will quote."
-      }
+        {
+          "q": "How much does event photography cost in Yerevan?",
+          "a": "The price depends on the length of the event and the coverage you need. Send us the date, place and programme and we will send a written quote."
+        },
+        {
+          "q": "When do we receive the photos?",
+          "a": "Turnaround depends on the size of the event. We agree the delivery plan with you when you book."
+        },
+        {
+          "q": "What events do you photograph?",
+          "a": "Festivals, exhibitions, conferences, ceremonies and company events in Yerevan and across Armenia."
+        },
+        {
+          "q": "Will the photographer disturb the event?",
+          "a": "No. We work quietly and follow the programme so guests stay relaxed and the photos stay natural."
+        },
+        {
+          "q": "Can you cover events outside Yerevan?",
+          "a": "Yes. Contact us with the location and date and we will plan it."
+        },
+        {
+          "q": "Are the photos edited?",
+          "a": "Yes. Editing is included, and you receive images ready to share and publish."
+        }
     ]
   },
   finalCta: {

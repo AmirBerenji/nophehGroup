@@ -18,10 +18,10 @@ export const PROPERTY: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Real Estate & Interior",
-    "h1": "Real Estate & Interior Photography",
-    "accentWords": 1,
+    "h1": "Real Estate & Interior Photography in Yerevan",
+    "accentWords": 2,
     "subtitle": "Photos that fill your listing with enquiries",
-    "description": "Dark, crooked phone photos make a good property look ordinary. We photograph apartments, houses, hotels and interiors with even light and true colour, so your listing stands out and your space looks as good as it really is.",
+    "description": "Nofeh Code Studio provides real estate and interior photography in Yerevan, Armenia, for agents, owners, rental hosts, hotels and designers. We shoot with even light and true colour, so listings stand out and spaces look as good as they really are. Editing is included in every shoot.",
     "features": [
       "Even light, true colour, straight lines",
       "Apartments, houses, hotels and offices",
@@ -42,7 +42,7 @@ export const PROPERTY: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "The first photo decides who calls",
+    "heading": "Why do real estate photos matter?",
     "paragraphs": [
       "People scroll listings fast. The property with clear, bright photos gets the click, and the enquiry. Weak photos make a viewer assume the space is small, dark or neglected.",
       "We work with real-estate agencies, owners, Airbnb and short-term rental hosts, hotels and interior designers in Yerevan. Each shoot is planned around where the photos will appear: a listing site, a rental platform or a design portfolio.",
@@ -51,7 +51,7 @@ export const PROPERTY: ServicePageContent = {
   },
   included: {
     "eyebrow": "What's included",
-    "heading": "What a property shoot covers",
+    "heading": "What does a property shoot cover?",
     "items": [
       {
         "title": "Room-by-room coverage",
@@ -81,7 +81,7 @@ export const PROPERTY: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "A simple path to listing-ready photos",
+    "heading": "How do you get listing-ready photos?",
     "steps": [
       {
         "title": "Brief",
@@ -112,26 +112,30 @@ export const PROPERTY: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Real estate photography questions",
     "items": [
-      {
-        "q": "Who is property photography for?",
-        "a": "Agents, owners, Airbnb and rental hosts, hotels and interior designers who need clear photos for listings, bookings and portfolios."
-      },
-      {
-        "q": "Do I need to prepare the property?",
-        "a": "Tidy, staged rooms photograph best. We share a short checklist when we agree the shoot."
-      },
-      {
-        "q": "Do you photograph exteriors and views as well?",
-        "a": "Yes. We include exteriors, balconies and city views where they help the listing."
-      },
-      {
-        "q": "Do you also photograph interiors for designers?",
-        "a": "Yes. We shoot finished interiors for design portfolios and social media, with attention to detail and composition."
-      },
-      {
-        "q": "How much does a property shoot cost?",
-        "a": "It depends on the size of the property and the number of spaces. Message us with the details and we will send a quote."
-      }
+        {
+          "q": "How much does a real estate photo shoot cost in Yerevan?",
+          "a": "The price depends on the size of the property and the number of spaces. Message us with the details and we will send a written quote."
+        },
+        {
+          "q": "How long until I receive the photos?",
+          "a": "It depends on the size of the property and the editing needed. We agree the delivery date with you when you book."
+        },
+        {
+          "q": "Who is property photography for?",
+          "a": "Agents, owners, Airbnb and rental hosts, hotels and interior designers who need clear photos for listings, bookings and portfolios."
+        },
+        {
+          "q": "Do I need to prepare the property?",
+          "a": "Tidy, staged rooms photograph best. We share a short checklist when we agree the shoot."
+        },
+        {
+          "q": "Do you photograph exteriors and views as well?",
+          "a": "Yes. We include exteriors, balconies and city views where they help the listing."
+        },
+        {
+          "q": "Do you also photograph interiors for designers?",
+          "a": "Yes. We shoot finished interiors for design portfolios and social media, with attention to detail and composition."
+        }
     ]
   },
   finalCta: {

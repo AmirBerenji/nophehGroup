@@ -5,6 +5,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ChromeGate from "./component/chromegate";
 import JsRevealFlag from "./component/motion/JsRevealFlag";
+import TrackClicks from "./component/TrackClicks";
 import JsonLd from "./component/seo/JsonLd";
 import { SITE } from "./config/site";
 import { businessSchema, websiteSchema } from "./lib/seo";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <ChromeGate>{children}</ChromeGate>
         <JsRevealFlag />
+        <TrackClicks />
         <Analytics />
       </body>
     </html>

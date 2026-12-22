@@ -6,7 +6,7 @@ import { RELATED } from "./related";
 export const MARKETING: ServicePageContent = {
   path: "/marketing",
   seo: {
-    "title": "Marketing Strategy Consulting in Yerevan | Nofeh Code Studio",
+    "title": "Marketing Strategy in Yerevan | Nofeh Code Studio",
     "description": "Marketing strategy consulting in Yerevan: audience research, positioning and channel plans that replace guesswork with a clear plan. Book a consultation.",
     "image": "/og-image.jpg"
   },
@@ -17,10 +17,10 @@ export const MARKETING: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Marketing Strategy",
-    "h1": "Marketing Strategy Consulting",
-    "accentWords": 1,
+    "h1": "Marketing Strategy Consulting in Yerevan",
+    "accentWords": 2,
     "subtitle": "Stop posting and hoping. Start with a plan.",
-    "description": "Posting on social media without a strategy costs time and brings few customers. We research your audience and competitors, sharpen your positioning and plan each channel, so every post, photo and campaign has a purpose.",
+    "description": "Nofeh Code Studio offers marketing strategy consulting for businesses in Yerevan, Armenia. We research your audience and competitors, sharpen your positioning and plan each channel, so every post, photo and campaign has a purpose. You leave with a clear, prioritised plan, and our studio can produce the content too.",
     "features": [
       "Audience and competitor research",
       "Brand positioning that stands out",
@@ -41,16 +41,16 @@ export const MARKETING: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "Know who you are for, then say it clearly",
+    "heading": "What does marketing strategy consulting involve?",
     "paragraphs": [
-      "Good marketing starts with two answers: who do you want to reach, and why should they choose you? We help businesses in Yerevan and across Armenia find both, then plan where and how to reach those people.",
+      "Marketing strategy consulting finds who you want to reach and why they should choose you, then plans where and how to reach them. We do this for businesses in Yerevan and across Armenia.",
       "This is for restaurants and cafés, real-estate agencies, product brands, event organizers, clinics and startups that have tried posting and want a clearer direction.",
       "We are not only advisers. The same studio can shoot the photos, design the website and build the automation your plan needs. You work with one team that already knows your strategy."
     ]
   },
   included: {
     "eyebrow": "What we offer",
-    "heading": "A strategy built around your business",
+    "heading": "What does the consultation include?",
     "items": [
       {
         "title": "Audience and competitor research",
@@ -80,7 +80,7 @@ export const MARKETING: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "From first call to a plan you can act on",
+    "heading": "How do we get from the first call to a plan?",
     "steps": [
       {
         "title": "Intro call",
@@ -107,26 +107,30 @@ export const MARKETING: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Marketing consultation questions",
     "items": [
-      {
-        "q": "What does a marketing consultation cover?",
-        "a": "We review your audience, positioning and channels, then agree a plan with priorities you can act on."
-      },
-      {
-        "q": "Do you also create the content and campaigns?",
-        "a": "We can. Our team also does photography, video, websites and branding, so strategy and material can come from one studio."
-      },
-      {
-        "q": "Who is it for?",
-        "a": "Small and medium businesses, shops, studios and personal brands in Yerevan and across Armenia, as well as Persian-speaking and international clients."
-      },
-      {
-        "q": "Can you guarantee results?",
-        "a": "No honest marketer can. We give you a clear plan based on research, track what happens and adjust it with you."
-      },
-      {
-        "q": "How much does it cost?",
-        "a": "It depends on what you need. Book a consultation and we will tell you what we would do first and what it would cost."
-      }
+        {
+          "q": "What does a marketing consultation cover?",
+          "a": "We review your audience, positioning and channels, then agree a plan with priorities you can act on."
+        },
+        {
+          "q": "How much does marketing strategy consulting cost?",
+          "a": "The price depends on the size of your business, how many channels you use and how deep the research needs to go. Book a consultation and we will tell you what we would do first and what it would cost, in writing."
+        },
+        {
+          "q": "How long does it take to get a marketing plan?",
+          "a": "It depends on how much research your market needs and how quickly we get your answers and data. We agree the timeline with you before work starts."
+        },
+        {
+          "q": "Do you also create the content and campaigns?",
+          "a": "We can. Our team also does photography, video, websites and branding, so strategy and material can come from one studio."
+        },
+        {
+          "q": "Who is it for?",
+          "a": "Small and medium businesses, shops, studios and personal brands in Yerevan and across Armenia, as well as Persian-speaking and international clients."
+        },
+        {
+          "q": "Can you guarantee results?",
+          "a": "No honest marketer can. We give you a clear plan based on research, track what happens and adjust it with you."
+        }
     ]
   },
   finalCta: {

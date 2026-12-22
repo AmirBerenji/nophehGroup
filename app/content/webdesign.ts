@@ -7,7 +7,7 @@ export const WEBDESIGN: ServicePageContent = {
   path: "/webdesign",
   seo: {
     "title": "Website & Mobile App Design in Yerevan | Nofeh Code Studio",
-    "description": "Custom website and mobile app design in Yerevan that brings in customers: fast, mobile-first, SEO-friendly, plus CRM and AI automation. Get your free quote.",
+    "description": "Custom website and mobile app design in Yerevan that brings in customers: fast, mobile-first, SEO-friendly, plus CRM and AI automation. Get a free quote.",
     "image": "/og-image.jpg"
   },
   schema: {
@@ -17,10 +17,10 @@ export const WEBDESIGN: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Website & App Design",
-    "h1": "Website & Mobile App Design",
-    "accentWords": 1,
+    "h1": "Website & Mobile App Design in Yerevan",
+    "accentWords": 2,
     "subtitle": "A website your customers can actually use, and find",
-    "description": "A template site that looks like everyone else's does not bring customers. We design and build custom websites and mobile apps in Yerevan that load fast, work on every phone and make it easy to call, book or buy.",
+    "description": "Nofeh Code Studio designs and builds custom websites and mobile apps for businesses in Yerevan, Armenia. Every site is fast, works on every phone, is built to be found on Google and makes it easy for customers to call, book or buy. We also add CRM and AI automation when you need it.",
     "features": [
       "Custom UI/UX, no templates",
       "Responsive, mobile-first layouts",
@@ -41,16 +41,16 @@ export const WEBDESIGN: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "Built around what your customers need to do",
+    "heading": "How do we build a website that brings you customers?",
     "paragraphs": [
-      "Most customers visit your site on a phone, decide in seconds and leave if it is slow or confusing. We start with what they need to do, such as book, order or call, and design the shortest path to it.",
+      "We start with what your customers need to do, such as book, order or call, and design the shortest path to it. Most visit on a phone, decide in seconds and leave if the site is slow or confusing, so we build it fast and mobile-first.",
       "We build for restaurants and cafés, real-estate agencies, online shops, clinics, event organizers and startups in Yerevan. We also work with international and diaspora clients, and with Persian-speaking businesses in Armenia, in English, Armenian or Persian.",
       "More than a website: when your business needs it, we connect it to a warehouse and CRM system, or to AI and n8n automation, so repetitive work runs itself. Our photographers and marketers sit in the same studio, so visuals and strategy are ready when the site is."
     ]
   },
   included: {
     "eyebrow": "What's included",
-    "heading": "Everything from first sketch to launch",
+    "heading": "What is included in a website or app project?",
     "items": [
       {
         "title": "Website design and development",
@@ -80,7 +80,7 @@ export const WEBDESIGN: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "A clear process, step by step",
+    "heading": "How does a project work, step by step?",
     "steps": [
       {
         "title": "Discover",
@@ -107,30 +107,38 @@ export const WEBDESIGN: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Website and app design questions",
     "items": [
-      {
-        "q": "What do you build?",
-        "a": "Business websites, online shops, booking sites and iOS and Android apps, plus custom systems such as warehouse and CRM tools."
-      },
-      {
-        "q": "Do you use templates?",
-        "a": "No. Every design is custom, built around your brand and your customers."
-      },
-      {
-        "q": "Will my website show up on Google?",
-        "a": "We build with SEO-friendly structure and speed from the start. Rankings depend on many factors, so we do not promise positions, but we give you the right foundation."
-      },
-      {
-        "q": "Can you add automation or AI to what I already have?",
-        "a": "Yes. We can connect your site or tools to n8n workflows and AI steps, for example to answer stock or booking questions from your own data."
-      },
-      {
-        "q": "Do you work with businesses outside Yerevan?",
-        "a": "Yes. We are based in Yerevan and work with clients across Armenia and remotely with international teams, in English, Armenian or Persian."
-      },
-      {
-        "q": "How long does a project take and what does it cost?",
-        "a": "Both depend on the scope. After a short conversation we agree a plan, timeline and quote with you before any work starts."
-      }
+        {
+          "q": "How much does a website or mobile app cost in Yerevan?",
+          "a": "The price depends on the number of pages or screens, custom features such as booking, payments or a CRM connection, and the content you already have. We do not publish a fixed price list. After a short conversation we send a written quote before any work starts."
+        },
+        {
+          "q": "How long does it take to build a website?",
+          "a": "It depends on the scope, how quickly you send content and feedback, and any integrations. A simple business site is a much shorter project than a custom system. We agree a timeline in writing together with the quote."
+        },
+        {
+          "q": "Do you use templates?",
+          "a": "No. Every design is custom, built around your brand and your customers."
+        },
+        {
+          "q": "Will my website show up on Google?",
+          "a": "We build with an SEO-friendly structure and speed from the start. Rankings depend on many factors, so we do not promise positions, but we give you the right foundation."
+        },
+        {
+          "q": "Will the website work well on phones?",
+          "a": "Yes. We design mobile-first, because most customers visit on a phone, and then check every page on larger screens."
+        },
+        {
+          "q": "Do you offer support after launch?",
+          "a": "Yes. Ongoing support and maintenance are part of what we offer, and we agree what you need when we plan the project."
+        },
+        {
+          "q": "Can you add automation or AI to what I already have?",
+          "a": "Yes. We can connect your site or tools to n8n workflows and AI steps, for example to answer stock or booking questions from your own data."
+        },
+        {
+          "q": "Do you work with businesses outside Yerevan?",
+          "a": "Yes. We are based in Yerevan and work with clients across Armenia and remotely with international teams, in English, Armenian or Persian."
+        }
     ]
   },
   finalCta: {

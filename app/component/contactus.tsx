@@ -53,6 +53,13 @@ export default function ContactUs() {
                 <a href={`tel:${SITE.phone.tel}`} className="inline-flex min-h-11 items-center text-xl text-white hover:text-[#209EBB]">
                   {SITE.phone.display}
                 </a>
+                <span className="mt-1 flex flex-wrap gap-x-5 text-base">
+                  {SITE.messengers.map((m) => (
+                    <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-slate-300 hover:text-[#209EBB]">
+                      {m.label}
+                    </a>
+                  ))}
+                </span>
               </dd>
           </Reveal>
           <Reveal variant="right" delay={200} className={cardCls}>

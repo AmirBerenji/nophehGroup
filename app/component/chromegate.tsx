@@ -15,7 +15,7 @@ import StickyCta from "./StickyCta";
  */
 export default function ChromeGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStandaloneLanding = pathname === "/am" || pathname?.startsWith("/am/");
+  const isStandaloneLanding = ["/am", "/hy", "/fa"].some((p) => pathname === p || pathname?.startsWith(p + "/"));
 
   if (isStandaloneLanding) {
     return (

@@ -17,10 +17,10 @@ export const PHOTOGRAPHY: ServicePageContent = {
   },
   hero: {
     "eyebrow": "Brand Photography",
-    "h1": "Brand Photography",
-    "accentWords": 1,
+    "h1": "Brand Photography in Yerevan",
+    "accentWords": 2,
     "subtitle": "Photos that make people trust you before they call",
-    "description": "Amateur photos quietly hurt sales, listings and your reputation. We photograph brands, products, food, properties and events in Yerevan, so every image looks professional, feels like your business and is ready to use. Editing and retouching are included.",
+    "description": "Nofeh Code Studio is a brand photography studio in Yerevan, Armenia. We photograph brands, products, food, properties and events, so your images look professional and are ready to use. Shoots take place in our studio or on location, and editing and retouching are included in every project.",
     "features": [
       "Brand, product and food photography",
       "Real estate and interior shoots",
@@ -41,7 +41,7 @@ export const PHOTOGRAPHY: ServicePageContent = {
   },
   intro: {
     "eyebrow": "Overview",
-    "heading": "Photography planned around where it will be used",
+    "heading": "Why does photography matter for your business?",
     "paragraphs": [
       "Customers judge your business by how it looks. Restaurants, real-estate agencies, shops, clinics and startups in Yerevan come to us because their photos should match the quality of what they sell.",
       "Every shoot starts with a simple question: where will these images appear? A website, a menu, a listing, a catalogue or social media each need different shots. We plan for that, then edit the results so they work together.",
@@ -50,7 +50,7 @@ export const PHOTOGRAPHY: ServicePageContent = {
   },
   included: {
     "eyebrow": "What we shoot",
-    "heading": "Photography services",
+    "heading": "Which photography services do we offer?",
     "items": [
       {
         "title": "Brand and lifestyle photography",
@@ -80,7 +80,7 @@ export const PHOTOGRAPHY: ServicePageContent = {
   },
   process: {
     "eyebrow": "How we work",
-    "heading": "From brief to final images",
+    "heading": "How does a shoot work, from brief to final images?",
     "steps": [
       {
         "title": "Brief",
@@ -110,26 +110,34 @@ export const PHOTOGRAPHY: ServicePageContent = {
     "eyebrow": "FAQ",
     "heading": "Photography questions",
     "items": [
-      {
-        "q": "What types of photography do you offer?",
-        "a": "Brand, product, food, real estate and interior, and event photography, plus short videography."
-      },
-      {
-        "q": "Do you retouch the photos?",
-        "a": "Yes. Editing and retouching are included in every shoot."
-      },
-      {
-        "q": "Where do you shoot?",
-        "a": "In our Yerevan studio or on location in Yerevan and across Armenia."
-      },
-      {
-        "q": "Can you work with us in English, Armenian or Persian?",
-        "a": "Yes. Our team works in English, Armenian and Persian."
-      },
-      {
-        "q": "How do I book a shoot?",
-        "a": "Send us a message with what you need to photograph and when. We will reply with next steps and a quote."
-      }
+        {
+          "q": "What types of photography do you offer?",
+          "a": "Brand, product, food, real estate and interior, and event photography, plus short videography."
+        },
+        {
+          "q": "How much does a photo shoot cost in Yerevan?",
+          "a": "The price depends on the type of shoot, the number of images, the location and how much retouching is needed. Send us a short description and we will reply with a written quote before you commit."
+        },
+        {
+          "q": "How long until I receive the photos?",
+          "a": "It depends on the size of the shoot and the editing needed. We agree the delivery date with you when you book."
+        },
+        {
+          "q": "Do you retouch the photos?",
+          "a": "Yes. Editing and retouching are included in every shoot."
+        },
+        {
+          "q": "Where do you shoot?",
+          "a": "In our Yerevan studio or on location in Yerevan and across Armenia."
+        },
+        {
+          "q": "Can you work with us in English, Armenian or Persian?",
+          "a": "Yes. Our team works in English, Armenian and Persian."
+        },
+        {
+          "q": "How do I book a shoot?",
+          "a": "Send us a message with what you need to photograph and when. We will reply with next steps and a quote."
+        }
     ]
   },
   finalCta: {

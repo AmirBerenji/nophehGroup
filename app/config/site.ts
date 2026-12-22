@@ -18,15 +18,22 @@ export const SITE = {
 
   phone: { display: "+374 95 838 831", tel: "+37495838831" },
   email: "nofehcodestudio@gmail.com",
+  /** Same number as the phone (supplied by the owner). */
+  messengers: [
+    { label: "WhatsApp", href: "https://wa.me/37495838831" },
+    { label: "Telegram", href: "https://t.me/+37495838831" },
+  ],
 
   location: {
     city: "Yerevan",
     country: "Armenia",
     countryCode: "AM",
     regionCode: "AM-ER",
-    geo: { latitude: 40.1776, longitude: 44.5126 },
-    // TODO(owner): street address, e.g. "12 Example St". Leave null until confirmed.
-    streetAddress: null as string | null,
+    // Pin supplied by the owner (Google Maps).
+    geo: { latitude: 40.1996211, longitude: 44.489935 },
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=40.1996211%2C44.489935",
+    // Address as supplied by the owner. TODO(owner): confirm the spelling of "Merglyan".
+    streetAddress: "4th floor, Hakob Hakobyan st, Merglyan, Section 4" as string | null,
     // TODO(owner): postal code. Leave null until confirmed.
     postalCode: null as string | null,
   },
@@ -46,7 +53,7 @@ export const SITE = {
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1CoNkKtDE5/" },
     { label: "Instagram", href: "https://www.instagram.com/nofeh_code_studio/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/nofeh-code-studio/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/nofeh-code-studio/" },
   ],
 
   stats: {
@@ -68,6 +75,10 @@ export const ROUTES = [
   { path: "/photography/product", name: "Product Photography", file: "app/photography/product/page.tsx" },
   { path: "/photography/property", name: "Real Estate & Interior Photography", file: "app/photography/property/page.tsx" },
   { path: "/photography/event", name: "Event Photography", file: "app/photography/event/page.tsx" },
+  { path: "/about", name: "About", file: "app/about/page.tsx" },
+  { path: "/contact", name: "Contact", file: "app/contact/page.tsx" },
+  { path: "/blog", name: "Blog", file: "app/blog/page.tsx" },
+  { path: "/privacy", name: "Privacy Policy", file: "app/privacy/page.tsx" },
 ] as const;
 
 /** Canonical form: absolute, no trailing slash, home included. Same form is used in the sitemap. */
