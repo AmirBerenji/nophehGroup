@@ -13,10 +13,10 @@ export const HOME = {
     brandLine: { brand: SITE.brand, rest: "Code Studio" },
     h1: "Web Design, App Development & Brand Photography in Yerevan",
     subtitle: "Where code feels and images speak",
-    answer:
-      "Nofeh Code Studio is a creative and digital studio in Yerevan, Armenia. We design and build websites and mobile apps, photograph brands, products, properties and events, and plan marketing strategy. One team works in English, Armenian or Persian, so your visuals, technology and marketing fit together.",
     primary: { label: "View Our Services", href: "#service" },
     secondary: { label: "Get in Touch", href: "#contactus" },
+    scroll: "Scroll",
+    scrollAria: "Scroll to learn more",
   },
   about: {
     eyebrow: "About us",
@@ -28,11 +28,12 @@ export const HOME = {
     // https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-5ruK7pUXzrA  (see public/assets/CREDITS.md)
     // Stock photo of a model, NOT a member of the Nofeh team. Replace with a real studio/team photo (4:5, 1200x1500+) when available.
     image: "/assets/about-studio.jpg",
-    imageAlt: "Woman working on a laptop at a desk in a bright office with plants",
+    imageAlt: "Woman holding a tablet in a bright office with large windows and plants",
   },
   services: {
     eyebrow: "What we do",
     heading: "Our Services",
+    startProject: "Start a Project",
     cards: [
       {
         img: "/assets/websitedesign.jpg",
@@ -72,11 +73,17 @@ export const HOME = {
   ],
   contact: {
     eyebrow: "Contact",
-    heading: "Tell us what you need",
-    accent: "need",
+    /** The H2 is "<before><accent>"; the accent part is orange. */
+    h2: { before: "Get in ", accent: "Touch" },
+    emailCta: "Email Us",
+    labels: { phone: "Phone", email: "Email", hours: "Business Hours", follow: "Follow Us" },
+    hours: { display: SITE.hours.display as string, closed: SITE.hours.closedNote as string },
     paragraphs: [
       "Planning photography, a new website or app, or a marketing strategy? Tell us about your business and what you want to achieve. We will reply with clear next steps.",
       "Visit our studio in Yerevan, call us or send a message. We work Monday to Friday, in English, Armenian and Persian.",
     ],
   },
 };
+
+/** The shape every language's home copy must have. A missing field is a type error, so the build fails. */
+export type HomeContent = typeof HOME;

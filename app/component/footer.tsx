@@ -5,24 +5,9 @@ import BackToTop from "./motion/BackToTop";
 import Reveal from "./motion/Reveal";
 
 import { SITE } from "../config/site";
-
-const services = [
-  { label: "Website & Mobile App Design", href: "/webdesign" },
-  { label: "Marketing Strategy", href: "/marketing" },
-  { label: "Brand Photography", href: "/photography" },
-  { label: "Product Photography", href: "/photography/product" },
-  { label: "Real Estate & Interior Photography", href: "/photography/property" },
-  { label: "Event Photography", href: "/photography/event" },
-];
-const company = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Հայերեն", href: "/hy", lang: "hy" },
-  { label: "فارسی", href: "/fa", lang: "fa" },
-];
+import LanguageSwitcher from "./LanguageSwitcher";
+import { CHROME } from "../content/chrome";
+import { withLang, type SiteLang } from "../lib/lang";
 
 const socialIcons = { Facebook, Instagram, LinkedIn: Linkedin } as const;
 const socials = SITE.social.map((s) => ({ ...s, icon: socialIcons[s.label as keyof typeof socialIcons] }));
@@ -30,7 +15,32 @@ const socials = SITE.social.map((s) => ({ ...s, icon: socialIcons[s.label as key
 const linkCls =
   "relative inline-flex min-h-11 min-w-11 items-center text-slate-400 transition-colors duration-300 hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#fc8500] after:transition-transform after:duration-300 hover:after:scale-x-100";
 
-export default function Footer() {
+export default function Footer({ lang = "en" }: { lang?: SiteLang }) {
+  const t = CHROME[lang].footer;
+  const services = [
+    { label: t.services.webdesign, href: "/webdesign" },
+    { label: t.services.marketing, href: "/marketing" },
+    { label: t.services.photography, href: "/photography" },
+    { label: t.services.product, href: "/photography/product" },
+    { label: t.services.property, href: "/photography/property" },
+    { label: t.services.event, href: "/photography/event" },
+  ].map((l) => ({ ...l, href: withLang(lang, l.href) }));
+  // About, Blog and Privacy exist in English only for now. In other languages the pages that are not translated are
+  // left out of the company list (Privacy stays, as an English-language link) so no link leads to a different language by surprise.
+  const company =
+    lang === "en"
+      ? [
+          { label: t.company.home, href: "/" },
+          { label: t.company.about, href: "/about" },
+          { label: t.company.blog, href: "/blog" },
+          { label: t.company.contact, href: "/contact" },
+          { label: t.company.privacy, href: "/privacy" },
+        ]
+      : [
+          { label: t.company.home, href: withLang(lang, "/") },
+          { label: t.company.contact, href: withLang(lang, "/#contactus") },
+          { label: t.company.privacy, href: "/privacy", english: true },
+        ];
   return (
     <footer className="relative w-full overflow-hidden bg-[#020c12] text-slate-300">
       <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[70%] -translate-x-1/2 rounded-full bg-[#209EBB]/15 blur-[120px]" />
@@ -39,11 +49,11 @@ export default function Footer() {
         <div className="glass grid grid-cols-2 gap-x-4 gap-y-6 rounded-3xl p-5 sm:gap-10 sm:p-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-3">
-              <Image src="/assets/logo.png" alt="Nofeh Code Studio logo" width={67} height={50} sizes="67px" className="h-[50px] w-[67px]" />
+              <Image src="/assets/logo.png" alt={t.logoAlt} width={67} height={50} sizes="67px" className="h-[50px] w-[67px]" />
               <span className="text-lg font-semibold text-white">{SITE.name}</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Web design, app development, brand photography and marketing in {SITE.location.city}, {SITE.location.country}.
+              {t.tagline} {t.city}, {t.country}.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {socials.map((s) => (
@@ -52,7 +62,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Nofeh Code Studio on ${s.label}`}
+                  aria-label={t.social(s.label)}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-1 hover:border-[#209EBB] hover:text-[#209EBB]"
                 >
                   <s.icon className="h-5 w-5" aria-hidden />
@@ -61,19 +71,26 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Services">
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">Services</p>
+          <nav aria-label={t.servicesHeading}>
+            <p className="text-sm font-semibold uppercase tracking-wider text-white">{t.servicesHeading}</p>
             <ul className="mt-3 space-y-0 text-sm">
               {services.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={linkCls} lang={"lang" in l ? (l.lang as string) : undefined} hrefLang={"lang" in l ? (l.lang as string) : undefined}>{l.label}</Link>
+                  <Link
+                    href={l.href}
+                    className={linkCls}
+                    {...("english" in l ? { lang: "en", hrefLang: "en" } : {})}
+                  >
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
+            <LanguageSwitcher lang={lang} variant="footer" />
           </nav>
 
-          <nav aria-label="Company">
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">Company</p>
+          <nav aria-label={t.companyHeading}>
+            <p className="text-sm font-semibold uppercase tracking-wider text-white">{t.companyHeading}</p>
             <ul className="mt-3 space-y-0 text-sm">
               {company.map((l) => (
                 <li key={l.href}>
@@ -84,26 +101,35 @@ export default function Footer() {
           </nav>
 
           <address className="col-span-2 not-italic md:col-span-1">
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">Contact</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-white">{t.contactHeading}</p>
             <dl className="mt-3 space-y-2 text-sm text-slate-400">
               <div>
-                <dt className="sr-only">Studio</dt>
+                <dt className="sr-only">{t.studio}</dt>
                 <dd>
                   {SITE.name}
                   <br />
-                  {[SITE.location.streetAddress, SITE.location.postalCode, SITE.location.city, SITE.location.country]
-                    .filter(Boolean)
-                    .join(", ")}
+                  {lang === "en" ? (
+                    [SITE.location.streetAddress, SITE.location.postalCode, t.city, t.country].filter(Boolean).join(", ")
+                  ) : (
+                    <>
+                      {/* The street address stays in Latin letters; isolate it so it does not scramble the surrounding Persian text. */}
+                      <bdi dir="ltr">{[SITE.location.streetAddress, SITE.location.postalCode].filter(Boolean).join(", ")}</bdi>
+                      {lang === "fa" ? "، " : ", "}
+                      {t.city}
+                      {lang === "fa" ? "، " : ", "}
+                      {t.country}
+                    </>
+                  )}
                   <br />
                   <a href={SITE.location.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls}`}>
-                    View on Google Maps
+                    {t.viewMap}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="sr-only">Phone</dt>
+                <dt className="sr-only">{t.phone}</dt>
                 <dd>
-                  <a href={`tel:${SITE.phone.tel}`} className={`${linkCls} text-base`}>{SITE.phone.display}</a>
+                  <a href={`tel:${SITE.phone.tel}`} className={`${linkCls} text-base`} {...(lang === "en" ? {} : { dir: "ltr" as const })}>{SITE.phone.display}</a>
                   <span className="flex gap-4">
                     {SITE.messengers.map((m) => (
                       <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{m.label}</a>
@@ -112,15 +138,15 @@ export default function Footer() {
                 </dd>
               </div>
               <div>
-                <dt className="sr-only">Email</dt>
+                <dt className="sr-only">{t.email}</dt>
                 <dd><a href={`mailto:${SITE.email}`} className={`${linkCls} break-all text-base`}>{SITE.email}</a></dd>
               </div>
               <div>
-                <dt className="sr-only">Hours</dt>
+                <dt className="sr-only">{t.hours}</dt>
                 <dd>
-                  {SITE.hours.display}
+                  {t.hoursText ?? SITE.hours.display}
                   <br />
-                  {SITE.hours.closedNote}
+                  {t.closedText ?? SITE.hours.closedNote}
                 </dd>
               </div>
             </dl>
@@ -139,7 +165,7 @@ export default function Footer() {
         </Reveal>
 
         <div className="relative flex items-center justify-between border-t border-white/10 py-6 text-sm text-slate-500">
-          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {SITE.name}. {t.rights}</p>
           <BackToTop />
         </div>
       </div>

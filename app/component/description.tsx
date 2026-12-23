@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Reveal from "./motion/Reveal";
-import { HOME } from "../content/home";
+import { HOMES } from "../content/homes";
+import type { SiteLang } from "../lib/lang";
 
-export default function Description() {
+export default function Description({ lang = "en" }: { lang?: SiteLang }) {
+  const HOME = HOMES[lang];
   return (
     <section className="relative overflow-hidden bg-[#04141c]/70 py-12 text-white backdrop-blur-sm sm:py-28" id="about">
       <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#209EBB]/15 blur-[120px]" />
@@ -17,7 +19,7 @@ export default function Description() {
             {HOME.about.heading.replace(HOME.about.accent, "")}<span className="text-[#4fd0ee]">{HOME.about.accent}</span>
           </h2>
           <div className="fx-rule mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] to-[#fc8500]" />
-          <p className="mt-5 text-left text-base leading-relaxed text-slate-300 md:text-lg">
+          <p className="mt-5 text-start text-base leading-relaxed text-slate-300 md:text-lg">
             {HOME.about.body}
           </p>
         </Reveal>

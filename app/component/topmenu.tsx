@@ -5,29 +5,35 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Mail, ArrowRight } from "lucide-react";
 import { SITE } from "../config/site";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { CHROME } from "../content/chrome";
+import { englishPath, withLang, type SiteLang } from "../lib/lang";
 
-const links = [
-  { id: "home", label: "Home", href: "/#home" },
-  { id: "about", label: "About", href: "/#about" },
-  { id: "service", label: "Services", href: "/#service" },
-  { id: "contactus", label: "Contact", href: "/#contactus" },
-];
-/** Direct links to every service page, shown in the mobile menu */
-const serviceLinks = [
-  { label: "Photography", href: "/photography", sub: [
-    { label: "Product", href: "/photography/product" },
-    { label: "Real estate & interior", href: "/photography/property" },
-    { label: "Event", href: "/photography/event" },
-  ] },
-  { label: "Website & app design", href: "/webdesign", sub: [] },
-  { label: "Marketing strategy", href: "/marketing", sub: [] },
-];
-const sections = links.map((l) => l.id);
+const sections = ["home", "about", "service", "contactus"];
 const servicePaths = ["/photography", "/webdesign", "/marketing"];
 
-export default function TopMenu() {
-  const pathname = usePathname();
+export default function TopMenu({ lang = "en" }: { lang?: SiteLang }) {
+  const rawPathname = usePathname();
+  const t = CHROME[lang];
+  // Paths below are English paths; withLang() puts the language prefix on the links.
+  const pathname = englishPath(rawPathname);
   const isHome = pathname === "/";
+  const links = [
+    { id: "home", label: t.nav.home, href: withLang(lang, "/#home") },
+    { id: "about", label: t.nav.about, href: withLang(lang, "/#about") },
+    { id: "service", label: t.nav.services, href: withLang(lang, "/#service") },
+    { id: "contactus", label: t.nav.contact, href: withLang(lang, "/#contactus") },
+  ];
+  /** Direct links to every service page, shown in the mobile menu */
+  const serviceLinks = [
+    { label: t.menuServices.photography, href: "/photography", sub: [
+      { label: t.menuServices.product, href: "/photography/product" },
+      { label: t.menuServices.property, href: "/photography/property" },
+      { label: t.menuServices.event, href: "/photography/event" },
+    ] },
+    { label: t.menuServices.webdesign, href: "/webdesign", sub: [] },
+    { label: t.menuServices.marketing, href: "/marketing", sub: [] },
+  ];
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -66,7 +72,7 @@ export default function TopMenu() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [rawPathname]);
 
   // Mobile menu: lock page scroll, close on Escape, keep focus inside while open
   useEffect(() => {
@@ -113,14 +119,14 @@ export default function TopMenu() {
       }`}
     >
       <nav
-        aria-label="Main"
+        aria-label={t.mainNav}
         className={`mx-auto flex max-w-5xl items-center justify-between rounded-full border px-3 py-2 pl-5 backdrop-blur-xl transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-500 ${
           scrolled
             ? "border-white/15 bg-[#04141c]/75 shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
             : "border-white/10 bg-[#04141c]/35"
         }`}
       >
-        <Link href="/#home" aria-label="Nofeh Code Studio home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center">
+        <Link href={withLang(lang, "/#home")} aria-label={t.homeAria} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center">
           <Image src="/assets/logo.png" alt="Nofeh Code Studio" width={49} height={36} sizes="49px" priority className="h-9 w-[49px]" />
         </Link>
 
@@ -140,7 +146,7 @@ export default function TopMenu() {
                 ref={(el) => {
                   itemRefs.current[l.id] = el;
                 }}
-                className={`relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                className={`relative block whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                   active === l.id ? "text-white" : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -150,13 +156,15 @@ export default function TopMenu() {
           ))}
         </ul>
 
+        <LanguageSwitcher lang={lang} variant="desktop" />
+
         <button
           type="button"
           ref={toggleRef}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
         >
           {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
@@ -168,7 +176,7 @@ export default function TopMenu() {
         id="mobile-menu"
         ref={panelRef}
         role={open ? "dialog" : undefined}
-        aria-label="Site menu"
+        aria-label={t.siteMenu}
         inert={!open}
         className={`mx-auto mt-2 max-w-5xl overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-[#04141c]/95 backdrop-blur-xl transition-[transform,opacity,max-height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
           open ? "max-h-[calc(100dvh-5.5rem)] opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
@@ -191,12 +199,12 @@ export default function TopMenu() {
         </ul>
 
         <div className="border-t border-white/10 px-3 pb-2 pt-3">
-          <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-widest text-slate-400">Our services</p>
+          <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-widest text-slate-400">{t.ourServices}</p>
           <ul>
             {serviceLinks.map((sv) => (
               <li key={sv.href}>
                 <Link
-                  href={sv.href}
+                  href={withLang(lang, sv.href)}
                   onClick={() => setOpen(false)}
                   aria-current={pathname === sv.href ? "page" : undefined}
                   className="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-white"
@@ -204,11 +212,11 @@ export default function TopMenu() {
                   {sv.label}
                 </Link>
                 {sv.sub.length > 0 && (
-                  <ul className="mb-1 ml-4 border-l border-white/15 pl-2">
+                  <ul className="mb-1 ms-4 border-s border-white/15 ps-2">
                     {sv.sub.map((sub) => (
                       <li key={sub.href}>
                         <Link
-                          href={sub.href}
+                          href={withLang(lang, sub.href)}
                           onClick={() => setOpen(false)}
                           className="flex min-h-11 items-center rounded-xl px-3 text-sm text-slate-300"
                         >
@@ -225,20 +233,21 @@ export default function TopMenu() {
 
         <div className="space-y-2 border-t border-white/10 p-3">
           <Link
-            href="/#contactus"
+            href={withLang(lang, "/#contactus")}
             onClick={() => setOpen(false)}
             className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#209EBB] px-6 py-3 text-base font-semibold text-white"
           >
-            Get a free consultation <ArrowRight className="h-4 w-4" aria-hidden />
+            {t.consultation} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
           </Link>
           <div className="grid grid-cols-2 gap-2">
             <a href={`tel:${SITE.phone.tel}`} className="glass flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-white">
-              <Phone className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> Call us
+              <Phone className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> {t.callUs}
             </a>
             <a href={`mailto:${SITE.email}`} className="glass flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-white">
-              <Mail className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> Email us
+              <Mail className="h-4 w-4 text-[#4fd0ee]" aria-hidden /> {t.emailUs}
             </a>
           </div>
+          <LanguageSwitcher lang={lang} variant="mobile" onNavigate={() => setOpen(false)} />
         </div>
       </div>
     </header>

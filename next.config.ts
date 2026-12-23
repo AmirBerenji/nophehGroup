@@ -38,6 +38,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
   images: {
     formats: ["image/avif", "image/webp"],
     // Qualities used in the app (required by next/image from Next 16)
