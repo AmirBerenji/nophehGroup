@@ -57,7 +57,7 @@ export const SITE = {
   ],
 
   stats: {
-    clientWebsites: 8,
+    clientWebsites: 9,
     coreDisciplines: 3,
     photographySpecialities: 4,
   },

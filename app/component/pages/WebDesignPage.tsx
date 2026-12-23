@@ -20,9 +20,10 @@ const customers: { id: number; name: string; logo: string; url: string; demo?: b
   { id: 3, name: "Maral Amirkian", logo: "/assets/images/customer/maral.png", url: "https://maralamirkian.com/" },
   { id: 4, name: "Findo hub", logo: "/assets/images/customer/findo.png", url: "https://findohub.com/" },
   { id: 5, name: "Pety hub", logo: "/assets/images/customer/petyhub.png", url: "https://petyhub.com/" },
-  { id: 6, name: "AURELIE", logo: "/assets/images/customer/aurelie.png", url: "https://bridal-inky.vercel.app/", demo: true },
-  { id: 7, name: "Solace", logo: "/assets/images/customer/solace.png", url: "https://solace-livid-five.vercel.app/", demo: true },
+  { id: 6, name: "AURELIE", logo: "/assets/images/customer/aurelie.png", url: "https://bridal-inky.vercel.app/" },
+  { id: 7, name: "Solace", logo: "/assets/images/customer/solace.png", url: "https://solace-livid-five.vercel.app/" },
   { id: 8, name: "Movement", logo: "/assets/images/customer/movement.png", url: "https://movement.college/crm" },
+  { id: 9, name: "Balmart", logo: "/assets/images/customer/balmart.png", url: "https://belmart.vercel.app/en" },
 ];
 
 /** /webdesign in one language. English, Armenian and Persian render exactly the same sections. */
@@ -93,7 +94,7 @@ export default function WebDesignPage({ lang }: { lang: SiteLang }) {
             {customers.map((c) => logoTile(c, true))}
           </div>
         </div>
-        <p className="mx-auto mt-6 max-w-xl px-6 text-center text-xs text-slate-400">{t.note}</p>
+        {customers.some((c) => c.demo) && <p className="mx-auto mt-6 max-w-xl px-6 text-center text-xs text-slate-400">{t.note}</p>}
       </section>
 
       <PricingSection data={content.pricing} accent={accent} lang={lang} />
