@@ -35,18 +35,18 @@ export const HOME = {
     heading: "Our Services",
     cards: [
       {
-        img: "/assets/brandphotography.jpg",
-        alt: "Brand photography shoot by Nofeh Code Studio in Yerevan",
-        title: "Brand photography",
-        description: "Professional photos of your brand, products, food, properties and events that build trust and help you sell.",
-        href: "/photography",
-      },
-      {
         img: "/assets/websitedesign.jpg",
         alt: "Website and mobile app design project on a laptop and phone",
         title: "Website and app design",
         description: "Custom websites, mobile apps and business systems that load fast, work on every phone and bring in customers.",
         href: "/webdesign",
+      },
+      {
+        img: "/assets/brandphotography.jpg",
+        alt: "Brand photography shoot by Nofeh Code Studio in Yerevan",
+        title: "Brand photography",
+        description: "Professional photos of your brand, products, food, properties and events that build trust and help you sell.",
+        href: "/photography",
       },
       {
         img: "/assets/marketing.jpg",
