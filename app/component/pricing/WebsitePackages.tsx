@@ -58,7 +58,7 @@ export default function WebsitePackages({ t, lang, enquiry }: { t: PricingText["
             const price = mode === "monthly" ? w.monthly : w.oneTimeFrom;
             const cta = whatsappLink(fill(enquiry, { item: `${p.name} (${mode === "monthly" ? t.monthly : t.onetime})` }));
             return (
-              <li key={id} className={`${featured ? "max-lg:order-first" : ""}`}>
+              <li key={id}>
                 <Reveal delay={i * 120} variant="up" className="h-full">
                   <div
                     className={`glass glass-hover relative flex h-full flex-col rounded-3xl p-6 sm:p-7 ${

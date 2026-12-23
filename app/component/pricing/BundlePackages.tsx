@@ -54,7 +54,7 @@ export default function BundlePackages({ t, lang, enquiry }: { t: PricingText["b
             const m = bundleMonthly(id);
             const cta = whatsappLink(fill(enquiry, { item: `${p.name} (${formatAmd(BUNDLE[id].price, lang)})` }));
             return (
-              <li key={id} className={featured ? "max-lg:order-first" : ""}>
+              <li key={id}>
                 <Reveal delay={i * 120} variant="up" className="h-full">
                   <div className={`glass glass-hover relative flex h-full flex-col rounded-3xl p-6 sm:p-7 ${featured ? "border-[#fc8500]/60 bg-white/[0.07] shadow-[0_20px_60px_rgba(252,133,0,0.15)] lg:-translate-y-3" : ""}`}>
                     {featured && <span className="absolute -top-3 start-6 rounded-full bg-[#fc8500] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#04141c]">{t.recommended}</span>}
