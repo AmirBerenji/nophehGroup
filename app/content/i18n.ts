@@ -9,7 +9,7 @@
 export type Lang = "hy" | "fa";
 export const LANGS: Lang[] = ["hy", "fa"];
 
-export type PageKey = "home" | "webdesign" | "marketing" | "photography" | "product" | "property" | "event";
+export type PageKey = "home" | "webdesign" | "marketing" | "photography" | "product" | "property" | "event" | "pricing";
 
 /** English path of each page; the localized path is `/${lang}${path === "/" ? "" : path}`. */
 export const PAGE_PATH: Record<PageKey, string> = {
@@ -20,6 +20,7 @@ export const PAGE_PATH: Record<PageKey, string> = {
   product: "/photography/product",
   property: "/photography/property",
   event: "/photography/event",
+  pricing: "/pricing",
 };
 
 export const localPath = (lang: Lang, key: PageKey) => {
@@ -125,7 +126,7 @@ export const UIS: Record<Lang, UI> = {
   },
 };
 
-export const PAGES: Record<Lang, Record<PageKey, LPage>> = {
+export const PAGES: Record<Lang, Record<Exclude<PageKey, "pricing">, LPage>> = {
   hy: {
     home: {
       title: "Վեբ դիզայն և լուսանկարչություն Երևանում | Nofeh",

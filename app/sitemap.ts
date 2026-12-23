@@ -15,6 +15,7 @@ const CONTENT: Record<string, string[]> = {
   "/photography/product": ["app/content/product.ts"],
   "/photography/property": ["app/content/property.ts"],
   "/photography/event": ["app/content/event.ts"],
+  "/pricing": ["app/content/pricing.data.ts", "app/content/pricing.ts"],
   "/blog": ["app/content/blog.ts"],
 };
 

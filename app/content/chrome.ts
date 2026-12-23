@@ -14,7 +14,7 @@ export type Chrome = {
   closeMenu: string;
   siteMenu: string;
   language: string;
-  nav: { home: string; about: string; services: string; contact: string };
+  nav: { home: string; about: string; services: string; pricing: string; contact: string };
   ourServices: string;
   menuServices: {
     photography: string;
@@ -67,7 +67,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
     closeMenu: "Close menu",
     siteMenu: "Site menu",
     language: "Language",
-    nav: { home: "Home", about: "About", services: "Services", contact: "Contact" },
+    nav: { home: "Home", about: "About", services: "Services", pricing: "Pricing", contact: "Contact" },
     ourServices: "Our services",
     menuServices: {
       photography: "Photography",
@@ -125,7 +125,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
     closeMenu: "Փակել ընտրացանկը",
     siteMenu: "Կայքի ընտրացանկ",
     language: "Լեզու",
-    nav: { home: "Գլխավոր", about: "Մեր մասին", services: "Ծառայություններ", contact: "Կապ" },
+    nav: { home: "Գլխավոր", about: "Մեր մասին", services: "Ծառայություններ", pricing: "Գներ", contact: "Կապ" },
     ourServices: "Մեր ծառայությունները",
     menuServices: {
       photography: "Լուսանկարահանում",
@@ -183,7 +183,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
     closeMenu: "بستن منو",
     siteMenu: "منوی سایت",
     language: "زبان",
-    nav: { home: "خانه", about: "درباره ما", services: "خدمات", contact: "تماس" },
+    nav: { home: "خانه", about: "درباره ما", services: "خدمات", pricing: "قیمت‌ها", contact: "تماس" },
     ourServices: "خدمات ما",
     menuServices: {
       photography: "عکاسی",

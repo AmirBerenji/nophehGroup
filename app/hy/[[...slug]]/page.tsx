@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import LocalizedPage from "../../component/i18n/LocalizedPage";
 import HomePage from "../../component/pages/HomePage";
 import HomeFrame from "../../component/pages/HomeFrame";
+import PricingPage from "../../component/pages/PricingPage";
 import MarketingPage from "../../component/pages/MarketingPage";
 import WebDesignPage from "../../component/pages/WebDesignPage";
 import PhotographyPage from "../../component/pages/PhotographyPage";
@@ -38,6 +39,7 @@ export default async function Page({ params }: P) {
     );
   }
   if (key === "webdesign") return <WebDesignPage lang={LANG} />;
+  if (key === "pricing") return <PricingPage lang={LANG} />;
   if (key === "marketing") return <MarketingPage lang={LANG} />;
   if (key === "photography") return <PhotographyPage lang={LANG} />;
   if (key === "product" || key === "property" || key === "event") return <PhotoSubPage lang={LANG} pageKey={key} />;
