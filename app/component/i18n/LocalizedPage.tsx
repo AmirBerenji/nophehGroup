@@ -4,8 +4,9 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "../../lib/seo";
 import { SITE } from "../../config/site";
 import { PAGES, UIS, localPath, type Lang, type PageKey } from "../../content/i18n";
 
-const SERVICE_KEYS: PageKey[] = ["webdesign", "marketing", "photography", "product", "property", "event"];
-const NAMES: Record<Lang, Record<PageKey, string>> = {
+type K = Exclude<PageKey, "pricing">;
+const SERVICE_KEYS: K[] = ["webdesign", "marketing", "photography", "product", "property", "event"];
+const NAMES: Record<Lang, Record<K, string>> = {
   hy: {
     home: "Գլխավոր",
     webdesign: "Վեբ կայքեր և հավելվածներ",
@@ -29,7 +30,7 @@ const NAMES: Record<Lang, Record<PageKey, string>> = {
 const btn = "inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 font-semibold text-white transition-colors";
 
 /** One localized page (Armenian or Persian). The menu, footer and language switcher come from the shared chrome (see ChromeGate). */
-export default function LocalizedPage({ lang, pageKey }: { lang: Lang; pageKey: PageKey }) {
+export default function LocalizedPage({ lang, pageKey }: { lang: Lang; pageKey: K }) {
   const ui = UIS[lang];
   const page = PAGES[lang][pageKey];
   const path = localPath(lang, pageKey);

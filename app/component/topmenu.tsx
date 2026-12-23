@@ -22,6 +22,7 @@ export default function TopMenu({ lang = "en" }: { lang?: SiteLang }) {
     { id: "home", label: t.nav.home, href: withLang(lang, "/#home") },
     { id: "about", label: t.nav.about, href: withLang(lang, "/#about") },
     { id: "service", label: t.nav.services, href: withLang(lang, "/#service") },
+    { id: "pricing", label: t.nav.pricing, href: withLang(lang, "/pricing") },
     { id: "contactus", label: t.nav.contact, href: withLang(lang, "/#contactus") },
   ];
   /** Direct links to every service page, shown in the mobile menu */
@@ -49,6 +50,8 @@ export default function TopMenu({ lang = "en" }: { lang?: SiteLang }) {
     ? activeSection
     : servicePaths.some((p) => pathname?.startsWith(p))
     ? "service"
+    : pathname === "/pricing"
+    ? "pricing"
     : "";
 
   useEffect(() => {

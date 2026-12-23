@@ -75,6 +75,7 @@ export const ROUTES = [
   { path: "/photography/product", name: "Product Photography", file: "app/photography/product/page.tsx" },
   { path: "/photography/property", name: "Real Estate & Interior Photography", file: "app/photography/property/page.tsx" },
   { path: "/photography/event", name: "Event Photography", file: "app/photography/event/page.tsx" },
+  { path: "/pricing", name: "Pricing", file: "app/pricing/page.tsx" },
   { path: "/about", name: "About", file: "app/about/page.tsx" },
   { path: "/contact", name: "Contact", file: "app/contact/page.tsx" },
   { path: "/blog", name: "Blog", file: "app/blog/page.tsx" },
