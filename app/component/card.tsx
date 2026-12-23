@@ -6,12 +6,22 @@ import Tilt from "./motion/Tilt";
 import Counter from "./motion/Counter";
 import { HOME } from "../content/home";
 
-const look = [
-  { icon: Camera, accent: "#35c4e6", span: "lg:col-span-2 lg:row-span-2", big: true, pos: "30% 25%" },
-  { icon: Code2, accent: "#4ade80", span: "lg:col-span-2", big: false, pos: "60% 35%" },
-  { icon: Megaphone, accent: "#fc8500", span: "lg:col-span-2", big: false, pos: "50% 40%" },
+// The first card in HOME.services.cards gets the big slot; the other two are small.
+const slots = [
+  { span: "lg:col-span-2 lg:row-span-2", big: true },
+  { span: "lg:col-span-2", big: false },
+  { span: "lg:col-span-2", big: false },
 ];
-const services = HOME.services.cards.map((c, i) => ({ ...c, ...look[i] }));
+// Icon, accent colour and photo focus point depend on the card, not on its slot.
+const looks: Record<string, { icon: typeof Camera; accent: string; pos: { big: string; small: string } }> = {
+  "/photography": { icon: Camera, accent: "#35c4e6", pos: { big: "30% 25%", small: "50% 20%" } },
+  "/webdesign": { icon: Code2, accent: "#4ade80", pos: { big: "60% 30%", small: "60% 35%" } },
+  "/marketing": { icon: Megaphone, accent: "#fc8500", pos: { big: "50% 40%", small: "50% 40%" } },
+};
+const services = HOME.services.cards.map((c, i) => {
+  const l = looks[c.href];
+  return { ...c, ...slots[i], icon: l.icon, accent: l.accent, pos: slots[i].big ? l.pos.big : l.pos.small };
+});
 const stats = HOME.stats;
 
 export default function Card() {
