@@ -5,22 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, ChevronLeft, ChevronRight, ArrowLeft, Expand } from "lucide-react";
 import { GalleryImage } from "../models/galleryimage";
+import { withLang, type SiteLang } from "../lib/lang";
+import { GALLERY_UI, type GalleryUi } from "../content/photoui";
 
 interface ImageMasonryGalleryProps {
   images: GalleryImage[];
   backHref?: string;
   backLabel?: string;
   children?: React.ReactNode;
+  lang?: SiteLang;
 }
 
 const BATCH = 12;
 /** Phones show fewer photos per step and load more only on request */
 const BATCH_PHONE = 8;
 
-const galleries = [
-  { label: "Product", href: "/photography/product" },
-  { label: "Property", href: "/photography/property" },
-  { label: "Events", href: "/photography/event" },
+const galleryLinks = (lang: SiteLang, ui: GalleryUi) => [
+  { label: ui.galleries.product, href: withLang(lang, "/photography/product") },
+  { label: ui.galleries.property, href: withLang(lang, "/photography/property") },
+  { label: ui.galleries.event, href: withLang(lang, "/photography/event") },
 ];
 
 /** 2 columns on phones (photos stay >= 170px wide), 3 on tablets, 4 on desktops. `phone` also drives smaller batches. */
@@ -45,11 +48,13 @@ function Tile({
   index,
   priority,
   onOpen,
+  openLabel,
 }: {
   image: GalleryImage;
   index: number;
   priority: boolean;
   onOpen: () => void;
+  openLabel: string;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [visible, setVisible] = useState(false);
@@ -78,10 +83,10 @@ function Tile({
       ref={ref}
       type="button"
       onClick={onOpen}
-      aria-label={`Open photo ${index + 1} in full screen`}
+      aria-label={openLabel}
       data-variant="up"
       style={{ transitionDelay: `${(index % 3) * 90}ms`, aspectRatio: `${image.width} / ${image.height}` }}
-      className={`fx-reveal${visible ? " is-visible" : ""} group relative block w-full overflow-hidden rounded-xl bg-white/5 text-left ring-1 ring-white/10 sm:rounded-2xl`}
+      className={`fx-reveal${visible ? " is-visible" : ""} group relative block w-full overflow-hidden rounded-xl bg-white/5 text-start ring-1 ring-white/10 sm:rounded-2xl`}
     >
       <Image
         src={image.src}
@@ -95,10 +100,10 @@ function Tile({
         className="fx-settle h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 max-sm:hidden transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-      <span aria-hidden="true" className="absolute inset-x-3 bottom-3 line-clamp-2 max-sm:hidden pr-10 text-left text-xs font-medium leading-snug text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span aria-hidden="true" className="absolute inset-x-3 bottom-3 line-clamp-2 max-sm:hidden pe-10 text-start text-xs font-medium leading-snug text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
         {image.caption ?? image.alt}
       </span>
-      <span className="glass absolute bottom-2.5 right-2.5 flex h-9 w-9 max-sm:hidden translate-y-2 items-center justify-center rounded-full text-white opacity-0 transition-[transform,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+      <span className="glass absolute bottom-2.5 end-2.5 flex h-9 w-9 max-sm:hidden translate-y-2 items-center justify-center rounded-full text-white opacity-0 transition-[transform,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
         <Expand className="h-4 w-4" aria-hidden />
       </span>
     </button>
@@ -110,7 +115,11 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   backHref,
   backLabel = "Back",
   children,
+  lang = "en",
 }) => {
+  const ui = GALLERY_UI[lang];
+  const rtl = lang === "fa";
+  const galleries = galleryLinks(lang, ui);
   const pathname = usePathname();
   const { cols, phone } = useColumns();
   const batch = phone ? BATCH_PHONE : BATCH;
@@ -175,8 +184,8 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
   useEffect(() => {
     if (selectedIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") (rtl ? next : prev)();
+      if (e.key === "ArrowRight") (rtl ? prev : next)();
       if (e.key === "Escape") close();
       if (e.key === "Tab") {
         // focus trap: keep Tab inside the dialog
@@ -195,7 +204,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [selectedIndex, prev, next, close]);
+  }, [selectedIndex, prev, next, close, rtl]);
 
   // Focus handling + warm the neighbouring photos so arrows feel instant
   const isOpen = selectedIndex !== null;
@@ -229,11 +238,11 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               href={backHref}
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-[#4fd0ee]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
               {backLabel}
             </Link>
           )}
-          <nav aria-label="Photography galleries" className="glass flex items-center gap-1 rounded-full p-1">
+          <nav aria-label={ui.navAria} className="glass flex items-center gap-1 rounded-full p-1">
             {galleries.map((g) => (
               <Link
                 key={g.href}
@@ -251,7 +260,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
 
         <p className="mb-6">
           <span className="glass rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums text-white">
-            {images.length} photo{images.length === 1 ? "" : "s"}
+            {ui.count(images.length)}
           </span>
         </p>
 
@@ -268,6 +277,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
                   index={i}
                   priority={i < 4}
                   onOpen={() => setSelectedIndex(i)}
+                  openLabel={ui.open(i + 1)}
                 />
               ))}
             </div>
@@ -283,7 +293,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               onClick={() => setPages((n) => n + 1)}
               className="glass glass-hover min-h-12 w-full max-w-xs rounded-full px-7 py-3 text-base font-semibold text-white sm:w-auto sm:text-sm"
             >
-              Load more photos ({shown} of {images.length})
+              {ui.loadMore(shown, images.length)}
             </button>
           ) : null}
         </div>
@@ -294,7 +304,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Photo viewer"
+          aria-label={ui.viewer}
           aria-describedby="lightbox-caption"
           className="fx-lightbox fixed inset-0 z-[10001] flex items-center justify-center overscroll-contain bg-[#020c12]/95 p-3 backdrop-blur-md sm:p-4"
           onClick={close}
@@ -332,11 +342,11 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
             if (!t || zoom.scale > 1 || e.changedTouches.length === 0) return;
             const dx = e.changedTouches[0].clientX - t.x;
             const dy = e.changedTouches[0].clientY - t.y;
-            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)();
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) ((dx < 0) !== rtl ? next : prev)();
             else if (dy > 90) close();
           }}
         >
-          <button ref={closeRef} onClick={close} className={`${btn} right-3 top-3 sm:right-4 sm:top-4`} aria-label="Close photo viewer">
+          <button ref={closeRef} onClick={close} className={`${btn} end-3 top-3 sm:end-4 sm:top-4`} aria-label={ui.close}>
             <X size={24} aria-hidden />
           </button>
           <button
@@ -344,10 +354,10 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               e.stopPropagation();
               prev();
             }}
-            className={`${btn} bottom-5 left-5 sm:bottom-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2`}
-            aria-label="Previous image"
+            className={`${btn} bottom-5 start-5 sm:bottom-auto sm:start-6 sm:top-1/2 sm:-translate-y-1/2`}
+            aria-label={ui.prev}
           >
-            <ChevronLeft size={26} aria-hidden />
+            <ChevronLeft size={26} aria-hidden className="rtl:-scale-x-100" />
           </button>
 
           <div className="flex max-h-[86vh] max-w-6xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
@@ -364,9 +374,7 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               className="fx-lightbox-img max-h-[78vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl sm:rounded-2xl"
             />
             <p id="lightbox-caption" className="mt-4 max-w-2xl text-center text-sm text-slate-200">{current.caption ?? current.alt}</p>
-            <p className="mt-1 text-xs tabular-nums text-slate-400" aria-live="polite">Photo{" "}
-              {selectedIndex + 1} / {images.length}
-            </p>
+            <p className="mt-1 text-xs tabular-nums text-slate-400" aria-live="polite">{ui.photoOf(selectedIndex + 1, images.length)}</p>
           </div>
 
           <button
@@ -374,10 +382,10 @@ const ImageMasonryGallery: React.FC<ImageMasonryGalleryProps> = ({
               e.stopPropagation();
               next();
             }}
-            className={`${btn} bottom-5 right-5 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2`}
-            aria-label="Next image"
+            className={`${btn} bottom-5 end-5 sm:bottom-auto sm:end-6 sm:top-1/2 sm:-translate-y-1/2`}
+            aria-label={ui.next}
           >
-            <ChevronRight size={26} aria-hidden />
+            <ChevronRight size={26} aria-hidden className="rtl:-scale-x-100" />
           </button>
         </div>
       )}

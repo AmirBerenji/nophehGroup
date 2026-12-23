@@ -4,6 +4,7 @@ import { ROUTES, absUrl } from "./config/site";
 import { POSTS, postPath } from "./content/blog";
 import { LANGS, PAGE_PATH, localPath, type PageKey } from "./content/i18n";
 import { hreflangFor } from "./lib/i18n";
+import { pageKeyForPath } from "./lib/lang";
 
 /** Content files that feed each page, so an edit to the copy also bumps lastModified. */
 const CONTENT: Record<string, string[]> = {
@@ -34,10 +35,15 @@ function lastModified(files: string[], fallback: Date): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const built = new Date();
-  const pages = ROUTES.map((r) => ({
-    url: absUrl(r.path), // identical to each page's canonical
-    lastModified: lastModified([r.file, ...(CONTENT[r.path] ?? [])], built),
-  }));
+  const pages = ROUTES.map((r) => {
+    const key = pageKeyForPath(r.path);
+    return {
+      url: absUrl(r.path), // identical to each page's canonical
+      lastModified: lastModified([r.file, ...(CONTENT[r.path] ?? [])], built),
+      // translated pages list all language versions (the same set the page itself declares)
+      ...(key ? { alternates: { languages: hreflangFor(key) } } : {}),
+    };
+  });
   const posts = POSTS.map((p) => ({
     url: absUrl(postPath(p.slug)),
     lastModified: new Date(p.updated ?? p.published),

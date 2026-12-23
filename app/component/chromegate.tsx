@@ -4,18 +4,21 @@ import TopMenu from "./topmenu";
 import Footer from "./footer";
 import ScrollEffects from "./motion/ScrollEffects";
 import StickyCta from "./StickyCta";
+import { CHROME } from "../content/chrome";
+import type { SiteLang } from "../lib/lang";
 
 /**
- * Wraps the main website's chrome (top navigation + footer).
+ * Wraps the main website's chrome (top navigation + footer) in the language of the page.
  *
- * The `/am` route is a standalone advertising landing page and must NOT
- * show the main website's navigation or footer — it ships its own
+ * The English `/am` route is a standalone advertising landing page and must NOT
+ * show the main website's navigation or footer: it ships its own
  * self-contained header/footer instead. Every other route keeps the
- * exact same TopMenu + Footer it always had.
+ * exact same TopMenu + Footer it always had. The Armenian (/hy) and Persian (/fa)
+ * pages use the same chrome in their own language.
  */
-export default function ChromeGate({ children }: { children: React.ReactNode }) {
+export default function ChromeGate({ lang = "en", children }: { lang?: SiteLang; children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStandaloneLanding = ["/am", "/hy", "/fa"].some((p) => pathname === p || pathname?.startsWith(p + "/"));
+  const isStandaloneLanding = lang === "en" && (pathname === "/am" || pathname?.startsWith("/am/"));
 
   if (isStandaloneLanding) {
     return (
@@ -28,12 +31,12 @@ export default function ChromeGate({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <a href="#main" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">{CHROME[lang].skip}</a>
       <div className="fx-ambient" aria-hidden><i /></div>
       <ScrollEffects />
-      <TopMenu />
+      <TopMenu lang={lang} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer lang={lang} />
       <StickyCta />
     </>
   );

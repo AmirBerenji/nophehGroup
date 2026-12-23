@@ -1,6 +1,14 @@
+import { withLang, type SiteLang } from "../lib/lang";
+import { PHOTO_STRIP_TEXT } from "./photoui";
+
 /** Portfolio highlights shown as a swipe strip in the hero of every photography page (phones/tablets). */
-export const PHOTO_STRIP = [
-  { href: "/photography/product", label: "Product photography", src: "/assets/product.jpg", alt: "Product photography set-up with fountain pens on a styled desk" },
-  { href: "/photography/property", label: "Real estate & interior", src: "/assets/property.jpg", alt: "Bright modern apartment interior photographed for a property listing" },
-  { href: "/photography/event", label: "Event photography", src: "/assets/events.jpg", alt: "Event photography at a public cultural gathering" },
-];
+export const PHOTO_STRIP = photoStrip("en");
+
+export function photoStrip(lang: SiteLang) {
+  const t = PHOTO_STRIP_TEXT[lang];
+  return [
+    { href: withLang(lang, "/photography/product"), label: t.product.label, src: "/assets/product.jpg", alt: t.product.alt },
+    { href: withLang(lang, "/photography/property"), label: t.property.label, src: "/assets/property.jpg", alt: t.property.alt },
+    { href: withLang(lang, "/photography/event"), label: t.event.label, src: "/assets/events.jpg", alt: t.event.alt },
+  ];
+}

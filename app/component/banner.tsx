@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AnimatedLetters, AnimatedWords } from "./motion/AnimatedText";
-import { HOME } from "../content/home";
+import { HOMES } from "../content/homes";
+import type { SiteLang } from "../lib/lang";
 
-export default function BannerMainPage() {
+export default function BannerMainPage({ lang = "en" }: { lang?: SiteLang }) {
+  const HOME = HOMES[lang];
   return (
     <section
-      className="relative h-screen w-full bg-transparent flex flex-col justify-center items-center text-center md:text-left overflow-hidden"
+      className="relative h-screen w-full bg-transparent flex flex-col justify-center items-center text-center md:text-start overflow-hidden"
       id="home"
     >
       <div className="fx-parallax-fade text-slate-100 px-6 md:px-16 lg:px-40 will-change-transform">
         <span
-          className="fx-rise glass !inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-1.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider sm:tracking-widest text-slate-100/80"
+          className={`fx-rise glass !inline-flex items-center gap-2.5 ${lang === "en" ? "whitespace-nowrap" : "max-w-full"} rounded-full px-4 py-1.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider sm:tracking-widest text-slate-100/80`}
           style={{ animationDelay: "200ms" }}
         >
           <span className="relative flex h-2 w-2 shrink-0">
@@ -22,7 +24,7 @@ export default function BannerMainPage() {
         </span>
 
         {/* Logo lockup: decorative, not a heading. The one H1 below carries the keywords. */}
-        <p aria-hidden="true" translate="no" className="mt-6 font-bold [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
+        <p aria-hidden="true" translate="no" {...(lang === "en" ? {} : { dir: "ltr" as const })} className={`mt-6 font-bold${lang === "fa" ? " md:text-right" : ""} [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]`}>
           <span className="text-4xl text-[#209EBB] tracking-tight md:text-6xl lg:text-7xl">
             <AnimatedLetters text={HOME.hero.brandLine.brand} start={150} step={80} />
           </span>{" "}
@@ -55,7 +57,7 @@ export default function BannerMainPage() {
             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#17809a] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#209EBB]/30 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:bg-[#fc8500] hover:shadow-[#fc8500]/40 hover:-translate-y-0.5 active:scale-[0.98]"
           >
             {HOME.hero.primary.label}
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </Link>
           <Link
             href={HOME.hero.secondary.href}
@@ -68,10 +70,10 @@ export default function BannerMainPage() {
 
       <Link
         href="#about"
-        aria-label="Scroll to learn more"
+        aria-label={HOME.hero.scrollAria}
         className="absolute bottom-8 hidden md:flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-slate-100/60 hover:text-slate-100 transition-colors"
       >
-        Scroll
+        {HOME.hero.scroll}
         <span className="fx-scroll-line relative block h-12 w-px overflow-hidden bg-white/20" />
       </Link>
     </section>

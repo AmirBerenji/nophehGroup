@@ -3,6 +3,8 @@ import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import SectionTitle from "../motion/SectionTitle";
 import Reveal from "../motion/Reveal";
 import type { ServicePageContent } from "../../content/types";
+import { SERVICE_UI } from "../../content/serviceui";
+import type { SiteLang } from "../../lib/lang";
 
 /**
  * Shared, data-driven sections for every service page.
@@ -20,7 +22,7 @@ export function IntroSection({ data, accent }: { data: C["intro"]; accent: strin
         <Reveal variant="up">
           <div className="glass rounded-3xl p-5 sm:p-10">
             {data.paragraphs.map((p) => (
-              <p key={p} className="text-left text-[15px] leading-relaxed text-slate-200 sm:text-lg [&:not(:first-child)]:mt-3 sm:[&:not(:first-child)]:mt-4">
+              <p key={p} className="text-start text-[15px] leading-relaxed text-slate-200 sm:text-lg [&:not(:first-child)]:mt-3 sm:[&:not(:first-child)]:mt-4">
                 {p}
               </p>
             ))}
@@ -63,7 +65,7 @@ export function ProcessSection({ data, accent }: { data: C["process"]; accent: s
     <section className={wrap}>
       <div className="mx-auto max-w-6xl">
         <SectionTitle eyebrow={data.eyebrow} title={data.heading} accent={accent} />
-        <ol className="relative space-y-6 before:absolute before:bottom-3 before:left-5 before:top-3 before:w-px before:bg-white/15 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 md:before:hidden lg:grid-cols-4">
+        <ol className="relative space-y-6 before:absolute before:bottom-3 before:start-5 before:top-3 before:w-px before:bg-white/15 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 md:before:hidden lg:grid-cols-4">
           {data.steps.map((s, i) => (
             <li key={s.title} className="relative flex gap-4 md:block">
               <span
@@ -118,12 +120,12 @@ export function RemoteSection({ data, accent }: { data?: C["remote"]; accent: st
   );
 }
 
-export function PricingSection({ data, accent }: { data: C["pricing"]; accent: string }) {
+export function PricingSection({ data, accent, lang = "en" }: { data: C["pricing"]; accent: string; lang?: SiteLang }) {
   if (!data || data.packages.length === 0) return null;
   return (
     <section className={wrap}>
       <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="Pricing" title={data.heading} accent={accent} />
+        <SectionTitle eyebrow={SERVICE_UI[lang].pricing} title={data.heading} accent={accent} />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {data.packages.map((p) => (
             <li key={p.name} className="glass rounded-2xl p-6">
@@ -154,11 +156,11 @@ export function FaqSection({ data, accent }: { data: C["faq"]; accent: string })
         <div className="space-y-3">
           {data.items.map((f) => (
             <details key={f.q} className="glass group rounded-2xl p-1 open:bg-white/5">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 text-left text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 text-start text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <ChevronDown className="h-5 w-5 shrink-0 text-slate-300 transition-transform duration-300 group-open:rotate-180" aria-hidden />
               </summary>
-              <p className="px-5 pb-5 pt-1 text-left text-sm leading-relaxed text-slate-300 sm:text-base">{f.a}</p>
+              <p className="px-5 pb-5 pt-1 text-start text-sm leading-relaxed text-slate-300 sm:text-base">{f.a}</p>
             </details>
           ))}
         </div>
@@ -181,7 +183,7 @@ export function FinalCta({ data, accent }: { data: C["finalCta"]; accent: string
             style={{ background: accent, boxShadow: `0 10px 30px ${accent}55` }}
           >
             {data.button.label}
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden />
           </Link>
         </div>
       </Reveal>
@@ -189,13 +191,14 @@ export function FinalCta({ data, accent }: { data: C["finalCta"]; accent: string
   );
 }
 
-export function RelatedServices({ items }: { items: C["related"] }) {
+export function RelatedServices({ items, lang = "en" }: { items: C["related"]; lang?: SiteLang }) {
   if (items.length === 0) return null;
+  const ui = SERVICE_UI[lang];
   return (
     <section aria-labelledby="related-title" className={`${wrap} pb-16 sm:pb-24`}>
       <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="Keep exploring" title="Related services" />
-        <span id="related-title" className="sr-only">Related services</span>
+        <SectionTitle eyebrow={ui.keepExploring} title={ui.related} />
+        <span id="related-title" className="sr-only">{ui.related}</span>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {items.map((r) => (
             <li key={r.path}>
@@ -203,7 +206,7 @@ export function RelatedServices({ items }: { items: C["related"] }) {
                 <h3 className="text-lg font-bold text-white">{r.title}</h3>
                 <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-300 sm:mt-2">{r.text}</p>
                 <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4fd0ee] sm:mt-4">
-                  Learn more <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  {ui.learnMore} <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden />
                 </span>
               </Link>
             </li>
@@ -214,9 +217,9 @@ export function RelatedServices({ items }: { items: C["related"] }) {
   );
 }
 
-export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
+export function Breadcrumbs({ trail, lang = "en" }: { trail: { name: string; path: string }[]; lang?: SiteLang }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-5">
+    <nav aria-label={SERVICE_UI[lang].breadcrumb} className="mb-5">
       <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-300 lg:justify-start">
         {trail.map((t, i) => {
           const last = i === trail.length - 1;
