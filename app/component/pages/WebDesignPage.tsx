@@ -14,7 +14,7 @@ import { SERVICE_UI } from "../../content/serviceui";
 import { withLang, type SiteLang } from "../../lib/lang";
 
 // Sample customer data - replace with your actual customer logos and URLs
-const customers: { id: number; name: string; logo: string; url: string; demo?: boolean }[] = [
+const customers: { id: number; name: string; logo: string; url?: string; demo?: boolean }[] = [
   { id: 1, name: "El rincon del sabor", logo: "/assets/images/customer/elrincon.png", url: "https://elrincondsabor.es/" },
   { id: 2, name: "Kidoo Hub", logo: "/assets/images/customer/kidoohub.png", url: "https://kidoohub.com/en" },
   { id: 3, name: "Maral Amirkian", logo: "/assets/images/customer/maral.png", url: "https://maralamirkian.com/" },
@@ -24,6 +24,8 @@ const customers: { id: number; name: string; logo: string; url: string; demo?: b
   { id: 7, name: "Solace", logo: "/assets/images/customer/solace.png", url: "https://solace-livid-five.vercel.app/" },
   { id: 8, name: "Movement", logo: "/assets/images/customer/movement.png", url: "https://movement.college/crm" },
   { id: 9, name: "Balmart", logo: "/assets/images/customer/balmart.png", url: "https://belmart.vercel.app/en" },
+  // No website address supplied yet: shown as a logo only. Add `url` to make the tile a link.
+  { id: 10, name: "Packovela", logo: "/assets/images/customer/packovela.svg" },
 ];
 
 /** /webdesign in one language. English, Armenian and Persian render exactly the same sections. */
@@ -39,15 +41,14 @@ export default function WebDesignPage({ lang }: { lang: SiteLang }) {
     { name: shortName, path: content.path },
   ];
 
-  const logoTile = (c: (typeof customers)[number], hidden = false) => (
-    <a
+  const logoTile = (c: (typeof customers)[number], hidden = false) => {
+    const Tag = c.url ? "a" : "div";
+    const link = c.url ? { href: c.url, target: "_blank", rel: "noopener noreferrer", "aria-label": c.demo ? t.visitDemo(c.name) : t.visit(c.name), tabIndex: hidden ? -1 : undefined } : {};
+    return (
+    <Tag
       key={`${c.id}-${hidden}`}
-      href={c.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={c.demo ? t.visitDemo(c.name) : t.visit(c.name)}
+      {...link}
       aria-hidden={hidden || undefined}
-      tabIndex={hidden ? -1 : undefined}
       className="group relative mx-3 flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white p-4 transition-[transform,opacity,background-color,border-color,color,box-shadow,width,max-height,filter] duration-300 hover:-translate-y-2 hover:border-green-400/60 hover:shadow-[0_20px_40px_rgba(74,222,128,0.2)] sm:h-32 sm:w-32"
     >
       <Image
@@ -55,6 +56,7 @@ export default function WebDesignPage({ lang }: { lang: SiteLang }) {
         alt={t.logoAlt(c.name)}
         width={150}
         height={150}
+        unoptimized={c.logo.endsWith(".svg")}
         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
       />
       {c.demo && (
@@ -62,8 +64,9 @@ export default function WebDesignPage({ lang }: { lang: SiteLang }) {
           {t.demoTag}
         </span>
       )}
-    </a>
-  );
+    </Tag>
+    );
+  };
 
   return (
     <>
