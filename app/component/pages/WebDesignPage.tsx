@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PricingCallout from "../sections/PricingCallout";
 import { Code2 } from "lucide-react";
 import PageHero from "../motion/PageHero";
 import SectionTitle from "../motion/SectionTitle";
@@ -100,6 +101,7 @@ export default function WebDesignPage({ lang }: { lang: SiteLang }) {
         {customers.some((c) => c.demo) && <p className="mx-auto mt-6 max-w-xl px-6 text-center text-xs text-slate-400">{t.note}</p>}
       </section>
 
+      <PricingCallout kind="webdesign" lang={lang} accent={accent} />
       <PricingSection data={content.pricing} accent={accent} lang={lang} />
       <RemoteSection data={content.remote} accent={accent} />
       <FaqSection data={content.faq} accent={accent} />

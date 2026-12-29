@@ -35,7 +35,7 @@ export type Chrome = {
     servicesHeading: string;
     services: { webdesign: string; marketing: string; photography: string; product: string; property: string; event: string };
     companyHeading: string;
-    company: { home: string; about: string; blog: string; contact: string; privacy: string };
+    company: { home: string; about: string; pricing: string; blog: string; contact: string; privacy: string };
     contactHeading: string;
     studio: string;
     phone: string;
@@ -95,7 +95,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
         event: "Event Photography",
       },
       companyHeading: "Company",
-      company: { home: "Home", about: "About", blog: "Blog", contact: "Contact", privacy: "Privacy Policy" },
+      company: { home: "Home", about: "About", pricing: "Pricing", blog: "Blog", contact: "Contact", privacy: "Privacy Policy" },
       contactHeading: "Contact",
       studio: "Studio",
       phone: "Phone",
@@ -153,7 +153,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
         event: "Միջոցառումների լուսանկարահանում",
       },
       companyHeading: "Ընկերություն",
-      company: { home: "Գլխավոր", about: "Մեր մասին", blog: "Բլոգ", contact: "Կապ մեզ հետ", privacy: "Privacy Policy" },
+      company: { home: "Գլխավոր", about: "Մեր մասին", pricing: "Գներ", blog: "Բլոգ", contact: "Կապ մեզ հետ", privacy: "Privacy Policy" },
       contactHeading: "Կապ",
       studio: "Ստուդիա",
       phone: "Հեռախոս",
@@ -211,7 +211,7 @@ export const CHROME: Record<SiteLang, Chrome> = {
         event: "عکاسی مراسم و رویداد",
       },
       companyHeading: "شرکت",
-      company: { home: "خانه", about: "درباره ما", blog: "وبلاگ", contact: "تماس با ما", privacy: "Privacy Policy" },
+      company: { home: "خانه", about: "درباره ما", pricing: "قیمت‌ها", blog: "وبلاگ", contact: "تماس با ما", privacy: "Privacy Policy" },
       contactHeading: "تماس",
       studio: "استودیو",
       phone: "تلفن",

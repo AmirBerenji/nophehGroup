@@ -92,7 +92,8 @@ export function businessSchema() {
       { "@type": "Country", name: l.country },
     ],
     knowsLanguage: SITE.languages,
-    sameAs: SITE.social.map((s) => s.href),
+    // TODO(owner): the Facebook link is a temporary /share/ URL, which must not be used as an entity identifier. It is left out of sameAs until the permanent page URL is supplied.
+    sameAs: SITE.social.map((s) => s.href).filter((h) => !h.includes("/share/")),
   });
 }
 
@@ -148,7 +149,7 @@ export function faqSchema(items: { q: string; a: string }[]) {
 }
 
 /** Plain page of a given schema.org type (AboutPage, ContactPage, ...) tied to the business. */
-export function webPageSchema(p: { path: string; type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage"; name: string; description: string }) {
+export function webPageSchema(p: { path: string; type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage"; name: string; description: string; lang?: string }) {
   return clean({
     "@context": "https://schema.org",
     "@type": p.type,
@@ -156,7 +157,7 @@ export function webPageSchema(p: { path: string; type: "AboutPage" | "ContactPag
     url: absUrl(p.path),
     name: p.name,
     description: p.description,
-    inLanguage: "en",
+    inLanguage: p.lang ?? "en",
     isPartOf: { "@id": ids.website },
     about: { "@id": ids.business },
   });

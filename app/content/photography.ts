@@ -116,7 +116,8 @@ export const PHOTOGRAPHY: ServicePageContent = {
         },
         {
           "q": "How much does a photo shoot cost in Yerevan?",
-          "a": "The price depends on the type of shoot, the number of images, the location and how much retouching is needed. Send us a short description and we will reply with a written quote before you commit."
+          "a": "Product photography starts at 24,900 AMD for 5 products and 10 edited photos; larger packages are on our pricing page. For other shoots the price depends on the type of shoot, the number of images, the location and how much retouching is needed. Send us a short description and we will reply with a written quote before you commit.",
+          "link": { "text": "pricing page", "href": "/pricing" }
         },
         {
           "q": "How long until I receive the photos?",

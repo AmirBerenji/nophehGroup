@@ -25,20 +25,23 @@ export default function Footer({ lang = "en" }: { lang?: SiteLang }) {
     { label: t.services.property, href: "/photography/property" },
     { label: t.services.event, href: "/photography/event" },
   ].map((l) => ({ ...l, href: withLang(lang, l.href) }));
-  // About, Blog and Privacy exist in English only for now. In other languages the pages that are not translated are
-  // left out of the company list (Privacy stays, as an English-language link) so no link leads to a different language by surprise.
+  // Blog and Privacy exist in English only for now. In other languages they are left out of the company list
+  // (Privacy stays, as an English-language link) so no link leads to a different language by surprise.
   const company =
     lang === "en"
       ? [
           { label: t.company.home, href: "/" },
           { label: t.company.about, href: "/about" },
+          { label: t.company.pricing, href: "/pricing" },
           { label: t.company.blog, href: "/blog" },
           { label: t.company.contact, href: "/contact" },
           { label: t.company.privacy, href: "/privacy" },
         ]
       : [
           { label: t.company.home, href: withLang(lang, "/") },
-          { label: t.company.contact, href: withLang(lang, "/#contactus") },
+          { label: t.company.about, href: withLang(lang, "/about") },
+          { label: t.company.pricing, href: withLang(lang, "/pricing") },
+          { label: t.company.contact, href: withLang(lang, "/contact") },
           { label: t.company.privacy, href: "/privacy", english: true },
         ];
   return (

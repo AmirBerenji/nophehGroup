@@ -4,6 +4,7 @@ import { PAGES, PAGE_PATH, UIS, localPath, type Lang, type PageKey } from "../co
 import { HOMES } from "../content/homes";
 import { SERVICES } from "../content/services";
 import { PRICING_TEXT } from "../content/pricing";
+import { INFO } from "../content/info";
 
 /** Reciprocal hreflang set for one page: en, hy, fa and x-default (English). */
 export function hreflangFor(key: PageKey): Record<string, string> {
@@ -23,7 +24,7 @@ export function keyForEnglishPath(path: string): PageKey | null {
 /** Metadata for a localized page: translated title/description, self-canonical, reciprocal hreflang. */
 export function localizedMetadata(lang: Lang, key: PageKey): Metadata {
   // The home page has its own full content file; the other pages still use the short summaries in content/i18n.ts.
-  const p = key === "home" ? HOMES[lang].seo : key === "pricing" ? PRICING_TEXT[lang].seo : SERVICES[key]?.[lang].seo ?? PAGES[lang][key];
+  const p = key === "home" ? HOMES[lang].seo : key === "pricing" ? PRICING_TEXT[lang].seo : key === "about" || key === "contact" ? INFO[lang][key].seo : SERVICES[key]?.[lang].seo ?? PAGES[lang][key];
   const url = absUrl(localPath(lang, key));
   return {
     title: { absolute: p.title },

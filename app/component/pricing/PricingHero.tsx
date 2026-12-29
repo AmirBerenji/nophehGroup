@@ -93,10 +93,6 @@ export default function PricingHero({ t, lang, trail, consultationHref }: { t: P
                 <Image src="/assets/images/product/product9.jpg" alt="" fill sizes="120px" className="object-cover" />
               </div>
             </div>
-            <div className="mt-3 flex gap-2">
-              <span className="h-8 flex-1 rounded-full bg-[#fc8500]" />
-              <span className="h-8 w-20 rounded-full bg-white/15" />
-            </div>
           </div>
           <ul className="mt-4 flex flex-wrap gap-2">
             {t.chips.map((c, i) => {

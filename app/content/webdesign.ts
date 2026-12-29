@@ -109,7 +109,8 @@ export const WEBDESIGN: ServicePageContent = {
     "items": [
         {
           "q": "How much does a website or mobile app cost in Yerevan?",
-          "a": "The price depends on the number of pages or screens, custom features such as booking, payments or a CRM connection, and the content you already have. We do not publish a fixed price list. After a short conversation we send a written quote before any work starts."
+          "a": "Websites in Yerevan start at 14,900 AMD per month for 12 months, or 119,000 AMD as a one-time purchase. Custom features and mobile apps are quoted separately. See every plan on our pricing page.",
+          "link": { "text": "pricing page", "href": "/pricing" }
         },
         {
           "q": "How long does it take to build a website?",

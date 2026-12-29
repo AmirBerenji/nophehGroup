@@ -4,12 +4,14 @@
  * TODO(owner): ALL Armenian and Persian copy below is machine-assisted and has NOT been reviewed by a native speaker.
  * It must be reviewed (wording, tone, spelling, local search terms) before the pages are promoted.
  * Keyword choices are natural-language guesses, not the result of keyword-tool research.
- * Prices and delivery times are not stated anywhere: the answers explain what they depend on, as on the English pages.
+ * Prices: the website and product-photography starting prices come from the pricing page (content/pricing.data.ts); other services are quoted in writing.
  */
 export type Lang = "hy" | "fa";
 export const LANGS: Lang[] = ["hy", "fa"];
 
-export type PageKey = "home" | "webdesign" | "marketing" | "photography" | "product" | "property" | "event" | "pricing";
+export type PageKey = "home" | "webdesign" | "marketing" | "photography" | "product" | "property" | "event" | "pricing" | "about" | "contact";
+/** Pages that have a short summary in `PAGES` (the others have their own content files). */
+export type SummaryKey = Exclude<PageKey, "pricing" | "about" | "contact">;
 
 /** English path of each page; the localized path is `/${lang}${path === "/" ? "" : path}`. */
 export const PAGE_PATH: Record<PageKey, string> = {
@@ -21,6 +23,8 @@ export const PAGE_PATH: Record<PageKey, string> = {
   property: "/photography/property",
   event: "/photography/event",
   pricing: "/pricing",
+  about: "/about",
+  contact: "/contact",
 };
 
 export const localPath = (lang: Lang, key: PageKey) => {
@@ -126,7 +130,7 @@ export const UIS: Record<Lang, UI> = {
   },
 };
 
-export const PAGES: Record<Lang, Record<Exclude<PageKey, "pricing">, LPage>> = {
+export const PAGES: Record<Lang, Record<SummaryKey, LPage>> = {
   hy: {
     home: {
       title: "Վեբ դիզայն և լուսանկարչություն Երևանում | Nofeh",
@@ -164,7 +168,7 @@ export const PAGES: Record<Lang, Record<Exclude<PageKey, "pricing">, LPage>> = {
         "Աջակցություն և սպասարկում թողարկումից հետո",
       ],
       faq: [
-        { q: "Որքա՞ն արժե կայքի կամ հավելվածի ստեղծումը Երևանում։", a: "Գինը կախված է էջերի կամ էկրանների քանակից, հատուկ գործառույթներից (ամրագրում, վճարում, CRM) և ձեր արդեն ունեցած բովանդակությունից։ Մենք ֆիքսված գնացուցակ չենք հրապարակում․ կարճ զրույցից հետո, աշխատանքը սկսելուց առաջ, գրավոր առաջարկ ենք ուղարկում։" },
+        { q: "Որքա՞ն արժե կայքի կամ հավելվածի ստեղծումը Երևանում։", a: "Կայքերը Երևանում սկսվում են ամսական 14 900 ֏-ից՝ 12 ամսվա ընթացքում, կամ 119 000 ֏-ից՝ միանվագ գնման դեպքում։ Հատուկ գործառույթները և բջջային հավելվածները գնահատվում են առանձին։ Բոլոր պլանները տեսեք մեր գների էջում (/hy/pricing)։" },
         { q: "Որքա՞ն ժամանակ է տևում կայքի ստեղծումը։", a: "Ժամկետը կախված է ծավալից, բովանդակության և կարծիքների արագությունից, ինչպես նաև ինտեգրացիաներից։ Ժամկետը գրավոր պայմանավորվում ենք գնային առաջարկի հետ միասին։" },
         { q: "Օգտագործո՞ւմ եք պատրաստի շաբլոններ։", a: "Ոչ։ Յուրաքանչյուր դիզայն անհատական է և պատրաստվում է ձեր բրենդի ու հաճախորդների համար։" },
         { q: "Կարո՞ղ եք աշխատել Երևանից դուրս գտնվող բիզնեսների հետ։", a: "Այո։ Մենք Երևանում ենք, բայց աշխատում ենք Հայաստանի տարբեր քաղաքների և միջազգային հաճախորդների հետ՝ հայերեն, անգլերեն կամ պարսկերեն։" },
@@ -313,7 +317,7 @@ export const PAGES: Record<Lang, Record<Exclude<PageKey, "pricing">, LPage>> = {
         "پشتیبانی و نگهداری پس از راه‌اندازی",
       ],
       faq: [
-        { q: "طراحی وب‌سایت یا اپلیکیشن در ایروان چقدر هزینه دارد؟", a: "هزینه به تعداد صفحه‌ها یا صفحه‌های اپلیکیشن، امکانات ویژه (مثل رزرو، پرداخت یا اتصال به CRM) و محتوایی که از قبل دارید بستگی دارد. ما فهرست قیمت ثابت منتشر نمی‌کنیم. بعد از یک گفتگوی کوتاه و پیش از شروع کار، پیشنهاد قیمت کتبی می‌فرستیم." },
+        { q: "طراحی وب‌سایت یا اپلیکیشن در ایروان چقدر هزینه دارد؟", a: "وب‌سایت‌ها در ایروان از ۱۴٬۹۰۰ درام در ماه برای ۱۲ ماه، یا از ۱۱۹٬۰۰۰ درام به‌صورت خرید یک‌جا شروع می‌شوند. امکانات سفارشی و اپلیکیشن موبایل جداگانه قیمت‌گذاری می‌شوند. همه پلن‌ها را در صفحه قیمت‌ها (/fa/pricing) ببینید." },
         { q: "ساخت وب‌سایت چقدر طول می‌کشد؟", a: "زمان به حجم کار، سرعت ارسال محتوا و بازخورد شما و اتصال‌های لازم بستگی دارد. زمان‌بندی را همراه با پیشنهاد قیمت به‌صورت کتبی توافق می‌کنیم." },
         { q: "آیا از قالب آماده استفاده می‌کنید؟", a: "خیر. هر طرح اختصاصی است و بر اساس برند و مشتریان شما ساخته می‌شود." },
         { q: "آیا با کسب‌وکارهای خارج از ایروان هم کار می‌کنید؟", a: "بله. ما در ایروان هستیم، اما با کسب‌وکارهای شهرهای دیگر ارمنستان و مشتریان بین‌المللی هم به فارسی، ارمنی یا انگلیسی کار می‌کنیم." },

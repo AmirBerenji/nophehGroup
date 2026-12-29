@@ -160,7 +160,7 @@ export function FaqSection({ data, accent }: { data: C["faq"]; accent: string })
                 {f.q}
                 <ChevronDown className="h-5 w-5 shrink-0 text-slate-300 transition-transform duration-300 group-open:rotate-180" aria-hidden />
               </summary>
-              <p className="px-5 pb-5 pt-1 text-start text-sm leading-relaxed text-slate-300 sm:text-base">{f.a}</p>
+              <p className="px-5 pb-5 pt-1 text-start text-sm leading-relaxed text-slate-300 sm:text-base">{f.link && f.a.includes(f.link.text) ? <>{f.a.split(f.link.text)[0]}<Link href={f.link.href} className="font-semibold text-[#4fd0ee] underline underline-offset-2">{f.link.text}</Link>{f.a.split(f.link.text).slice(1).join(f.link.text)}</> : f.a}</p>
             </details>
           ))}
         </div>

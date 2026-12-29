@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PricingCallout from "../sections/PricingCallout";
 import Link from "next/link";
 import { Camera, ArrowUpRight, MapPin, PartyPopper } from "lucide-react";
 import PageHero from "../motion/PageHero";
@@ -83,6 +84,7 @@ export default function PhotographyPage({ lang }: { lang: SiteLang }) {
 
       <IncludedSection data={content.included} accent={accent} />
       <ProcessSection data={content.process} accent={accent} />
+      <PricingCallout kind="photography" lang={lang} accent={accent} />
       <PricingSection lang={lang} data={content.pricing} accent={accent} />
       <RemoteSection data={content.remote} accent={accent} />
       <FaqSection data={content.faq} accent={accent} />

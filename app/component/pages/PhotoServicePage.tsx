@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import PricingCallout from "../sections/PricingCallout";
 import { Camera } from "lucide-react";
 import PageHero from "../motion/PageHero";
 import SectionTitle from "../motion/SectionTitle";
@@ -55,6 +56,7 @@ export default function PhotoServicePage({
           </div>
         </section>
       )}
+      <PricingCallout kind={content.path === "/photography/product" ? "product" : content.path === "/photography/property" ? "property" : "event"} lang={lang} accent={accent} />
       <PricingSection lang={lang} data={content.pricing} accent={accent} />
       <RemoteSection data={content.remote} accent={accent} />
       <FaqSection data={content.faq} accent={accent} />

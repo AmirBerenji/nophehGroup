@@ -1,5 +1,6 @@
 export type Cta = { label: string; href: string };
-export type Faq = { q: string; a: string };
+/** `link` turns the words `link.text` inside the answer into a link. The visible text and the FAQPage JSON-LD both use `a`, unchanged. */
+export type Faq = { q: string; a: string; link?: { text: string; href: string } };
 export type Item = { title: string; text: string };
 
 export type GalleryItem = {
