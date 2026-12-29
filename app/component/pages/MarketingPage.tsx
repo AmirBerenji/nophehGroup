@@ -1,4 +1,5 @@
 import { Megaphone, Target, Search, BarChart3, Repeat } from "lucide-react";
+import PricingCallout from "../sections/PricingCallout";
 import PageHero from "../motion/PageHero";
 import SectionTitle from "../motion/SectionTitle";
 import Reveal from "../motion/Reveal";
@@ -62,6 +63,7 @@ export default function MarketingPage({ lang }: { lang: SiteLang }) {
       </section>
 
       <ProcessSection data={content.process} accent={accent} />
+      <PricingCallout kind="marketing" lang={lang} accent={accent} />
       <PricingSection data={content.pricing} accent={accent} lang={lang} />
       <RemoteSection data={content.remote} accent={accent} />
       <FaqSection data={content.faq} accent={accent} />

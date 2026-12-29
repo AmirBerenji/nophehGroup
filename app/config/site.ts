@@ -59,7 +59,8 @@ export const SITE = {
   stats: {
     clientWebsites: 10,
     coreDisciplines: 3,
-    photographySpecialities: 4,
+    // Product, real estate and event photography are the three published specialities. Raise to 4 only when /photography/food is published.
+    photographySpecialities: 3,
   },
 
   // TODO(owner): price range for LocalBusiness schema, e.g. "$$". Leave null until confirmed.

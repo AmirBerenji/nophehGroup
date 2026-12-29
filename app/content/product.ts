@@ -114,7 +114,8 @@ export const PRODUCT: ServicePageContent = {
     "items": [
         {
           "q": "How much does product photography cost in Yerevan?",
-          "a": "The price depends on the number of products and the shot types, such as plain background or styled scene. Contact us with a short list and we will send a written quote."
+          "a": "Product photography starts at 24,900 AMD for 5 products and 10 edited photos. Larger packages are listed on our pricing page.",
+          "link": { "text": "pricing page", "href": "/pricing" }
         },
         {
           "q": "How long does a product shoot take?",

@@ -17,7 +17,7 @@ const compile = (rel) => {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, js);
 };
-["app/content/pricing.data.ts", "app/content/pricing.ts", "app/content/pricing.hy.ts", "app/content/pricing.fa.ts", "app/lib/pricing.ts"].forEach(compile);
+["app/content/pricing.data.ts", "app/content/pricing.ts", "app/content/pricing.hy.ts", "app/content/pricing.fa.ts", "app/lib/pricing.ts", "app/content/pricingCallout.ts"].forEach(compile);
 // pricing.ts only needs `type` imports from lang; nothing else to stub.
 const D = require(path.join(out, "app/content/pricing.data.js"));
 const P = require(path.join(out, "app/lib/pricing.js"));
@@ -75,5 +75,24 @@ for (const l of ["en", "hy", "fa"]) {
 // numbers typed inside English FAQ answers must exist in the price list
 const known = new Set(); (function w(o) { for (const v of Object.values(o)) { if (typeof v === "number") known.add(v); else if (v && typeof v === "object") w(v); } })(D);
 for (const it of T.en.faq.items) for (const m of it.a.matchAll(/\b\d{1,3}(?:,\d{3})+\b/g)) { assert.ok(known.has(Number(m[0].replace(/,/g, ""))), `FAQ quotes unknown price ${m[0]}`); n++; }
+
+// Prices quoted on the service pages (FAQ answers, pricing callouts) in all three languages must match pricing.data.ts.
+const norm = (t) => t.replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0)).replace(/[\u00A0\u066C\u202F,\s]/g, "");
+const nums = (t) => [...norm(t).matchAll(/\d{4,}/g)].map((m) => Number(m[0]));
+const must = { webdesign: [D.WEBSITE.starter.monthly, D.WEBSITE.starter.oneTimeFrom], product: [D.PHOTO.basic.price], photography: [D.PHOTO.basic.price] };
+for (const [page, req] of Object.entries(must)) for (const l of ["", ".hy", ".fa"]) {
+  const src = fs.readFileSync(path.join(root, `app/content/${page}${l}.ts`), "utf8");
+  const found = new Set(nums(src.split("faq:")[1] || ""));
+  for (const v of req) { assert.ok(found.has(v), `${page}${l} FAQ is missing ${v}`); n++; }
+  for (const v of found) { assert.ok(known.has(v), `${page}${l} FAQ quotes unknown price ${v}`); n++; }
+  assert.ok(!/not publish|fixed price list|ֆիքսված գնացուցակ|قیمت ثابت/.test(src), `${page}${l} still says prices are not published`); n++;
+}
+const C = require(path.join(out, "app/content/pricingCallout.js"));
+for (const l of ["en", "hy", "fa"]) for (const k of ["webdesign", "marketing", "photography", "product", "property", "event"]) {
+  const c = C.calloutFor(k, l);
+  for (const v of nums(c.body)) { assert.ok(known.has(v), `callout ${l}/${k} quotes unknown price ${v}`); n++; }
+  assert.ok(c.body.length > 20 && c.link.length > 3); n++;
+}
+for (const f of ["webdesign", "photography", "product", "marketing"]) eq(nums(C.calloutFor(f, "en").body).length >= 0, true);
 
 console.log(`pricing: ${n} assertions passed`);

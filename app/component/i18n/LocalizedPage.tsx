@@ -2,9 +2,9 @@ import Link from "next/link";
 import JsonLd from "../seo/JsonLd";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../../lib/seo";
 import { SITE } from "../../config/site";
-import { PAGES, UIS, localPath, type Lang, type PageKey } from "../../content/i18n";
+import { PAGES, UIS, localPath, type Lang, type SummaryKey } from "../../content/i18n";
 
-type K = Exclude<PageKey, "pricing">;
+type K = SummaryKey;
 const SERVICE_KEYS: K[] = ["webdesign", "marketing", "photography", "product", "property", "event"];
 const NAMES: Record<Lang, Record<K, string>> = {
   hy: {
