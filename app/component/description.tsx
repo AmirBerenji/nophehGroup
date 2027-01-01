@@ -19,8 +19,16 @@ export default function Description({ lang = "en" }: { lang?: SiteLang }) {
             {HOME.about.heading.replace(HOME.about.accent, "")}<span className="text-[#4fd0ee]">{HOME.about.accent}</span>
           </h2>
           <div className="fx-rule mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-[#209EBB] to-[#fc8500]" />
-          <p className="mt-5 text-start text-base leading-relaxed text-slate-300 md:text-lg">
-            {HOME.about.body}
+          {HOME.about.body.split("\n\n").map((p) => (
+            <p key={p} className="mt-5 text-start text-base leading-relaxed text-slate-300 md:text-lg">
+              {p}
+            </p>
+          ))}
+          <p className="mt-5 text-start text-base font-semibold leading-relaxed text-white md:text-lg">{HOME.about.closing}</p>
+          <p dir="ltr" lang="en" className="mt-5 flex flex-wrap gap-x-2 text-start text-sm font-extrabold tracking-wider sm:text-base rtl:justify-end">
+            <span className="text-[#209EBB]">{HOME.about.slogan[0]}</span>
+            <span className="text-white">{HOME.about.slogan[1]}</span>
+            <span className="text-[#fc8500]">{HOME.about.slogan[2]}</span>
           </p>
         </Reveal>
 
