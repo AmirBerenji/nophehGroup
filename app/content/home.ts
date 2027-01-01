@@ -20,10 +20,13 @@ export const HOME = {
   },
   about: {
     eyebrow: "About us",
-    heading: "One studio that makes you look great, work smarter and sell more",
-    accent: "sell more",
-    // TODO(owner): roles/bios for Amir Berenji and Maral Amirkiantehran, years in business and team size were not supplied, so they are left out.
-    body: "Nofeh Code Studio is a creative and digital studio in Yerevan, Armenia. We photograph your brand, products, properties and events, build your website or mobile app, and plan the marketing that brings customers to it. Most businesses juggle a photographer, a developer and a marketer who never talk to each other. With us, visuals, technology and strategy come from one team, led by founder Amir Berenji together with Maral Amirkiantehran, in English, Armenian or Persian.",
+    heading: "Smarter Technology. Stronger Brands. Better Business.",
+    accent: "Better Business.",
+    // TODO(owner): roles/bios for Amir Berenji and Maral Amirkiantehran and team size were not supplied, so they are left out.
+    // Paragraphs are separated by a blank line. The 17+ years are the founder's software engineering experience, not the age of the studio.
+    body: "Nofeh Code Studio is a technology and creative studio based in Yerevan, Armenia, bringing together software engineering, photography and digital marketing to help businesses grow.\n\nFrom custom websites and mobile applications to ERP integrations, AI-powered automation and business management systems, we build solutions around real business needs.\n\nCombining over 17 years of our founder’s software engineering experience with creative expertise and marketing strategy, we help businesses simplify operations, strengthen their brands and connect with their customers.",
+    closing: "Based in Armenia. Working internationally. Focused on your business.",
+    slogan: ["BUILD.", "CAPTURE.", "GROW."],
     // Photo: Vitaly Gariev (@silverkblack) on Unsplash, Unsplash License (free for commercial use, no attribution required).
     // https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-5ruK7pUXzrA  (see public/assets/CREDITS.md)
     // Stock photo of a model, NOT a member of the Nofeh team. Replace with a real studio/team photo (4:5, 1200x1500+) when available.
